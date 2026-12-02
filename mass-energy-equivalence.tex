@@ -779,7 +779,7 @@ Next, look at Figure \ref{f:lightcone}. This ``three-dimensional" spacetime diag
 \node[font=\small, rotate=-45, anchor=north, inner sep=3pt] at (-1.8, 1.8) {lightlike future};
 
 \end{tikzpicture}
-\caption{A $ct$/$x$/$y$ spacetime diagram showing the light cone of event $\mathcal{Q}$, placed at this frame's spacetime origin. Events inside the cone are timelike-separated from $\mathcal{Q}$, events on it are lightlike-separated, and events outside it are spacelike-separated.}
+\caption{A $ct$/$x$/$y$ spacetime diagram showing the light cone of event $\mathcal{Q}$, placed at this frame's spacetime origin.}
 \label{f:lightcone}
 \end{figure}
 
@@ -802,11 +802,13 @@ The dashed lines in Figure \ref{f:primedaxes} are $ct = \pm x$, with slopes $\pm
 \draw[->, thin] (-3.4,-1.36) -- (3.6,1.44) node[right] {$x^{\prime}$};
 
 % --- Lightlike world lines through the origin (same in both frames) ---
-\draw[dashed] (-3.2,-3.2) -- (3.2,3.2);
-\draw[dashed] (-3.2,3.2) -- (3.2,-3.2);
+\draw[dashed] (0,0) -- (3.2,3.2);
+\draw[dashed] (0,0) -- (-3.2,-3.2);
+\draw[dashed] (0,0) -- (-3.2,3.2);
+\draw[dashed] (0,0) -- (3.2,-3.2);
 
 \end{tikzpicture}
-\caption{A $ct$/$x$ spacetime diagram with the axes of a primed frame overlaid (standard configuration, $\beta = 2/5$). The $ct^{\prime}$-axis ($x^{\prime} = 0$) has slope $1/\beta = 5/2$, and the $x^{\prime}$-axis ($ct^{\prime} = 0$) has slope $\beta = 2/5$. The lightlike world lines through the origin (dashed, slopes $\pm 1$) are the same in both frames, and the primed axes are mirror images of each other across the one with slope $+1$.}
+\caption{A primed frame's axes on a $ct$/$x$ spacetime diagram (standard configuration, $\beta = 2/5$). Lightlike world lines through the origin are dashed.}
 \label{f:primedaxes}
 \end{figure}
 
@@ -816,10 +818,10 @@ The next step is to realize, first, that any line \emph{parallel} to the $x$-axi
 \centering
 \begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
 
-% beta = 2/5.  Events: A = (x, ct) = (-1.4, 0.8), B = (2.3, 1.6)
+% beta = 2/5.  Unit = 0.8.  Events: A = (x, ct) = (-1.6, 0.8) [= (-2, 1) units], B = (2.2, 1.6) [= (2.75, 2) units]
 % Each family of simultaneity lines is evenly spaced, starting from its own axis:
 %   unprimed: ct = 0 (x-axis), 0.8 (A), 1.6 (B)
-%   primed (ct = 2x/5 + b): b = 0 (x'-axis), 0.68 (B), 1.36 (A)
+%   primed (ct = 2x/5 + b): b = 0 (x'-axis), 0.72 (B), 1.44 (A)
 % So A is first in the unprimed frame, B is first in the primed frame.
 
 % --- Unprimed axes ---
@@ -835,14 +837,14 @@ The next step is to realize, first, that any line \emph{parallel} to the $x$-axi
 \draw[dotted, thick] (-3.4,1.6) -- (3.6,1.6);
 
 % --- Primed lines of simultaneity (dotted, slope 2/5) through A and B ---
-\draw[dotted, thick] (-3.4,0.0) -- (3.6,2.8);   % through A: ct = 2x/5 + 1.36
-\draw[dotted, thick] (-3.4,-0.68) -- (3.6,2.12);   % through B: ct = 2x/5 + 0.68
+\draw[dotted, thick] (-3.4,0.08) -- (3.6,2.88);   % through A: ct = 2x/5 + 1.44
+\draw[dotted, thick] (-3.4,-0.64) -- (3.6,2.16);   % through B: ct = 2x/5 + 0.72
 
 % --- Events ---
-\fill (-1.4,0.8) circle (2.5pt);
-\node[font=\small, anchor=south east, inner sep=1.5pt] at (-1.45,0.86) {$\mathcal{A}$};
-\fill (2.3,1.6) circle (2.5pt);
-\node[font=\small, anchor=north west, inner sep=1.5pt] at (2.35,1.54) {$\mathcal{B}$};
+\fill (-1.6,0.8) circle (2.5pt);
+\node[font=\small, anchor=south east, inner sep=1.5pt] at (-1.65,0.86) {$\mathcal{A}$};
+\fill (2.2,1.6) circle (2.5pt);
+\node[font=\small, anchor=north west, inner sep=1.5pt] at (2.25,1.54) {$\mathcal{B}$};
 
 \end{tikzpicture}
 \caption{The axes of Figure \ref{f:primedaxes} ($\beta = 2/5$), plus: a couple of unprimed lines of simultaneity (dotted, parallel to the $x$-axis); a couple of primed lines of simultaneity (dotted, parallel to the $x^{\prime}$-axis); and a pair of spacelike-separated events, $\mathcal{A}$ and $\mathcal{B}$. In the unprimed frame, $\mathcal{A}$ occurs before $\mathcal{B}$. In the primed frame, $\mathcal{B}$ happens first.}
@@ -851,16 +853,74 @@ The next step is to realize, first, that any line \emph{parallel} to the $x$-axi
 
 And of course there must be an ``in between" frame for which $\mathcal{A}$ and $\mathcal{B}$ lie on the \emph{same} line of simultaneity (a family of frames, recall, because a boost along $y$ or $z$ would then maintain the events' simultaneity). To Lorentz-transform to it from the unprimed frame, set the boost parameter $\beta$ to the slope of a line through $\mathcal{A}$ and $\mathcal{B}$. Note that you couldn't do this if the events were timelike-separated, since then the slope of a connecting segment would have magnitude greater than one, and boost parameter $\beta$ must be strictly \emph{less} than one. And if you can't boost them simultaneous, then you can't boost ``past" their simultaneity to reverse their chronological order. ``Timelike future" and ``timelike past" are invariant conditions.
 
+Beware that in Figure \ref{f:simultaneity}, the coordinate times of the unprimed lines of simultaneity do \emph{not} equal those of the corresponding primed ones. Each frame does have three equally spaced lines of simultaneity ($x^{[\prime]}$-axis included), but I chose them to match the events I drew, not with any inter-frame calibration in mind. If the unprimed ones are $ct = 0$, $ct = 1$, and $ct = 2$ (in meters), then the values of the primed ones are determined by the Lorentz transformation.\footnote{It's not a bad exercise to do the math. Use $x = -2$ for $\mathcal{A}$.} Now suppose we wanted to draw a diagram with integer-meter ticks on all unprimed and primed axes. How might we do it in practice? The simplest way is to leverage the invariance of the spacetime interval. First draw the unprimed axes. Give them regular integer ticks. Next draw two reference \emph{hyperbolas} (each with two branches): $(ct)^2 - x^2 = 1$ and $(ct)^2 - x^2 = -1$. The hyperbolas represent the set of events in the $ct$/$x$-plane whose squared spacetime interval with respect to the origin is $\pm 1$; one crosses the $ct$-axis at $ct = \pm 1$, the other crosses the $x$-axis at $x = \pm 1$. Finally, draw the primed axes. By interval invariance, the ticks $ct^{\prime} = \pm 1$ and $x^{\prime} = \pm 1$ must likewise go where axis and hyperbola intersect (use $\pm 1 = (ct^{\prime})^2 - x^{\prime \mkern1mu 2}$ and set $ct^{\prime}$ or $x^{\prime}$ to zero). Further ticks go at regular intervals (linearity). See Figure \ref{f:calibration}. If $\pm 1$ isn't a convenient calibration unit, use other reference hyperbolas.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+% beta = 2/5, gamma = 5/sqrt(21) = 1.091089.  Unit = 1.
+% ct'-axis direction (beta, 1)/|.| = (0.371391, 0.928477); x'-axis direction (0.928477, 0.371391).
+% Primed tick n sits at n*gamma*(beta, 1) on the ct'-axis and n*gamma*(1, beta) on the x'-axis.
+\def\g{1.091089}
+\def\b{0.4}
+\def\tk{0.08} % tick half-length
+
+% --- Unprimed axes ---
+\draw[->, thin] (-3.6,0) -- (3.8,0) node[right] {$x$};
+\draw[->, thin] (0,-3.4) -- (0,3.8) node[above] {$ct$};
+
+% --- Primed axes ---
+\draw[->, thin] (-1.36,-3.4) -- (1.48,3.7) node[above right, inner sep=1pt] {$ct^{\prime}$};
+\draw[->, thin] (-3.4,-1.36) -- (3.9,1.56) node[right] {$x^{\prime}$};
+
+% --- Primed grid lines (dotted): ct' = n (parallel to x'-axis) and x' = n (parallel to ct'-axis) ---
+\begin{scope}
+\clip (-3.2,-3.2) rectangle (3.2,3.2);
+\foreach \n in {-3,-2,-1,1,2,3} {
+  \draw[dotted] ({\n*\g*\b - 8}, {\n*\g - 8*\b}) -- ({\n*\g*\b + 8}, {\n*\g + 8*\b});
+  \draw[dotted] ({\n*\g - 8*\b}, {\n*\g*\b - 8}) -- ({\n*\g + 8*\b}, {\n*\g*\b + 8});
+}
+\end{scope}
+
+% --- Calibration hyperbolas: (ct)^2 - x^2 = 1 (timelike branches) and = -1 (spacelike branches) ---
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({\x}, {sqrt(1 + \x*\x)});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({\x}, {-sqrt(1 + \x*\x)});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({sqrt(1 + \x*\x)}, {\x});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({-sqrt(1 + \x*\x)}, {\x});
+
+% --- Ticks ---
+\foreach \n in {-3,-2,-1,1,2,3} {
+  \draw (\n,-\tk) -- (\n,\tk);
+  \draw (-\tk,\n) -- (\tk,\n);
+  \draw ({\n*\g*\b - \tk*0.928477}, {\n*\g - \tk*0.371391}) -- ({\n*\g*\b + \tk*0.928477}, {\n*\g + \tk*0.371391}); % parallel to x'-axis
+  \draw ({\n*\g - \tk*0.371391}, {\n*\g*\b - \tk*0.928477}) -- ({\n*\g + \tk*0.371391}, {\n*\g*\b + \tk*0.928477}); % parallel to ct'-axis
+}
+
+% --- Unit labels ---
+\node[font=\scriptsize, anchor=north] at (2,-0.1) {$2$};
+\node[font=\scriptsize, anchor=east] at (-0.1,2) {$2$};
+\node[font=\scriptsize, anchor=west, inner sep=1.5pt] at ({2*\g*\b + 0.1}, {2*\g - 0.04}) {$2$}; % ct' = 2
+\node[font=\scriptsize, anchor=north, inner sep=1.5pt] at ({2*\g + 0.06}, {2*\g*\b - 0.1}) {$2$}; % x' = 2
+
+\end{tikzpicture}
+\caption{The primed axes are calibrated using the hyperbolas $(ct)^2 - x^2 = \pm 1$. Primed grid lines are dotted (lines of simultaneity are parallel to the $x^{\prime}$-axis).}
+\label{f:calibration}
+\end{figure}
+
 
 \subsubsection{Velocities, Angles, and the Aberration of Light}\label{sssec:va}
 
-In deriving the relativistic transformation rules for velocity components, we must not confuse the relative speed of two inertial observers in standard configuration with their measurements of some third party's velocity. To that end, let's append the subscript ``rel" to the observers' relative speed for now ($\beta_{\textrm{rel}}$), and also to the corresponding Lorentz factor: $\gamma_{\textrm{rel}} = (1 - \beta_{\textrm{rel}}^2)^{-1/2}$. Then $\vvbeta$ and $\vvbeta^{\prime}$ are the observers' measurements of the third party's velocity. To find how the components of $\vvbeta$ transform into those of $\vvbeta^{\prime}$ (and vice versa), we divide $\Delta x^\prime$ and $\Delta x$ (etc.) by $c \mkern.5mu \Delta t^\prime$ and $c \mkern.5mu \Delta t$, respectively, and evaluate the limits of the quotients as $c \mkern.5mu \Delta t^\prime \rightarrow 0$ and $c \mkern.5mu \Delta t \rightarrow 0$.\footnote{Exercise: use Equations \ref{eq:lt2} to show that $c \mkern.5mu \Delta t^\prime \rightarrow 0$ implies $c \mkern.5mu \Delta t \rightarrow 0$ for timelike- or lightlike-separated events. That is, show that $\lim_{c \mkern.5mu \Delta t^\prime \to 0} c \mkern.5mu \Delta t = 0$ for $\vert c \mkern.5mu \Delta t \vert \geq \vert \Delta \vv r \vert$.} For example:
+How do velocity components transform under a Lorentz boost? In answering, we must not confuse the relative speed of two inertial frames in standard configuration with their measurements of some third party's velocity. To that end, let's append the subscript ``rel" to the frames' relative speed for now ($\beta_{\textrm{rel}}$), and also to the corresponding Lorentz factor: $\gamma_{\textrm{rel}} = (1 - \beta_{\textrm{rel}}^2)^{-1/2}$. Then $\vvbeta$ and $\vvbeta^{\prime}$ are the frames' measurements of the third party's velocity. To find how the components of $\vvbeta$ transform into those of $\vvbeta^{\prime}$ (and vice versa), we divide $\Delta x^\prime$ and $\Delta x$ (etc.) by $c \mkern.5mu \Delta t^\prime$ and $c \mkern.5mu \Delta t$, respectively, and evaluate the limits of the quotients as $c \mkern.5mu \Delta t^\prime \rightarrow 0$ and $c \mkern.5mu \Delta t \rightarrow 0$.\footnote{Exercise: use Equations \ref{eq:lt2} to show that $c \mkern.5mu \Delta t^\prime \rightarrow 0$ implies $c \mkern.5mu \Delta t \rightarrow 0$ for timelike- or lightlike-separated events. That is, show that $\lim_{c \mkern.5mu \Delta t^\prime \to 0} c \mkern.5mu \Delta t = 0$ for $\vert c \mkern.5mu \Delta t \vert \geq \vert \Delta \vv r \vert$. On physical grounds this is maybe ``obvious," but our derivation depends on it.} For example:
 \begin{equation*}
 \beta_x^\prime \equiv \dfrac{\dd x^\prime}{\dd (ct^\prime)} = \lim_{\substack{c \mkern.5mu \Delta t^\prime \to 0 \\[1.5pt] [c \mkern.5mu \Delta t \to 0]}} \, \frac{\Delta x^\prime}{c \mkern.5mu \Delta t^\prime} = \lim_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \, \frac{\gamma_{\textrm{rel}} \left( \Delta x - \beta_{\textrm{rel}} \, c \mkern.5mu \Delta t \right)}{\gamma_{\textrm{rel}} \left( c \mkern.5mu \Delta t - \beta_{\textrm{rel}} \, \Delta x \right)}
 \end{equation*}
 (by Equations \ref{eq:lt2}), and dividing numerator and denominator by $c \mkern.5mu \Delta t$:
 \begin{equation*}
-\beta_x^\prime = \frac{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( \dfrac{\Delta x}{c \mkern.5mu \Delta t} - \beta_{\textrm{rel}} \right) \hfill}{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( 1 - \beta_{\textrm{rel}} \, \dfrac{\Delta x}{c \mkern.5mu \Delta t} \right) } = \frac{\beta_x - \beta_{\textrm{rel}}}{1 - \beta_{x} \mkern1mu \beta_{\textrm{rel}}},
+\begin{aligned}
+\beta_x^\prime &= \frac{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( \dfrac{\Delta x}{c \mkern.5mu \Delta t} - \beta_{\textrm{rel}} \right) \hfill}{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( 1 - \beta_{\textrm{rel}} \, \dfrac{\Delta x}{c \mkern.5mu \Delta t} \right) } \\[5pt]
+&= \frac{\beta_x - \beta_{\textrm{rel}}}{1 - \beta_{x} \mkern1mu \beta_{\textrm{rel}}},
+\end{aligned}
 \end{equation*}
 and so on. Or we can take a shortcut: sidestep the limits and just ``divide" the infinitesimals in the first place (see Footnote \ref{fn:in}). Either way, we get:
 \begin{equation}\label{eq:vt}
@@ -871,7 +931,7 @@ and so on. Or we can take a shortcut: sidestep the limits and just ``divide" the
 \end{aligned}
 \end{equation}
 
-These vector components can be positive or negative, though standard configuration guarantees that $ \beta_x \geq \beta_x^\prime $.\footnote{Equal only if they're both $1$ or $-1$, as with a light wave moving parallel to the $x^{[\prime]}$-axis.} We see that even the components of velocity \emph{perpendicular} to the observers' axis of relative motion are nontrivially transformed. This is in contrast to classical Galilean relativity, where $v_y^{\prime} = v_y$ and $v_z^{\prime} = v_z$. In both theories, of course, the unprimed observer measures a different angle $\theta$ between $\vvbeta$ and the positive $x$-direction than the primed observer does ($\theta^\prime$) between $\vvbeta^{\prime}$ and the positive $x^\prime$-direction (assuming the angle isn't $0$ or $\pi$ in both frames). And in both theories, relationships between $\theta$ and $\theta^{\prime}$ can be found with simple trigonometry and the appropriate transformation of velocity components. Using the cosine function and Equations \ref{eq:vt}, we get for special relativity:
+These vector components can be positive or negative, though standard configuration guarantees that $ \beta_x \geq \beta_x^\prime $.\footnote{Equal only if they're both $1$ or $-1$, as with a light wave moving parallel to the $x^{[\prime]}$-axis.} We see that even the components of velocity \emph{perpendicular} to the boost axis are nontrivially transformed. This is in contrast to classical Galilean relativity, where $v_y^{\prime} = v_y$ and $v_z^{\prime} = v_z$. In both theories, of course, an unprimed observer measures a different angle $\theta$ between $\vvbeta$ and the positive $x$-direction than a primed observer does ($\theta^\prime$) between $\vvbeta^{\prime}$ and the positive $x^\prime$-direction (assuming the angle isn't $0$ or $\pi$ in both frames). And in both theories, relationships between $\theta$ and $\theta^{\prime}$ can be found with simple trigonometry and the appropriate transformation of velocity components. Using the cosine function and Equations \ref{eq:vt}, we get for special relativity:
 \begin{equation*}
 \begin{aligned}
 \beta^\prime \cos \theta^\prime &= \beta_x^\prime &\qquad \beta \cos \theta &= \beta_x \\[3pt]
@@ -884,7 +944,7 @@ When the third party whose velocity is being measured is a light wave, we have $
 \cos \theta^\prime =\frac{\cos \theta - \beta_{\textrm{rel}}}{1 - \beta_{\textrm{rel}} \cos \theta} \qquad \cos \theta =\frac{\cos \theta^\prime + \beta_{\textrm{rel}}}{1 + \beta_{\textrm{rel}} \cos \theta^\prime}.
 \end{equation}
 
-Equations \ref{eq:7} are pertinent to Einstein's thought experiment because source and moving observer don't agree on the angle between an emitted light wave and the axis of their relative motion. In the observer's frame, the light is ``tilted" toward the direction of the source's velocity vector, and by more than Galilean relativity would predict. Near the end of Section \ref{sssec:tc}, we alluded qualitatively to the fact that two light waves emitted in opposite directions according to the source do \emph{not} generally travel in opposite directions in other frames. Now we can actually crunch the numbers, even for observers moving near the speed of light relative to the source.
+Equations \ref{eq:7} are pertinent to Einstein's thought experiment because source and moving observer don't agree on the angle between an emitted light wave and the axis of their relative motion. In the observer's rest frame, the light is ``tilted" toward the direction of the source's velocity vector, and by more than Galilean relativity would predict. Near the end of Section \ref{sssec:tc}, we alluded qualitatively to the fact that two light waves emitted in opposite directions according to the source do \emph{not} generally travel in opposite directions in other frames. Now we can actually crunch the numbers, even for observers moving near the speed of light relative to the source.
 
 Because all traces of $\vvbeta$ and $\vvbeta^{\prime}$ have disappeared, we're free to drop the ``rel" subscript when we apply Equations \ref{eq:7}.
 
