@@ -380,7 +380,7 @@ We could leave it there, but we'll find it convenient to be a little more specif
 Naturally, standard configuration is not the only possibility. More general frame-configurations might drop the coinciding-origins requirement (we'll sometimes do this) or allow the Cartesian axes of one frame to be rotated with respect to those of the other (we won't do this). And there's nothing sacred about Cartesian coordinates! We'll stick with them because they make the math easy, but in principle no coordinate system is inherently more or less valid than any other.
 
 
-\subsubsection{The Invariant Spacetime Interval}
+\subsubsection{The Invariant Spacetime Interval}\label{sssec:interval}
 
 We'll adopt the view that the central quantity in special relativity is the \textbf{spacetime interval} between two events, defined like this:
 \begin{equation}\label{eq:sti}
@@ -431,7 +431,7 @@ Less trivial is the proof for a timelike interval. Two inertial frames in standa
 
 In the light clock's unprimed rest frame, events $\mathcal{D}$ and $\mathcal{A}$ occur at the same spatial location, since in this frame the bottom mirror doesn't move: $\Delta \vv r = \vv 0$. Next, the elapsed unprimed coordinate time between $\mathcal{D}$ and $\mathcal{A}$ is simply the time it takes the light to traverse the distance $d/2$ twice. In length-units, that's $c \mkern.5mu \Delta t = d$ (because light's normalized speed is one). For the unprimed frame, then, $(c \mkern.5mu \Delta t)^2 > ( \Delta \vv r )^2 = 0$, so the interval is timelike, and $(\Delta s)^2 = (c \mkern.5mu \Delta t)^2 - ( \Delta \vv r )^2 = (c \mkern.5mu \Delta t)^2 = d^2$.
 
-In the primed frame, the light clock moves in the negative $x^{\prime}$-direction (Figure \ref{f:lightclock-primed}). This means that between events $\mathcal{D}$ and $\mathcal{A}$, the light wave moves not only ``vertically" (parallel to the $y^{\prime}$-axis) but also ``horizontally" (the light's velocity has a negative $x^{\prime}$-component). The light's round-trip path therefore forms the legs of an isosceles triangle whose base is the bottom mirror's displacement $\vert \Delta \vv r^{\prime} \vert$ (the primed spatial separation between events $\mathcal{D}$ and $\mathcal{A}$). The triangle's height is the height of the light clock, which is still $d/2$,\footnote{\label{fn:lengthcontraction}Lengths perpendicular to the axis of relative motion mustn't change. Why? Consider a pipe passing through a barely wider pipe. If the pipes' diameters weren't invariant for the pipes' respective rest frames, then each pipe would ``say" that the other one's diameter has changed. But then how would they agree that the one pipe fits inside the other?} and its apex is the primed position of the reflection event $\mathcal{R}$. Drop an altitude from there to bisect the base, and we have a pair of congruent right triangles with catheti $d/2$ and $\vert \Delta \vv r^{\prime} \vert / 2$. The Pythagorean theorem gives the hypotenuse: $\sqrt{(d/2)^2 + (\Delta \vv r^{\prime} / 2)^2} = \sqrt{d^2 + (\Delta \vv r^{\prime})^2} / 2$. Twice that is the total distance the light travels: $\sqrt{d^2 + (\Delta \vv r^{\prime})^2}$. Since light's normalized speed is unity, that total distance is equivalently the primed coordinate-time interval between $\mathcal{D}$ and $\mathcal{A}$ (in length-units), meaning:  ${(c \mkern.5mu \Delta t^{\prime})^2 = d^2 + (\Delta \vv r^{\prime})^2}$. The primed spacetime interval between $\mathcal{D}$ and $\mathcal{A}$ is then $(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta \vv r^{\prime})^2 = d^2$, precisely as it was for the unprimed frame. Timelike intervals are invariant.\footnote{Have we only shown this for timelike intervals that happen to occur at the same spatial position for some inertial frame? Yes, but that covers all of them. Start in some frame for which $(c \mkern.5mu \Delta t)^2 > ( \Delta \vv r )^2$ (definition of timelike). That means the normalized speed needed to get from one event to the other, $\vert \Delta \vv r \vert / (c \mkern.5mu \Delta t)$, is less than one (it's subluminal). An inertial traveler moving at that speed can be present at both events. Call that traveler's frame unprimed. Set up a light clock with the right height and the right orientation with respect to the desired boost-axis, and our proof holds.}
+In the primed frame, the light clock moves in the negative $x^{\prime}$-direction (Figure \ref{f:lightclock-primed}). This means that between events $\mathcal{D}$ and $\mathcal{A}$, the light wave moves not only ``vertically" (parallel to the $y^{\prime}$-axis) but also ``horizontally" (the light's velocity has a negative $x^{\prime}$-component). The light's round-trip path therefore forms the legs of an isosceles triangle whose base is the bottom mirror's displacement $\vert \Delta \vv r^{\prime} \vert$ (the primed spatial separation between events $\mathcal{D}$ and $\mathcal{A}$). The triangle's height is the height of the light clock, which is still $d/2$,\footnote{\label{fn:lengthcontraction}Lengths perpendicular to the axis of relative motion mustn't change. Why? Consider a pipe passing through a barely wider pipe. If the pipes' diameters weren't invariant for the pipes' respective rest frames, then each pipe would ``say" that the other one's diameter has changed. But then how would they agree that the one pipe fits inside the other? If lengths perpendicular to boosts contract, then the narrower pipe says it won't fit anymore because the slightly wider pipe has shrunk, and the wider pipe says the narrower pipe fits with even more room to spare because it's gotten narrower yet. (Vice versa if boost-perpendicular lengths expand.) There must be agreement on what actually happens!} and its apex is the primed position of the reflection event $\mathcal{R}$. Drop an altitude from there to bisect the base, and we have a pair of congruent right triangles with catheti $d/2$ and $\vert \Delta \vv r^{\prime} \vert / 2$. The Pythagorean theorem gives the hypotenuse: $\sqrt{(d/2)^2 + (\Delta \vv r^{\prime} / 2)^2} = \sqrt{d^2 + (\Delta \vv r^{\prime})^2} / 2$. Twice that is the total distance the light travels: $\sqrt{d^2 + (\Delta \vv r^{\prime})^2}$. Since light's normalized speed is unity, that total distance is equivalently the primed coordinate-time interval between $\mathcal{D}$ and $\mathcal{A}$ (in length-units), meaning:  ${(c \mkern.5mu \Delta t^{\prime})^2 = d^2 + (\Delta \vv r^{\prime})^2}$. The primed spacetime interval between $\mathcal{D}$ and $\mathcal{A}$ is then $(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta \vv r^{\prime})^2 = d^2$, precisely as it was for the unprimed frame. Timelike intervals are invariant.\footnote{Have we only shown this for timelike intervals that happen to occur at the same spatial position for some inertial frame? Yes, but that covers all of them. Start in some frame for which $(c \mkern.5mu \Delta t)^2 > ( \Delta \vv r )^2$ (definition of timelike). That means the normalized speed needed to get from one event to the other, $\vert \Delta \vv r \vert / (c \mkern.5mu \Delta t)$, is less than one (it's subluminal). An inertial traveler moving at that speed can be present at both events. Call that traveler's frame unprimed. Set up a light clock with the right height and the right orientation with respect to the desired boost-axis, and our proof holds.}
 
 \begin{figure}[h]
 \centering
@@ -485,7 +485,7 @@ In the primed frame, the light clock moves in the negative $x^{\prime}$-directio
 \label{f:lightclock-primed}
 \end{figure}
 
-Now spacelike intervals. Two inertial frames in standard configuration once more. In the unprimed frame a light-emitter remains stationary at the origin. At coordinate time $ct = 0$ it emits two light waves, one in the positive $x$-direction and one in the negative $x$-direction; we'll label this emission event $\mathcal{E}$. On the $x$-axis are two stationary mirrors, one at $x = D/2$ and the other at $x = -D/2$. Simultaneously at time $ct = D / 2$ the light waves reflect off these mirrors (events $\mathcal{L}$ and $\mathcal{R}$, for left and right mirror).\footnote{We'll get to the relativity of simultaneity soon, but a quick note: events $\mathcal{L}$ and $\mathcal{R}$ will \emph{not} be simultaneous for the primed frame.} The waves then return to the origin at time $ct = D$ (final event $\mathcal{F}$). See Figure \ref{f:spacelike-unprimed}. The spacetime interval between $\mathcal{E}$ and $\mathcal{F}$ is timelike, since they occur at the same spatial location. The spacetime interval between $\mathcal{E}$ and $\mathcal{L}$ is lightlike, as are those between $\mathcal{L}$ and $\mathcal{F}$, between $\mathcal{E}$ and $\mathcal{R}$, and between $\mathcal{R}$ and $\mathcal{F}$. All these timelike and lightlike intervals we know to be invariant. The interval between $\mathcal{L}$ and $\mathcal{R}$ is \emph{spacelike}, however, since they occur simultaneously a distance $D$ apart. We need to show that it's invariant. The square of the timelike interval $\mathcal{E}$--$\mathcal{F}$ is $D^2$ (the squared coordinate-time interval $D^2$ minus the \emph{vanishing} squared spatial separation). The square of our spacelike interval $\mathcal{L}$--$\mathcal{R}$ is the additive inverse (at least in this frame): $-D^2$ (the \emph{vanishing} squared coordinate-time interval minus the squared spatial separation $D^2$).
+Now spacelike intervals. Two inertial frames in standard configuration once more. In the unprimed frame a light-emitter remains stationary at the origin. At coordinate time $ct = 0$ it emits two light waves, one in the positive $x$-direction and one in the negative $x$-direction; we'll label this emission event $\mathcal{E}$. On the $x$-axis are two stationary mirrors, one at $x = D/2$ and the other at $x = -D/2$. Simultaneously at time $ct = D / 2$ the light waves reflect off these mirrors (events $\mathcal{L}$ and $\mathcal{R}$, for left and right mirror). The waves then return to the origin at time $ct = D$ (final event $\mathcal{F}$). See Figure \ref{f:spacelike-unprimed}. The spacetime interval between $\mathcal{E}$ and $\mathcal{F}$ is timelike, since they occur at the same spatial location. The spacetime interval between $\mathcal{E}$ and $\mathcal{L}$ is lightlike, as are those between $\mathcal{L}$ and $\mathcal{F}$, between $\mathcal{E}$ and $\mathcal{R}$, and between $\mathcal{R}$ and $\mathcal{F}$. All these timelike and lightlike intervals we know to be invariant. The interval between $\mathcal{L}$ and $\mathcal{R}$ is \emph{spacelike}, however, since they occur simultaneously a distance $D$ apart. We need to show that it's invariant. The square of the timelike interval $\mathcal{E}$--$\mathcal{F}$ is $D^2$ (the squared coordinate-time interval $D^2$ minus the \emph{vanishing} squared spatial separation). The square of our spacelike interval $\mathcal{L}$--$\mathcal{R}$ is the additive inverse (at least in this frame): $-D^2$ (the \emph{vanishing} squared coordinate-time interval minus the squared spatial separation $D^2$).
 
 \begin{figure}[h]
 \centering
@@ -529,7 +529,11 @@ Now spacelike intervals. Two inertial frames in standard configuration once more
 \label{f:spacelike-unprimed}
 \end{figure}
 
-Now we must show that $(ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}})^2 - (x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}})^2 = - D^2$. We already know that $(ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}})^2 - (x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}})^2 = D^2$ (invariance of the timelike interval), so we just need to show $(ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}})^2 - (x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}})^2 = (x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}})^2 - (ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}})^2$. Lots of algebra. By the invariance of the lightlike intervals, we have:
+What about the primed frame, where the whole apparatus moves in the negative $x^{\prime}$-direction? Both light waves still leave the emitter together (event $\mathcal{E}$) and travel at light-speed, but the right mirror moves \emph{toward} the incoming light while the left mirror moves \emph{away} from it. It follows that in the primed frame, $\mathcal{R}$ happens before $\mathcal{L}$; the reflections are \emph{not} simultaneous! We won't dwell on this right now (more in coming sections), but it means we have to be careful.
+
+The plan: show that $(ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}})^2 - (x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}})^2 = - D^2$. We already know that $(ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}})^2 - (x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}})^2 = D^2$ (invariance of the timelike interval), so we just need to show $(ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}})^2 - (x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}})^2 = (x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}})^2 - (ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}})^2$. This will involve a bit of algebra, but nothing too difficult.
+
+Bring in the \emph{lightlike} intervals. By their invariance (and the fact that they vanish), we must have:
 \begin{itemize}
 \item $ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{E}} = + (x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{E}})$ (outbound $\mathcal{E} \rightarrow \mathcal{R}$)
 \item $ct^{\prime}_{\mathcal{L}} - ct^{\prime}_{\mathcal{E}} = - (x^{\prime}_{\mathcal{L}} - x^{\prime}_{\mathcal{E}})$ (outbound $\mathcal{E} \rightarrow \mathcal{L}$)
@@ -544,11 +548,11 @@ Sum the inbounds:
 \begin{equation*}
 2 ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}} = x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}} .
 \end{equation*}
-Right sides are equal, so equate the left sides and simplify:
+Right sides are equal, so equate the left sides and solve for $ct^{\prime}_{\mathcal{F}}$:
 \begin{equation*}
 ct^{\prime}_{\mathcal{F}} = ct^{\prime}_{\mathcal{R}} + ct^{\prime}_{\mathcal{L}} - ct^{\prime}_{\mathcal{E}} .
 \end{equation*}
-Next \emph{subtract} the outbounds:
+Next \emph{subtract} the outbounds (second from first):
 \begin{equation*}
 ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}} = x^{\prime}_{\mathcal{R}} + x^{\prime}_{\mathcal{L}} - 2 x^{\prime}_{\mathcal{E}} .
 \end{equation*}
@@ -556,7 +560,7 @@ And subtract the inbounds (first from second):
 \begin{equation*}
 ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}} = 2 x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}} .
 \end{equation*}
-Left sides are equal, so equate the right sides and simplify:
+Left sides are equal, so equate the right sides and solve for $x^{\prime}_{\mathcal{F}}$:
 \begin{equation*}
 x^{\prime}_{\mathcal{F}} = x^{\prime}_{\mathcal{R}} + x^{\prime}_{\mathcal{L}} - x^{\prime}_{\mathcal{E}} .
 \end{equation*}
@@ -579,14 +583,20 @@ D^2 &= (ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}})^2 - (x^{\prime}_{
 &= \cancel{( ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{E}})^2} + \bcancel{(ct^{\prime}_{\mathcal{L}} - ct^{\prime}_{\mathcal{E}} )^2} - 2 ( ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{E}}) (ct^{\prime}_{\mathcal{L}} - ct^{\prime}_{\mathcal{E}} ) \\
 & \quad - \cancel{( x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{E}} )^2} - \bcancel{( x^{\prime}_{\mathcal{L}}  - x^{\prime}_{\mathcal{E}} )^2} + 2 ( x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{E}} ) ( x^{\prime}_{\mathcal{L}}  - x^{\prime}_{\mathcal{E}} ) \\[3pt]
 &= - \big[ 2 ( ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{E}}) (ct^{\prime}_{\mathcal{L}} - ct^{\prime}_{\mathcal{E}} ) - 2 ( x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{E}} ) ( x^{\prime}_{\mathcal{L}}  - x^{\prime}_{\mathcal{E}} ) \big] \\[3pt]
-&= - D^2 .
+&\stackrel{\checkmark}{=} - D^2 .
 \end{aligned}
 \end{equation*}
 And that's it---spacelike intervals are invariant.
 
-Well, there are a couple of limitations we should acknowledge. First, we've only covered a boost along the ``line of sight" connecting the events $\mathcal{L}$ and $\mathcal{R}$ (simultaneous in the unprimed frame). Second, we haven't established that one \emph{can} always find an inertial frame for which spacelike-separated events are indeed simultaneous. Neither is cause for concern, as long as the equations relating an event's coordinate time and Cartesian coordinates in one frame to its counterparts in another frame are \emph{linear}. They are---otherwise choice of spatial origin and of which time to call $ct = 0$ would affect the \emph{physics}---and we'll soon derive them. So rest assured: a boost in \emph{any} direction leaves a spacelike interval invariant, and spacelike-separated events \emph{are} always simultaneous for some frame(s). All spacetime intervals are invariant.
+Well, there are a couple of loose ends. First, we've only covered a boost along the ``line of sight" connecting the simultaneous events $\mathcal{L}$ and $\mathcal{R}$ (from the unprimed frame). Second, we haven't established that one \emph{can} always find an inertial frame for which spacelike-separated events are simultaneous.
 
-\subsubsection{The Lorentz Transformation}\label{sssec:lt}
+Start with the line-of-sight business. In Footnote \ref{fn:lengthcontraction}, we made a quick argument from symmetry for why lengths perpendicular to a boost axis must be invariant (for the frames under consideration). Apply it to Figure \ref{f:spacelike-unprimed}: a boost along the $y$-axis must leave the distance between the mirrors unchanged ($D$), with the emitter still at their midpoint. In the new frame, then, the outbound light waves leave the emitter simultaneously (event $\mathcal{E}$) and cover equal distances (by symmetry) at equal speeds to reach their respective mirrors. The reflection events $\mathcal{L}$ and $\mathcal{R}$ must therefore occur simultaneously in this frame, too, and their squared interval is the (vanishing) squared coordinate-time interval minus their squared spatial separation: $-D^2$. Invariance maintained (and we've shown that a boost perpendicular to the line of sight of simultaneous events leaves them simultaneous).
+
+Next, show that there's always a frame for which spacelike-separated events are simultaneous. Call them $\mathcal{L}$ and $\mathcal{R}$ again. In a primed frame where they aren't simultaneous, their spacelike separation guarantees that they can serve as reflection-events for light emitted from a single event $\mathcal{E}$ somewhere between them. The light would then necessarily recombine at some later event between them, $\mathcal{F}$. Orient the $x^{\prime}$-axis on the line connecting the events' spatial positions, with $x^{\prime}_{\mathcal{R}} > x^{\prime}_{\mathcal{L}}$. The lightlike relations we used earlier still hold, and we have $ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}} = x^{\prime}_{\mathcal{R}} - x^{\prime}_{\mathcal{L}} = \Delta x^{\prime} > 0$ (sum the ``summed" equations) and $x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}} = ct^{\prime}_{\mathcal{R}} - ct^{\prime}_{\mathcal{L}} = c \mkern.5mu \Delta t^{\prime} \neq 0$ (sum the ``subtracted" equations), so spacelike separation of $\mathcal{L}$ and $\mathcal{R}$ ($\Delta x^{\prime} > \vert c \mkern.5mu \Delta t^{\prime} \vert$) means that an emitter leaving $\mathcal{E}$ in the appropriate direction will also be present at $\mathcal{F}$ if it moves at $\beta = \vert x^{\prime}_{\mathcal{F}} - x^{\prime}_{\mathcal{E}} \vert / (ct^{\prime}_{\mathcal{F}} - ct^{\prime}_{\mathcal{E}}) = \vert c \mkern.5mu \Delta t^{\prime} \vert / \Delta x^{\prime} < 1$. In the rest frame of that emitter, the waves depart together and return together at the same location, so by Einstein synchronization each one reflects halfway (in time) between departure and return---simultaneously. We've ``recovered" our original unprimed setup depicted in Figure \ref{f:spacelike-unprimed}.
+
+\emph{Now} we've covered all our bases. Frames for which the events are simultaneous can differ only by a ``perpendicular" boost and so agree on the interval. Other frames are a line-of-sight boost away and also agree on the interval. \emph{All} spacetime intervals are invariant!
+
+\subsubsection{Lorentz Transformation; Lorentz Factor}\label{sssec:lt}
 
 We spoke earlier of comparing the ``event-catalogs" for different inertial frames, but we have not yet shown how to \emph{make} such comparisons (or rather, how to predict them). If we know the coordinate time and spatial position of an event for one inertial frame, we should be able to figure out what they are for another inertial frame whose velocity relative to the first is given. In \emph{Newtonian} physics, the coordinates transform under a boost according to the \textbf{Galilean transformation} (and its inverse, on the right side below):
 \begin{equation*}
@@ -599,7 +609,7 @@ z^{\prime} &= z& z&= z^\prime ,
 \end{equation*}
 where the frames are in standard configuration (see Section \ref{sssec:standardconfig}), and where we ``reverted" to $t$ and $v$. How do things change in special relativity?
 
-An elegant way to answer that question starts with the observation that, \emph{under standard configuration}, the invariance of the interval implies the invariance of $(ct)^2 - x^2$, since $(ct)^2 - x^2 - y^2 - z^2$ is the squared interval between an arbitrary event and the event that constitutes the frames' shared spacetime origin (where $ct = ct^{\prime} = 0$ and $\vv r = \vv r ^{\prime} = \vv 0$), and since we (safely) assume that we'll still have $y^{\prime} = y$ and $z^{\prime} = z$ (see Footnote \ref{fn:lengthcontraction}). Defining $\chi_+ \equiv ct + x$ and $\chi_- \equiv ct - x$, we can express that invariant \emph{difference} as an invariant \emph{product}, $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = \chi_+ \mkern.5mu \chi_-$. This is nice because, unlike $ct$ and $x$, $\chi_+$ and $\chi_-$ aren't ``coupled" to each other under a boost: in the language of $\chi_+$ and $\chi_-$, the linear transformation that takes $ct$ and $x$ to $ct^{\prime}$ and $x^{\prime}$ can \emph{only} entail multiplying $\chi_-$ by some function of the frames' normalized relative speed $\beta$ and \emph{dividing $\chi_+$ by the same factor}.\footnote{``Linear" here means that we'll have $ct^{\prime} = A(\beta) ct + B(\beta) x$ and $x^{\prime} = C(\beta) x + D(\beta) ct$, where $ct$ and $x$ appear \emph{only to first order}. (The factors $A$, $B$, $C$, and $D$ are some functions of $\beta$, the frames' normalized relative speed.) As mentioned at the end of the previous section, if this weren't so---if, say, the transformation involved $x^2$---then choice of spacetime-origin event would affect the \emph{physics}, which is absurd. For $\chi_+$ and $\chi_-$, a linear transformation would be like $\chi_+^{\prime} = F(\beta) \chi_+ + G(\beta) \chi_-$ and $\chi_-^{\prime} = H(\beta) \chi_- + I(\beta) \chi_+$. Now the squared interval: $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = (F \chi_+ + G \chi_-)(H \chi_- + I \chi_+) = FI\chi_+^2 + GH\chi_-^2 + (FH + GI)\chi_+\chi_-$. Set that equal to $\chi_+ \mkern.5mu \chi_-$ (interval is invariant), and we find $FI = GH = 0$ and $FH + GI = 1$. So either $G = I = 0$ (with $F = H^{-1}$), or $F = H = 0$ (with $G = I^{-1}$). The former matches our claim; the latter ``swaps" $\chi_+$ and $\chi_-$, effectively flipping the $x^{\prime}$-axis and contradicting standard configuration.} In other words, to satisfy $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = \chi_+ \mkern.5mu \chi_-$, we're restricted to ${\chi_-^{\prime} = k \mkern.5mu \chi_-}$ and ${\chi_+^{\prime} = k^{-1} \mkern.5mu \chi_+}$ for some $k = k(\beta)$.\footnote{\label{fn:lcc}The $\chi_+$ and $\chi_-$ are called \textbf{light-cone coordinates}, and $k$ is the \textbf{Bondi $\bm{k} \mkern.5mu$-factor}. Our choice to define $k$ via ${\chi_-^{\prime} = k \mkern.5mu \chi_-}$ instead of ${\chi_+^{\prime} = k \mkern.5mu \chi_+}$ is just to match convention.} Now the algebra will be a breeze!
+An elegant way to answer that question starts with the observation that, \emph{under standard configuration}, the invariance of the interval implies the invariance of $(ct)^2 - x^2$, since $(ct)^2 - x^2 - y^2 - z^2$ is the squared interval between an arbitrary event and the event that constitutes the frames' shared spacetime origin (where $ct = ct^{\prime} = 0$ and $\vv r = \vv r ^{\prime} = \vv 0$), and since we (safely) assume that we'll still have $y^{\prime} = y$ and $z^{\prime} = z$ (see Footnote \ref{fn:lengthcontraction}). Defining $\chi_+ \equiv ct + x$ and $\chi_- \equiv ct - x$, we can express that invariant \emph{difference} as an invariant \emph{product}, $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = \chi_+ \mkern.5mu \chi_-$. This is nice because, unlike $ct$ and $x$, $\chi_+$ and $\chi_-$ aren't ``coupled" to each other under a boost: in the language of $\chi_+$ and $\chi_-$, the linear transformation that takes $ct$ and $x$ to $ct^{\prime}$ and $x^{\prime}$ can \emph{only} entail multiplying $\chi_-$ by some function of the frames' normalized relative speed $\beta$ and \emph{dividing $\chi_+$ by the same factor}.\footnote{``Linear" here means that we'll have $ct^{\prime} = A(\beta) ct + B(\beta) x$ and $x^{\prime} = C(\beta) x + D(\beta) ct$, where $ct$ and $x$ appear \emph{only to first order}. (The factors $A$, $B$, $C$, and $D$ are some functions of $\beta$, the frames' normalized relative speed.) If this weren't so---if, say, the transformation involved $x^2$---then choice of spacetime-origin event would affect the \emph{physics}, which is absurd. For $\chi_+$ and $\chi_-$, this means $\chi_+^{\prime} = F(\beta) \chi_+ + G(\beta) \chi_-$ and $\chi_-^{\prime} = H(\beta) \chi_- + I(\beta) \chi_+$. Now the squared interval: $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = (F \chi_+ + G \chi_-)(H \chi_- + I \chi_+) = FI\chi_+^2 + GH\chi_-^2 + (FH + GI)\chi_+\chi_-$. Set that equal to $\chi_+ \mkern.5mu \chi_-$ (interval is invariant), and we find $FI = GH = 0$ and $FH + GI = 1$. So either $G = I = 0$ (with $F = H^{-1}$), or $F = H = 0$ (with $G = I^{-1}$). The former matches our claim; the latter ``swaps" $\chi_+$ and $\chi_-$, effectively flipping the $x^{\prime}$-axis and contradicting standard configuration.} In other words, to satisfy $\chi_+^{\prime} \mkern.5mu \chi_-^{\prime} = \chi_+ \mkern.5mu \chi_-$, we're restricted to ${\chi_-^{\prime} = k \mkern.5mu \chi_-}$ and ${\chi_+^{\prime} = k^{-1} \mkern.5mu \chi_+}$ for some $k = k(\beta)$.\footnote{\label{fn:lcc}The $\chi_+$ and $\chi_-$ are called \textbf{light-cone coordinates}, and $k$ is the \textbf{Bondi $\bm{k} \mkern.5mu$-factor}. Our choice to define $k$ via ${\chi_-^{\prime} = k \mkern.5mu \chi_-}$ instead of ${\chi_+^{\prime} = k \mkern.5mu \chi_+}$ is just to match convention.} Now the algebra will be a breeze!
 
 From the definitions of $\chi_+$ and $\chi_-$, we have $\chi_+^{\prime} + \chi_-^{\prime} = 2ct^{\prime}$. Then:
 \begin{equation}\label{eq:ctp}
@@ -649,6 +659,23 @@ c \mkern.5mu \Delta t^{\prime} &= \gamma \left( c \mkern.5mu \Delta t - \beta \D
 \end{equation}
 with the inverse transformation on the right. Equations \ref{eq:lt2} have slightly broader applicability than Equations \ref{eq:lt}, as they don't require the frames to share a spacetime origin. Some jargon: a Lorentz transformation with a ``shift" of origin-event (a \emph{translation}) is a \textbf{Poincar\'e transformation} (or an ``inhomogeneous" Lorentz transformation). With Equations \ref{eq:lt2}, origin-shifts cancel out. Later we'll identify other sets of four quantities that transform together in the same way, and we'll say that they too transform Lorentzianly.
 
+Sanity check: do Equations \ref{eq:lt2} leave the spacetime interval invariant? If not, then we've made a mistake. In standard configuration, we can ignore the $y$ and $z$ coordinates without sacrificing generality:
+\begin{equation*}
+(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta x^{\prime})^2 = \big[ \gamma \left( c \mkern.5mu \Delta t - \beta \Delta x \right) \big] ^2 - \big[ \gamma \left( \Delta x - \beta \mkern1mu c \mkern.5mu \Delta t \right) \big]^2 .
+\end{equation*}
+After some algebra (that you should do!), that yields:
+\begin{equation*}
+\begin{aligned}
+(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta x^{\prime})^2 &= \gamma^2 \left( 1 - \beta^2 \right) \left[ (c \mkern.5mu \Delta t)^2 - ( \Delta x )^2 \right] \\[4pt]
+&= (c \mkern.5mu \Delta t)^2 - ( \Delta x )^2 ,
+\end{aligned}
+\end{equation*}
+by a \emph{very} useful identity that follows from $\gamma = 1/\sqrt{1 - \beta^2}$:
+\begin{equation}\label{eq:20}
+\gamma^{-2} = 1 - \beta^2
+\end{equation}
+(memorize it!). So $(\Delta s)^2 = (c \mkern.5mu \Delta t)^2 - ( \Delta \vv r )^2$ remains invariant, as it must.
+
 For the sake of completeness, let's derive the transformation for a boost in an arbitrary direction, $\hatbeta = \vvbeta / \beta$. Under standard configuration, Equations \ref{eq:lt} are in play, and we have (going from unprimed frame to primed) ${ \hatbeta = \langle 1, 0, 0 \rangle }$. With the position vector $\vv r = \langle x, y, z \rangle$, we've got ${ \vv r _\parallel = \langle x, 0, 0 \rangle }$ and ${\vv r _\perp = \langle 0, y, z \rangle}$ for the component-vectors of $\vv r$ that are parallel and perpendicular to the boost-direction (respectively the ``projection" of $\vv r$ onto $\hatbeta$ and the ``rejection" of $\vv r$ from $\hatbeta$). Since then $\vv r _\parallel \cdot \hatbeta = x$, substitution gives:
 \begin{equation*}
 c t^{\prime} = \gamma \big[ c t - \beta (\vv r _\parallel \cdot \hatbeta ) \big],
@@ -665,50 +692,245 @@ c t^{\prime} = \gamma \big[ c t - \beta ( \vv r \cdot \hatbeta ) \big] \qquad \q
 For the arbitrary-direction version of Equations \ref{eq:lt2}, replace $ct^{[\prime]}$ and $\vv r^{[\prime]}$ with $c \mkern.5mu \Delta t^{[\prime]}$ and $\Delta \vv r^{[\prime]}$ (and then the frames needn't even share an origin-event).
 
 
-\subsubsection{Relative Simultaneity, Time Dilation, Length Contraction}\label{sssec:td}
+\subsubsection{Simultaneity, Time Dilation, and Length Contraction}\label{sssec:td}
 
-From the Lorentz transformation for differences in the coordinates between events, we can derive many important results. The most novel is probably the inequality of $c \mkern.5mu \Delta t^{\prime}$ and $c \mkern.5mu \Delta t$, which holds even when one of them equals zero, as long as $\Delta x$ and $\Delta x^\prime$ don't also equal zero (this is the \textbf{relativity of simultaneity}). Let's now examine two others that we'll use in this paper: \textbf{time dilation} and \textbf{length contraction}.
+From the Lorentz transformation for differences in the coordinates between events, we can derive many important results. The most novel is probably the inequality of $c \mkern.5mu \Delta t^{\prime}$ and $c \mkern.5mu \Delta t$, which holds even when one of them equals zero, as long as $\Delta x$ and $\Delta x^\prime$ don't also equal zero (this is the \textbf{relativity of simultaneity}, which we glimpsed in Section \ref{sssec:interval} and will discuss further in Section \ref{sssec:sti2}). Let's now examine two others that we'll use in this paper.
 
-When $\Delta x^{\prime} = 0$ in Equations \ref{eq:lt2}, the expression for time dilation emerges: $c \mkern.5mu \Delta t = \gamma \mkern2mu c \mkern.5mu \Delta t^{\prime}$. In the special case that $\Delta x^{\prime} = \Delta y^{\prime} = \Delta z^{\prime} = 0$, the primed time $ct^{\prime}$ corresponds to the time logged by the wristwatch of an inertial traveler (real or imagined) who is physically present at both events. This invariant ``wristwatch time" is what we call the traveler's \textbf{proper time}, and we label it $c \mkern.5mu t_0$. Hence, $c \mkern.5mu \Delta t = \gamma \mkern2mu c \mkern.5mu \Delta t_0$ (where $ct$ is now actually the coordinate time in an \emph{arbitrary} inertial frame, standard configuration or no). For a traveler whose velocity isn't constant, we can still use infinitesimals: $c \, \dd t = \gamma \mkern2mu c \, \dd t_0$ (more on this in Section \ref{sssec:ds}).\footnote{\label{fn:ch}\emph{Can} we just use the infinitesimals? Isn't it possible that time dilation depends not only on relative velocity but also on acceleration? Good question. The \emph{assumption} that time dilation doesn't depend on acceleration is called the \textbf{clock hypothesis}; it's been experimentally confirmed to high precision.}
+When $\Delta x^{\prime} = 0$ in Equations \ref{eq:lt2}, the expression for \textbf{time dilation} emerges: $c \mkern.5mu \Delta t = \gamma \mkern2mu c \mkern.5mu \Delta t^{\prime}$. In the special case that $\Delta x^{\prime} = \Delta y^{\prime} = \Delta z^{\prime} = 0$, the primed time $ct^{\prime}$ corresponds to the time logged by the wristwatch of an inertial traveler (real or imagined) who is physically present at both events. This ``wristwatch time" is what we call the traveler's \textbf{proper time}, and we label it $c \mkern.5mu t_0$. It's invariant, since everyone must agree on the traveler's wristwatch-readings (the traveler's \emph{aging}!). Hence, $c \mkern.5mu \Delta t = \gamma \mkern2mu c \mkern.5mu \Delta t_0$ (where the primed frame can now be dispensed with---just a traveler's proper time and some inertial frame's coordinate time). For a traveler whose velocity isn't constant, we can still use infinitesimals: $c \, \dd t = \gamma \mkern2mu c \, \dd t_0$ (more on this in Section \ref{sssec:ds}).\footnote{\label{fn:ch}\emph{Can} we just use the infinitesimals? Isn't it possible that time dilation depends not only on relative velocity but also on acceleration? Good question. The \emph{assumption} that time dilation doesn't depend on acceleration is called the \textbf{clock hypothesis}; it's been experimentally confirmed to high precision.}
 
-To derive length contraction, we'll use time dilation.\footnote{If one instead uses the Lorentz transformation directly, one must remember that length is the distance between an object's endpoints \emph{at a single moment in coordinate time}. So in a given inertial frame, an observer measures the spatial separation of two \emph{simultaneous} events---one located at each of the object's endpoints.} Say a ruler has length $L_0$ in its rest frame (this is its \textbf{proper length}), and that a clock moving at speed $\beta$ relative to the ruler traverses its length in a time $c \mkern.5mu \Delta t$ (the ruler's rest frame is unprimed). We then have $\beta = L_0 / (c \mkern.5mu \Delta t)$. In the clock's (primed) rest frame, the entire length of the ruler $L^\prime$ passes the clock's location in a time $c \mkern.5mu \Delta t^\prime$, giving $\beta = L^\prime / (c \mkern.5mu \Delta t^\prime)$. Now we've got two expressions for the relative speed $\beta$. Put them together: $L_0 = L^\prime \mkern2mu c \mkern.5mu \Delta t / (c \mkern.5mu \Delta t^\prime) = \gamma L^\prime$ (by time dilation).\footnote{Be sure you understand how time dilation applies here. The clock, modeled as a particle, is the ``traveler" present at both events (the events being ``clock passes the first end of the ruler" and ``clock passes the other end of the ruler"). In the clock's rest frame (\emph{but not the ruler's}), these two events occur at the same spatial position.} So an object's length when moving is shorter than its proper length by a factor of $\gamma$. Note that an object's \emph{volume} when moving is likewise scaled down from its ``proper volume" by a factor of $\gamma$, since only the length along the axis of relative motion is contracted.
+To derive \textbf{length contraction}, we'll use time dilation.\footnote{If one instead uses the Lorentz transformation directly, one must remember that length is the distance between an object's endpoints \emph{at a single moment in coordinate time}. So in a given inertial frame, an observer measures the spatial separation of two \emph{simultaneous} events---one located at each of the object's endpoints.} Say a ruler has length $L_0$ in its rest frame---this is its \textbf{proper length}, trivially invariant (simply because it's defined as a measurement in a \emph{specified frame})---and suppose that a clock moving at speed $\beta$ relative to the ruler traverses its length in a time $c \mkern.5mu \Delta t$ (the ruler's rest frame is unprimed). We then have $\beta = L_0 / (c \mkern.5mu \Delta t)$. In the clock's (primed) rest frame, the entire length of the ruler $L^\prime$ passes the clock's location in a time $c \mkern.5mu \Delta t^\prime$, giving $\beta = L^\prime / (c \mkern.5mu \Delta t^\prime)$. Now we've got two expressions for the relative speed $\beta$. Put them together: $L_0 = L^\prime \mkern2mu c \mkern.5mu \Delta t / (c \mkern.5mu \Delta t^\prime) = \gamma L^\prime$ (by time dilation).\footnote{Be sure you understand how time dilation applies here. The clock, modeled as a particle, is the ``traveler" present at both events (the events being ``clock passes the first end of the ruler" and ``clock passes the other end of the ruler"). In the clock's rest frame (\emph{but not the ruler's}), these two events occur at the same spatial position.} So an object's length when moving is shorter than its proper length by a factor of $\gamma$. Note that an object's \emph{volume} when moving is likewise scaled down from its (trivially invariant) \textbf{proper volume} by a factor of $\gamma$, since only the length along the axis of relative motion is contracted.
 
 
-\subsubsection{More on the Spacetime Interval}\label{sssec:sti2}
-Before moving on, we'll say a few more things about the spacetime interval $\Delta s = [(c \mkern.5mu \Delta t)^2 - ( \Delta \vv r )^2]^{1/2}$. First, let's confirm that the Lorentz transformation keeps it invariant (if it doesn't, then we made a mistake when deriving the Lorentz transformation from the interval's invariance!). In standard configuration, we can ignore the $y$ and $z$ coordinates without sacrificing generality:
-\begin{equation*}
-(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta x^{\prime})^2 = \big[ \gamma \left( c \mkern.5mu \Delta t - \beta \Delta x \right) \big] ^2 - \big[ \gamma \left( \Delta x - \beta \mkern1mu c \mkern.5mu \Delta t \right) \big]^2 ,
-\end{equation*}
-which, after some algebra (that you should do!), yields:
-\begin{equation*}
-\begin{aligned}
-(c \mkern.5mu \Delta t^{\prime})^2 - (\Delta x^{\prime})^2 &= \gamma^2 \left( 1 - \beta^2 \right) \left[ (c \mkern.5mu \Delta t)^2 - ( \Delta x )^2 \right] \\[4pt]
-&= (c \mkern.5mu \Delta t)^2 - ( \Delta x )^2 ,
-\end{aligned}
-\end{equation*}
-by a \emph{very} useful identity that follows from $\gamma = 1/\sqrt{1 - \beta^2}$:
-\begin{equation}\label{eq:20}
-\gamma^{-2} = 1 - \beta^2 .
-\end{equation}
-So $(\Delta s)^2 = (c \mkern.5mu \Delta t)^2 - ( \Delta \vv r )^2$ remains invariant, as it must.
+\subsubsection{Light Cones, Spacetime Diagrams, and World Lines}\label{sssec:sti2}
 
-Let's also be more explicit about the physical significance of the different ``types" of interval we introduced earlier:
+We're now in a position to be more explicit about the physical significance of the different ``types" of spacetime interval we introduced in Section \ref{sssec:interval}:
 \begin{itemize}
-\item When $(\Delta s)^2<0$, the interval is spacelike, and $\lvert (\Delta s)^2 \rvert ^{1/2} = \Delta s / \mathrm{i}$ represents the \textbf{proper distance} between two events, which is their spatial separation in an inertial frame for which they occur simultaneously (there are infinitely many such frames, since motion perpendicular to the line connecting the locations of simultaneous events doesn't ``break" their simultaneity). Nothing---not even a light signal---can travel from one event to the other. The events cannot have a causal relationship, and their chronological order depends on one's frame of reference.
-\item When $(\Delta s)^2>0$, the interval is timelike, and $\lvert(\Delta s)^2\rvert ^{1/2} = \Delta s $ represents the \textbf{inertial proper time interval} between the events, which is the proper time $c \mkern.5mu \Delta t_0$ that elapses for an inertial traveler who journeys from one event to the other.\footnote{\label{fn:pma}The qualifier \emph{inertial} is crucial because noninertial journeys between timelike-separated events are possible, too. But among all travelers who make the journey, it's the inertial one who ages the most en route (we won't show this until Section \ref{sssec:ele}). This maximal aging---the inertial traveler's elapsed proper time---is the spacetime interval between the events.} Equivalently, it's the coordinate time that elapses between the events in the unique inertial frame for which they occur at the same location. The events may be causally related, and their chronological order is fixed.
+\item When $(\Delta s)^2<0$, the interval is spacelike, and $\lvert (\Delta s)^2 \rvert ^{1/2} = \Delta s / \mathrm{i}$ represents the \textbf{proper distance} between two events, which is their spatial separation in an inertial frame for which they occur simultaneously (because then $c \mkern.5mu \Delta t = 0$).\footnote{Proper \emph{distance} pertains to event-pairs; proper \emph{length} pertains to an object.} There are infinitely many such frames, since motion perpendicular to the line connecting the locations of simultaneous events doesn't ``break" their simultaneity, as we argued in Section \ref{sssec:interval} (and can confirm with Equations \ref{eq:lt2}, using $c \mkern.5mu \Delta t = \Delta x = 0$ but nonzero $\Delta y$ or $\Delta z$). Nothing---not even a light signal---can travel from one event to the other. The events cannot have a causal relationship, and their chronological order depends on one's frame of reference (if you have trouble convincing yourself of this, keep reading this section).
+\item When $(\Delta s)^2>0$, the interval is timelike, and $\lvert(\Delta s)^2\rvert ^{1/2} = \Delta s $ represents the \textbf{inertial proper time interval} between the events, which is the proper time $c \mkern.5mu \Delta t_0$ that elapses for an inertial traveler who journeys from one event to the other.\footnote{\label{fn:pma}The qualifier \emph{inertial} is crucial. Noninertial travelers can journey between timelike-separated events, too, but the inertial traveler ages the most en route (we won't show this until Section \ref{sssec:ele}). This maximal aging---the inertial traveler's elapsed proper time---is the spacetime interval between the events.} Equivalently, it's the coordinate time that elapses between the events in the unique inertial frame for which they occur at the same location (because then $\Delta \vv r = \vv 0$).\footnote{By ``unique inertial frame" here I'm thinking only of the frame's \emph{velocity} (relative to some other reference inertial frame). Changing the coordinate system by rotating the Cartesian axes or translating the origin (say) wouldn't affect the elapsed coordinate time.} The events may be causally related, and their chronological order is fixed.
 \item When $(\Delta s)^2=0$, the interval is lightlike or null, meaning that there's no inertial frame in which the events occur simultaneously or at the same location. Only a signal moving at the speed of light can travel from one event to the other. The events may be causally related (by such a signal), and their chronological order is fixed.
 \end{itemize}
+
+A convenient way to conceptualize all this is with reference to a given event's \textbf{light cone}. For any event $\mathcal{Q}$, the light cone is the set of all events in spacetime that are lightlike-separated from $\mathcal{Q}$. The \emph{past} light cone comprises all such events that precede $\mathcal{Q}$ chronologically; the \emph{future} light cone comprises those that chronologically \emph{follow} $\mathcal{Q}$. All events that are timelike-separated from $\mathcal{Q}$ are ``inside" the light cone (future ones inside the future light cone, past ones inside the past light cone). All spacelike-separated events are ``outside" the light cone.
+
+Why the word \emph{cone}? Because of how the light cone looks in a \textbf{spacetime diagram} (also known as a \textbf{Minkowski diagram}). We'll take a look in a moment, but first let's discuss the diagrams themselves. The simplest kind picks out some inertial frame, draws its $x$-axis horizontal, and adds a vertical axis representing the frame's coordinate time $ct$ (``the $ct$-axis," characterized by $x = y = z = 0$). See Figure \ref{f:worldlines}. All points in the diagram represent events in the $ct$/$x$-plane ($y = z = 0$). For instance, the origin of the diagram is the frame's origin-event, with $ct = x = y = z = 0$. Since the time-axis is $ct$ (length-units), a line with slope $c \mkern.5mu \Delta t / \Delta x = \pm 1$ (tilted at $45^\circ$ either way) represents the path that a light wave could take in the $ct$/$x$-plane. A ``path through spacetime" is called a \textbf{world line}. Unless otherwise stated, a world line in the diagram represents a path that's \emph{confined} to the $ct$/$x$-plane (as opposed to the projection onto the plane of a path with other or varying $y$- and $z$-coordinates). So a light wave's world line is a diagonal on the diagram, and a subluminal particle's world line is a curve that's everywhere steeper than $45^\circ$ (slope-magnitude $1 / \beta > 1$). If a particle is inertial then its world line is straight. And if that particle is at rest in this frame then its world line is vertical (parallel to the $ct$-axis, with infinite/undefined slope).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+\def\top{3.2} % world-line extent in ct
+
+% --- Axes ---
+\draw[->, thin] (-3.8,0) -- (5.3,0) node[right] {$x$};
+\draw[->, thin] (0,-0.9) -- (0,{\top+0.7}) node[above] {$ct$};
+
+% --- At rest (vertical) ---
+\draw[thick] (-3.1,-0.5) -- (-3.1,\top);
+\node[font=\small, anchor=south] at (-3.1,\top) {at rest};
+
+% --- Inertial, beta = 1/2 (slope 2) ---
+\draw[thick] (-2.15,-0.5) -- ({-1.9+\top/2},\top);
+\node[font=\small, anchor=south east] at ({-1.9+\top/2},\top) {inertial};
+
+% --- Light (slope 1) ---
+\draw[thick] (-0.5,-0.5) -- (\top,\top);
+\node[font=\small, anchor=south east] at (\top+0.1,\top) {light};
+
+% --- Accelerating (arbitrary curve, everywhere steeper than 45 degrees) ---
+% x(ct) = 4.0 + 0.5 sin(1.4 ct) + 0.15 ct, so |dx/d(ct)| <= 0.85 < 1
+\draw[thick, domain=-0.5:\top, smooth, samples=80]
+  plot ({4.0 + 0.5*sin(1.4*\x r) + 0.15*\x}, {\x});
+\node[font=\small, anchor=south west] at ({4.0 + 0.5*sin(1.4*\top r) + 0.15*\top - 0.1}, \top) {accelerating};
+
+% --- A sample event ---
+\fill (-3.1,1.6) circle (2.5pt);
+\node[font=\small, anchor=east] at (-3.2,1.6) {$\mathcal{E}$};
+
+\end{tikzpicture}
+\caption{World lines in a $ct$/$x$ spacetime diagram. Each point is an event ($\mathcal{E}$, for example). A particle at rest in this frame has a vertical world line. An inertial particle moving at $\beta = 1/2$ has a straight world line with slope $2$. A light wave's world line has slope $1$. An accelerating particle's world line curves, but it's everywhere steeper than $45^\circ$.}
+\label{f:worldlines}
+\end{figure}
+
+Next, look at Figure \ref{f:lightcone}. This ``three-dimensional" spacetime diagram adds a $y$-axis and depicts the light cone for the origin-event $\mathcal{Q}$ ($z = 0$ for the diagram). Here the word \emph{cone} is self-explanatory. Now picture a subluminal particle present at $\mathcal{Q}$. If its world line were drawn in Figure \ref{f:lightcone}, it could conceivably be arbitrarily curved, provided it passed through the origin and was everywhere steeper than the cone's surface (i.e., always tilted less than $45^\circ$ from the $ct$-direction). It would then necessarily remain \emph{inside} the past and future cones. What about a light wave emitted or received at $\mathcal{Q}$? If \emph{its} world line were drawn in the diagram, it would be a straight line \emph{on} the light cone. The cone divides spacetime: events on or inside it can have a causal relationship with $\mathcal{Q}$; events outside of it cannot.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+\def\ext{3.0} % light-cone extent
+
+% --- Light cone (lightlike lines through the origin-event) ---
+\draw[thick] (-\ext,-\ext) -- (\ext,\ext);
+\draw[thick] (-\ext,\ext) -- (\ext,-\ext);
+
+% --- Perspective ellipses suggesting the suppressed y-direction ---
+\draw[thick] (0,\ext) ellipse ({\ext} and 0.4);
+\draw[thick] (-\ext,-\ext) arc[start angle=180, end angle=360, x radius=\ext, y radius=0.4];
+\draw[thick, dashed] (\ext,-\ext) arc[start angle=0, end angle=180, x radius=\ext, y radius=0.4];
+
+% --- Axes ---
+\draw[->, thin] ({-\ext-0.6},0) -- ({\ext+0.8},0) node[right] {$x$};
+\draw[->, thin] (0,{-\ext-0.7}) -- (0,{\ext+1.0}) node[above] {$ct$};
+\draw[->, thin] (0,0) -- (1.75,1.2) node[above right, inner sep=1pt] {$y$}; % perspective (into page = up-right)
+
+% --- Origin-event ---
+\fill (0,0) circle (2.5pt);
+\node[font=\small] (qlabel) at (1.35, -0.5) {$\mathcal{Q}$};
+\draw[->] (qlabel.west) -- (0.16, -0.055);
+
+% --- Region labels ---
+\node[font=\small, align=center] at (0.89, 2.12) {timelike\\future};
+\node[font=\small, align=center] at (0.89, -2.07) {timelike\\past};
+\node[font=\small] at (2.7, 0.47) {spacelike};
+\node[font=\small] at (-2.7, 0.47) {spacelike};
+
+% --- Lightlike labels ---
+\node[font=\small, rotate=45, anchor=south, inner sep=3pt] at (-1.85, -1.85) {lightlike past};
+\node[font=\small, rotate=-45, anchor=north, inner sep=3pt] at (-1.8, 1.8) {lightlike future};
+
+\end{tikzpicture}
+\caption{A $ct$/$x$/$y$ spacetime diagram showing the light cone of event $\mathcal{Q}$, placed at this frame's spacetime origin.}
+\label{f:lightcone}
+\end{figure}
+
+Unfortunately, there's no good way to depict the fourth axis ($z$) in the diagram. We \emph{could} draw a purely \emph{spatial} three-dimensional diagram of the light cone at some fixed coordinate time $ct$. It would feature a sphere centered on $\mathcal{Q}$'s spatial position, with every point representing an event at time $ct$ in that frame. Events inside the sphere would be timelike-separated from $\mathcal{Q}$, events outside spacelike-separated, and events on the surface lightlike-separated. If $ct < 0$ (before $\mathcal{Q}$), then the sphere would be a snapshot of the past light cone, and subsequent snapshots would have the sphere shrinking until becoming a ``point" at $\mathcal{Q}$ itself ($ct = 0$). If $ct > 0$ (after $\mathcal{Q}$), the sphere would be the future light cone, and it would grow with time.
+
+You may have noticed that in Figure \ref{f:lightcone} I did not label ``spacelike past" or ``spacelike future" (or ``spacelike present"). I could have, but I didn't want to sully the diagram with frame-dependent region-labels. Remember: spacelike-separated events have no fixed chronological order. The light cone and the labeled regions, by contrast, exist independent of any particular frame. To see this, and to better appreciate the relativity of simultaneity, let's draw a primed frame's axes on a $ct$/$x$ spacetime diagram (standard configuration). We need the Lorentz transformation and a little thought. The $ct^{\prime}$-axis in our picture will represent the set of events in the $ct$/$x$-plane for which $x^{\prime} = 0$ (this is what axes \emph{are}!). Likewise, the $x^\prime$-axis will represent the set of events for which $ct^{\prime} = 0$. Then setting $x^{\prime} = 0$ in Equations \ref{eq:lt} gives $ct = x / \beta$ for the $ct^{\prime}$-axis (slope $1 / \beta$), and setting $ct^{\prime} = 0$ gives $ct = \beta x$ for the $x^{\prime}$-axis (slope $\beta$). Since $1 > \beta > 0$, and since the primed and unprimed frames share an origin event, the result is Figure \ref{f:primedaxes}, where the primed axes have reciprocal slopes and pass through the origin from the third quadrant to the first.
+
+The dashed lines in Figure \ref{f:primedaxes} are $ct = \pm x$, with slopes $\pm 1$. They represent a cross section of the origin-event's light cone. Plug $ct = \pm x$ into Equations \ref{eq:lt}, obtain $ct^{\prime} = \pm x^{\prime}$, and conclude that the light cone is indeed an \emph{invariant} construct, as we claimed. (Alternative explanation: the light cone is the set of events lightlike-separated from the origin-event, and intervals are invariant.) Moreover, the Lorentz transformation gives $ct^{\prime} = \gamma (1 \mp \beta) ct$ when $ct = \pm x$, and since $\gamma (1 \mp \beta) > 0$, the sign of $ct^{\prime}$ matches the sign of $ct$ on the light cone (i.e., ``lightlike future" and ``lightlike past" are invariant conditions).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+% --- Unprimed axes ---
+\draw[->, thin] (-3.6,0) -- (3.8,0) node[right] {$x$};
+\draw[->, thin] (0,-3.4) -- (0,3.8) node[above] {$ct$};
+
+% --- Primed axes (beta = 2/5): ct' has slope 1/beta = 5/2, x' has slope beta = 2/5 ---
+\draw[->, thin] (-1.28,-3.2) -- (1.4,3.5) node[above right, inner sep=1pt] {$ct^{\prime}$};
+\draw[->, thin] (-3.4,-1.36) -- (3.6,1.44) node[right] {$x^{\prime}$};
+
+% --- Lightlike world lines through the origin (same in both frames) ---
+\draw[dashed] (0,0) -- (3.2,3.2);
+\draw[dashed] (0,0) -- (-3.2,-3.2);
+\draw[dashed] (0,0) -- (-3.2,3.2);
+\draw[dashed] (0,0) -- (3.2,-3.2);
+
+\end{tikzpicture}
+\caption{A primed frame's axes on a $ct$/$x$ spacetime diagram (standard configuration, $\beta = 2/5$). Lightlike world lines through the origin are dashed.}
+\label{f:primedaxes}
+\end{figure}
+
+The next step is to realize, first, that any line \emph{parallel} to the $x$-axis represents a set of events that share a $ct$ (again, this is just how axes work), and second, that any line parallel to the $x^{\prime}$-axis represents a set of events that share a $ct^{\prime}$. The primed part isn't ``just how axes work," though, since the diagram isn't built from the primed coordinates. Rather, it follows from the linearity of the Lorentz transformation: with $ct^{\prime}$ held constant, Equations \ref{eq:lt} give $ct = \beta x + C$ for constant $C = ct^{\prime} / \gamma$, and that's a line with slope $\beta$ (as the $x^{\prime}$-axis is). Lines of shared coordinate time are called \textbf{lines of simultaneity}. Figure \ref{f:simultaneity} is like Figure \ref{f:primedaxes} but with the addition of some lines of simultaneity (dotted) and a pair of spacelike-separated events $\mathcal{A}$ and $\mathcal{B}$ (and with the lightlike world lines removed). In the unprimed frame, $\mathcal{A}$ lies on an earlier line of simultaneity than $\mathcal{B}$ does ($\mathcal{A}$'s horizontal line crosses the $ct$-axis closer to the $x$-axis than does $\mathcal{B}$'s); but in the primed frame, $\mathcal{B}$ lies on an earlier line of simultaneity than $\mathcal{A}$ does ($\mathcal{B}$'s slanted line crosses the $ct^{\prime}$-axis closer to the $x^{\prime}$-axis than does $\mathcal{A}$'s). So the chronological order of spacelike-separated events is indeed frame-dependent.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+% beta = 2/5.  Unit = 0.8.  Events: A = (x, ct) = (-1.6, 0.8) [= (-2, 1) units], B = (2.2, 1.6) [= (2.75, 2) units]
+% Each family of simultaneity lines is evenly spaced, starting from its own axis:
+%   unprimed: ct = 0 (x-axis), 0.8 (A), 1.6 (B)
+%   primed (ct = 2x/5 + b): b = 0 (x'-axis), 0.72 (B), 1.44 (A)
+% So A is first in the unprimed frame, B is first in the primed frame.
+
+% --- Unprimed axes ---
+\draw[->, thin] (-3.6,0) -- (3.8,0) node[right] {$x$};
+\draw[->, thin] (0,-3.4) -- (0,3.8) node[above] {$ct$};
+
+% --- Primed axes ---
+\draw[->, thin] (-1.28,-3.2) -- (1.4,3.5) node[above right, inner sep=1pt] {$ct^{\prime}$};
+\draw[->, thin] (-3.4,-1.36) -- (3.6,1.44) node[right] {$x^{\prime}$};
+
+% --- Unprimed lines of simultaneity (dotted, horizontal) through A and B ---
+\draw[dotted, thick] (-3.4,0.8) -- (3.6,0.8);
+\draw[dotted, thick] (-3.4,1.6) -- (3.6,1.6);
+
+% --- Primed lines of simultaneity (dotted, slope 2/5) through A and B ---
+\draw[dotted, thick] (-3.4,0.08) -- (3.6,2.88);   % through A: ct = 2x/5 + 1.44
+\draw[dotted, thick] (-3.4,-0.64) -- (3.6,2.16);   % through B: ct = 2x/5 + 0.72
+
+% --- Events ---
+\fill (-1.6,0.8) circle (2.5pt);
+\node[font=\small, anchor=south east, inner sep=1.5pt] at (-1.65,0.86) {$\mathcal{A}$};
+\fill (2.2,1.6) circle (2.5pt);
+\node[font=\small, anchor=north west, inner sep=1.5pt] at (2.25,1.54) {$\mathcal{B}$};
+
+\end{tikzpicture}
+\caption{The axes of Figure \ref{f:primedaxes} ($\beta = 2/5$), plus: a couple of unprimed lines of simultaneity (dotted, parallel to the $x$-axis); a couple of primed lines of simultaneity (dotted, parallel to the $x^{\prime}$-axis); and a pair of spacelike-separated events, $\mathcal{A}$ and $\mathcal{B}$. In the unprimed frame, $\mathcal{A}$ occurs before $\mathcal{B}$. In the primed frame, $\mathcal{B}$ happens first.}
+\label{f:simultaneity}
+\end{figure}
+
+And of course there must be an ``in between" frame for which $\mathcal{A}$ and $\mathcal{B}$ lie on the \emph{same} line of simultaneity (a family of frames, recall, because a boost along $y$ or $z$ would then maintain the events' simultaneity). To Lorentz-transform to it from the unprimed frame, set the boost parameter $\beta$ to the slope of a line through $\mathcal{A}$ and $\mathcal{B}$. Note that you couldn't do this if the events were timelike-separated, since then the slope of a connecting segment would have magnitude greater than one, and boost parameter $\beta$ must be strictly \emph{less} than one. And if you can't boost them simultaneous, then you can't boost ``past" their simultaneity to reverse their chronological order. ``Timelike future" and ``timelike past" are invariant conditions.
+
+Beware that in Figure \ref{f:simultaneity}, the coordinate times of the unprimed lines of simultaneity do \emph{not} equal those of the corresponding primed ones. Each frame does have three equally spaced lines of simultaneity ($x^{[\prime]}$-axis included), but I chose them to match the events I drew, not with any inter-frame calibration in mind. If the unprimed ones are $ct = 0$, $ct = 1$, and $ct = 2$ (in meters), then the values of the primed ones are determined by the Lorentz transformation.\footnote{It's not a bad exercise to do the math. Use $x = -2$ for $\mathcal{A}$.} Now suppose we wanted to draw a diagram with integer-meter ticks on all unprimed and primed axes. How might we do it in practice? The simplest way is to leverage the invariance of the spacetime interval. First draw the unprimed axes. Give them regular integer ticks. Next draw two reference \emph{hyperbolas} (each with two branches): $(ct)^2 - x^2 = 1$ and $(ct)^2 - x^2 = -1$. The hyperbolas represent the set of events in the $ct$/$x$-plane whose squared spacetime interval with respect to the origin is $\pm 1$; one crosses the $ct$-axis at $ct = \pm 1$, the other crosses the $x$-axis at $x = \pm 1$. Finally, draw the primed axes. By interval invariance, the ticks $ct^{\prime} = \pm 1$ and $x^{\prime} = \pm 1$ must likewise go where axis and hyperbola intersect (use $\pm 1 = (ct^{\prime})^2 - x^{\prime \mkern1mu 2}$ and set $ct^{\prime}$ or $x^{\prime}$ to zero). Further ticks go at regular intervals (linearity). See Figure \ref{f:calibration}. If $\pm 1$ isn't a convenient calibration unit, use other reference hyperbolas.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=8pt, width=5pt]}, scale=1.0]
+
+% beta = 2/5, gamma = 5/sqrt(21) = 1.091089.  Unit = 1.
+% ct'-axis direction (beta, 1)/|.| = (0.371391, 0.928477); x'-axis direction (0.928477, 0.371391).
+% Primed tick n sits at n*gamma*(beta, 1) on the ct'-axis and n*gamma*(1, beta) on the x'-axis.
+\def\g{1.091089}
+\def\b{0.4}
+\def\tk{0.08} % tick half-length
+
+% --- Unprimed axes ---
+\draw[->, thin] (-3.6,0) -- (3.8,0) node[right] {$x$};
+\draw[->, thin] (0,-3.4) -- (0,3.8) node[above] {$ct$};
+
+% --- Primed axes ---
+\draw[->, thin] (-1.36,-3.4) -- (1.48,3.7) node[above right, inner sep=1pt] {$ct^{\prime}$};
+\draw[->, thin] (-3.4,-1.36) -- (3.9,1.56) node[right] {$x^{\prime}$};
+
+% --- Primed grid lines (dotted): ct' = n (parallel to x'-axis) and x' = n (parallel to ct'-axis) ---
+\begin{scope}
+\clip (-3.2,-3.2) rectangle (3.2,3.2);
+\foreach \n in {-3,-2,-1,1,2,3} {
+  \draw[dotted] ({\n*\g*\b - 8}, {\n*\g - 8*\b}) -- ({\n*\g*\b + 8}, {\n*\g + 8*\b});
+  \draw[dotted] ({\n*\g - 8*\b}, {\n*\g*\b - 8}) -- ({\n*\g + 8*\b}, {\n*\g*\b + 8});
+}
+\end{scope}
+
+% --- Calibration hyperbolas: (ct)^2 - x^2 = 1 (timelike branches) and = -1 (spacelike branches) ---
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({\x}, {sqrt(1 + \x*\x)});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({\x}, {-sqrt(1 + \x*\x)});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({sqrt(1 + \x*\x)}, {\x});
+\draw[thick, domain=-3.0:3.0, smooth, samples=60] plot ({-sqrt(1 + \x*\x)}, {\x});
+
+% --- Ticks ---
+\foreach \n in {-3,-2,-1,1,2,3} {
+  \draw (\n,-\tk) -- (\n,\tk);
+  \draw (-\tk,\n) -- (\tk,\n);
+  \draw ({\n*\g*\b - \tk*0.928477}, {\n*\g - \tk*0.371391}) -- ({\n*\g*\b + \tk*0.928477}, {\n*\g + \tk*0.371391}); % parallel to x'-axis
+  \draw ({\n*\g - \tk*0.371391}, {\n*\g*\b - \tk*0.928477}) -- ({\n*\g + \tk*0.371391}, {\n*\g*\b + \tk*0.928477}); % parallel to ct'-axis
+}
+
+% --- Unit labels ---
+\node[font=\scriptsize, anchor=north] at (2,-0.1) {$2$};
+\node[font=\scriptsize, anchor=east] at (-0.1,2) {$2$};
+\node[font=\scriptsize, anchor=west, inner sep=1.5pt] at ({2*\g*\b + 0.1}, {2*\g - 0.04}) {$2$}; % ct' = 2
+\node[font=\scriptsize, anchor=north, inner sep=1.5pt] at ({2*\g + 0.06}, {2*\g*\b - 0.1}) {$2$}; % x' = 2
+
+\end{tikzpicture}
+\caption{The primed axes are calibrated using the hyperbolas $(ct)^2 - x^2 = \pm 1$. Primed grid lines are dotted (lines of simultaneity are parallel to the $x^{\prime}$-axis).}
+\label{f:calibration}
+\end{figure}
 
 
 \subsubsection{Velocities, Angles, and the Aberration of Light}\label{sssec:va}
 
-In deriving the relativistic transformation rules for velocity components, we must not confuse the relative speed of two inertial observers in standard configuration with their measurements of some third party's velocity. To that end, let's append the subscript ``rel" to the observers' relative speed for now ($\beta_{\textrm{rel}}$), and also to the corresponding Lorentz factor: $\gamma_{\textrm{rel}} = (1 - \beta_{\textrm{rel}}^2)^{-1/2}$. Then $\vvbeta$ and $\vvbeta^{\prime}$ are the observers' measurements of the third party's velocity. To find how the components of $\vvbeta$ transform into those of $\vvbeta^{\prime}$ (and vice versa), we divide $\Delta x^\prime$ and $\Delta x$ (etc.) by $c \mkern.5mu \Delta t^\prime$ and $c \mkern.5mu \Delta t$, respectively, and evaluate the limits of the quotients as $c \mkern.5mu \Delta t^\prime \rightarrow 0$ and $c \mkern.5mu \Delta t \rightarrow 0$.\footnote{Exercise: use Equations \ref{eq:lt2} to show that $c \mkern.5mu \Delta t^\prime \rightarrow 0$ implies $c \mkern.5mu \Delta t \rightarrow 0$ for timelike- or lightlike-separated events. That is, show that $\lim_{c \mkern.5mu \Delta t^\prime \to 0} c \mkern.5mu \Delta t = 0$ for $\vert c \mkern.5mu \Delta t \vert \geq \vert \Delta \vv r \vert$.} For example:
+How do velocity components transform under a Lorentz boost? In answering, we must not confuse the relative speed of two inertial frames in standard configuration with their measurements of some third party's velocity. To that end, let's append the subscript ``rel" to the frames' relative speed for now ($\beta_{\textrm{rel}}$), and also to the corresponding Lorentz factor: $\gamma_{\textrm{rel}} = (1 - \beta_{\textrm{rel}}^2)^{-1/2}$. Then $\vvbeta$ and $\vvbeta^{\prime}$ are the frames' measurements of the third party's velocity. To find how the components of $\vvbeta$ transform into those of $\vvbeta^{\prime}$ (and vice versa), we divide $\Delta x^\prime$ and $\Delta x$ (etc.) by $c \mkern.5mu \Delta t^\prime$ and $c \mkern.5mu \Delta t$, respectively, and evaluate the limits of the quotients as $c \mkern.5mu \Delta t^\prime \rightarrow 0$ and $c \mkern.5mu \Delta t \rightarrow 0$.\footnote{Exercise: use Equations \ref{eq:lt2} to show that $c \mkern.5mu \Delta t^\prime \rightarrow 0$ implies $c \mkern.5mu \Delta t \rightarrow 0$ for timelike- or lightlike-separated events. That is, show that $\lim_{c \mkern.5mu \Delta t^\prime \to 0} c \mkern.5mu \Delta t = 0$ for $\vert c \mkern.5mu \Delta t \vert \geq \vert \Delta \vv r \vert$. On physical grounds this is maybe ``obvious," but our derivation depends on it.} For example:
 \begin{equation*}
 \beta_x^\prime \equiv \dfrac{\dd x^\prime}{\dd (ct^\prime)} = \lim_{\substack{c \mkern.5mu \Delta t^\prime \to 0 \\[1.5pt] [c \mkern.5mu \Delta t \to 0]}} \, \frac{\Delta x^\prime}{c \mkern.5mu \Delta t^\prime} = \lim_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \, \frac{\gamma_{\textrm{rel}} \left( \Delta x - \beta_{\textrm{rel}} \, c \mkern.5mu \Delta t \right)}{\gamma_{\textrm{rel}} \left( c \mkern.5mu \Delta t - \beta_{\textrm{rel}} \, \Delta x \right)}
 \end{equation*}
 (by Equations \ref{eq:lt2}), and dividing numerator and denominator by $c \mkern.5mu \Delta t$:
 \begin{equation*}
-\beta_x^\prime = \frac{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( \dfrac{\Delta x}{c \mkern.5mu \Delta t} - \beta_{\textrm{rel}} \right) \hfill}{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( 1 - \beta_{\textrm{rel}} \, \dfrac{\Delta x}{c \mkern.5mu \Delta t} \right) } = \frac{\beta_x - \beta_{\textrm{rel}}}{1 - \beta_{x} \mkern1mu \beta_{\textrm{rel}}},
+\begin{aligned}
+\beta_x^\prime &= \frac{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( \dfrac{\Delta x}{c \mkern.5mu \Delta t} - \beta_{\textrm{rel}} \right) \hfill}{\lim\limits_{\substack{\\ c \mkern.5mu \Delta t \to 0}} \left( 1 - \beta_{\textrm{rel}} \, \dfrac{\Delta x}{c \mkern.5mu \Delta t} \right) } \\[5pt]
+&= \frac{\beta_x - \beta_{\textrm{rel}}}{1 - \beta_{x} \mkern1mu \beta_{\textrm{rel}}},
+\end{aligned}
 \end{equation*}
 and so on. Or we can take a shortcut: sidestep the limits and just ``divide" the infinitesimals in the first place (see Footnote \ref{fn:in}). Either way, we get:
 \begin{equation}\label{eq:vt}
@@ -719,7 +941,7 @@ and so on. Or we can take a shortcut: sidestep the limits and just ``divide" the
 \end{aligned}
 \end{equation}
 
-These vector components can be positive or negative, though standard configuration guarantees that $ \beta_x \geq \beta_x^\prime $.\footnote{Equal only if they're both $1$ or $-1$, as with a light wave moving parallel to the $x^{[\prime]}$-axis.} We see that even the components of velocity \emph{perpendicular} to the observers' axis of relative motion are nontrivially transformed. This is in contrast to classical Galilean relativity, where $v_y^{\prime} = v_y$ and $v_z^{\prime} = v_z$. In both theories, of course, the unprimed observer measures a different angle $\theta$ between $\vvbeta$ and the positive $x$-direction than the primed observer does ($\theta^\prime$) between $\vvbeta^{\prime}$ and the positive $x^\prime$-direction (assuming the angle isn't $0$ or $\pi$ in both frames). And in both theories, relationships between $\theta$ and $\theta^{\prime}$ can be found with simple trigonometry and the appropriate transformation of velocity components. Using the cosine function and Equations \ref{eq:vt}, we get for special relativity:
+These vector components can be positive or negative, though standard configuration guarantees that $ \beta_x \geq \beta_x^\prime $.\footnote{Equal only if they're both $1$ or $-1$, as with a light wave moving parallel to the $x^{[\prime]}$-axis.} We see that even the components of velocity \emph{perpendicular} to the boost axis are nontrivially transformed. This is in contrast to classical Galilean relativity, where $v_y^{\prime} = v_y$ and $v_z^{\prime} = v_z$. In both theories, of course, an unprimed observer measures a different angle $\theta$ between $\vvbeta$ and the positive $x$-direction than a primed observer does ($\theta^\prime$) between $\vvbeta^{\prime}$ and the positive $x^\prime$-direction (assuming the angle isn't $0$ or $\pi$ in both frames). And in both theories, relationships between $\theta$ and $\theta^{\prime}$ can be found with simple trigonometry and the appropriate transformation of velocity components. Using the cosine function and Equations \ref{eq:vt}, we get for special relativity:
 \begin{equation*}
 \begin{aligned}
 \beta^\prime \cos \theta^\prime &= \beta_x^\prime &\qquad \beta \cos \theta &= \beta_x \\[3pt]
@@ -732,7 +954,7 @@ When the third party whose velocity is being measured is a light wave, we have $
 \cos \theta^\prime =\frac{\cos \theta - \beta_{\textrm{rel}}}{1 - \beta_{\textrm{rel}} \cos \theta} \qquad \cos \theta =\frac{\cos \theta^\prime + \beta_{\textrm{rel}}}{1 + \beta_{\textrm{rel}} \cos \theta^\prime}.
 \end{equation}
 
-Equations \ref{eq:7} are pertinent to Einstein's thought experiment because source and moving observer don't agree on the angle between an emitted light wave and the axis of their relative motion. In the observer's frame, the light is ``tilted" toward the direction of the source's velocity vector, and by more than Galilean relativity would predict. Near the end of Section \ref{sssec:tc}, we alluded qualitatively to the fact that two light waves emitted in opposite directions according to the source do \emph{not} generally travel in opposite directions in other frames. Now we can actually crunch the numbers, even for observers moving near the speed of light relative to the source.
+Equations \ref{eq:7} are pertinent to Einstein's thought experiment because source and moving observer don't agree on the angle between an emitted light wave and the axis of their relative motion. In the observer's rest frame, the light is ``tilted" toward the direction of the source's velocity vector, and by more than Galilean relativity would predict. Near the end of Section \ref{sssec:tc}, we alluded qualitatively to the fact that two light waves emitted in opposite directions according to the source do \emph{not} generally travel in opposite directions in other frames. Now we can actually crunch the numbers, even for observers moving near the speed of light relative to the source.
 
 Because all traces of $\vvbeta$ and $\vvbeta^{\prime}$ have disappeared, we're free to drop the ``rel" subscript when we apply Equations \ref{eq:7}.
 
@@ -1129,7 +1351,7 @@ where $\Delta s$ is the invariant spacetime interval between two events (Equatio
 
 \subsubsection{The Spacetime Distance-Analogue}\label{sssec:ds}
 
-It's important to understand that proper time $ct_0$ isn't restricted to inertial travelers. Proper time is the wristwatch time of \emph{any} traveler.\footnote{\label{fn:tr}In this discussion, we model an accelerating ``traveler" as a point particle.} To reckon the proper time interval $c \mkern.5mu \Delta t_0$ for a noninertial journey, we'd use calculus. First we'd chop up the traveler's path through spacetime (the traveler's \textbf{world line}) into infinitely small segments, each constituting an ``instantaneous" journey with its own \emph{infinitesimal} timelike interval, as above but with d's instead of deltas:
+It's important to understand that proper time $ct_0$ isn't restricted to inertial travelers. Proper time is the wristwatch time of \emph{any} traveler.\footnote{\label{fn:tr}In this discussion, we model an accelerating ``traveler" as a point particle.} To reckon the proper time interval $c \mkern.5mu \Delta t_0$ for a noninertial journey, we'd use calculus. First we'd chop up the traveler's path through spacetime (the traveler's \emph{world line}, recall) into infinitely small segments, each constituting an ``instantaneous" journey with its own \emph{infinitesimal} timelike interval, as above but with d's instead of deltas:
 \begin{equation}\label{eq:24}
 \boxed{(\dd s)^2 =(c \, \dd t)^2 - (\dd \vv r)^2} \, .
 \end{equation}
@@ -1562,7 +1784,7 @@ The $\mathrm{i}$ is physically meaningless, an artifact of the ($+$$-$$-$$-$) si
 \item A four-vector is lightlike (null) if the magnitude of its spatial three-vector component is equal to the absolute value of its time component.
 \end{itemize}
 
-Timelike and (nonzero) lightlike vectors are further classified as either \textbf{future-pointing} or \textbf{past-pointing}, depending on whether their time component is positive or negative, respectively. The set of future-pointing lightlike vectors originating from an event $\mathcal{Q}$ defines the event's \textbf{future light cone}; their endpoints are the events in spacetime that can be reached by a light signal emitted from $\mathcal{Q}$. The set of past-pointing lightlike vectors originating from $\mathcal{Q}$ defines the event's \textbf{past light cone}; their endpoints are the events that could have sent a light signal to $\mathcal{Q}$.
+Timelike and (nonzero) lightlike vectors are further classified as either \textbf{future-pointing} or \textbf{past-pointing}, depending on whether their time component is positive or negative, respectively. Recall the discussion of light cones from Section \ref{sssec:sti2}. The set of future-pointing lightlike vectors originating from an event $\mathcal{Q}$ is another (equivalent) way to define the event's future light cone; their endpoints are the events in spacetime that can be reached by a light signal emitted from $\mathcal{Q}$. The set of past-pointing lightlike vectors originating from $\mathcal{Q}$ can define the event's past light cone; their endpoints are the events that could have sent a light signal to $\mathcal{Q}$.
 
 Here are some rules about four-vector orthogonality:
 \begin{itemize}
@@ -2598,7 +2820,7 @@ The right sides of these expressions stand out: by Equation \ref{eq:25}, we know
 & \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
 \end{aligned}
 \end{equation}
-Since the only variables left are the spacetime coordinates $x$ and $ct$ (parameterized by $ct_0$), Equation \ref{eq:hm} is a hyperbola in the $ct$/$x$-plane. One of its two branches traces the accelerating traveler's world line: if $\zeta_{0 \mkern2mu x} > 0$, then it's the branch that opens in the positive $x$-direction; if $\zeta_{0 \mkern2mu x} < 0$, then it's the branch that opens in the negative $x$-direction.\footnote{To recover the ``parabolic motion" we know from Newtonian mechanics, we can apply the Taylor series $\cosh{q} = 1 + q^2/2! + q^4/4! + q^6/6! + \dots$ to Equation \ref{eq:x2} ($\gamma = \cosh{\phi_x}$). For sufficiently small $| \phi_x | = | \phi_{x \mkern1mu \textrm{i} } + \zeta_{0 \mkern1mu x} \mkern2mu ct_0 |$ and $| \phi_{x \mkern1mu \textrm{i} } |$:
+Since the only variables left are the spacetime coordinates $x$ and $ct$ (parameterized by $ct_0$), Equation \ref{eq:hm} is a hyperbola in the $ct$/$x$-plane (we'll now choose $y_{\textrm{i}} = z_{\textrm{i}} = 0$). One of its two branches traces the accelerating traveler's world line: if $\zeta_{0 \mkern2mu x} > 0$, then it's the branch that opens in the positive $x$-direction; if $\zeta_{0 \mkern2mu x} < 0$, then it's the branch that opens in the negative $x$-direction.\footnote{To recover the ``parabolic motion" we know from Newtonian mechanics, we can apply the Taylor series $\cosh{q} = 1 + q^2/2! + q^4/4! + q^6/6! + \dots$ to Equation \ref{eq:x2} ($\gamma = \cosh{\phi_x}$). For sufficiently small $| \phi_x | = | \phi_{x \mkern1mu \textrm{i} } + \zeta_{0 \mkern1mu x} \mkern2mu ct_0 |$ and $| \phi_{x \mkern1mu \textrm{i} } |$:
 \begin{equation*}
 \begin{split}
 x(ct_0) &\approx x_{\mathrm{i}} + \dfrac{ \left[ 1 + \frac{1}{2} \big( \phi_{x \mkern1mu \textrm{i} } + \zeta_{0 \mkern1mu x} \mkern2mu ct_0 \big)^2 \right] \vphantom{\big|_{\mathstrut_{\mathstrut_{A}}}}  - \Bigl[ 1 + \frac{1}{2} \phi^2_{x \mkern1mu \textrm{i} } \Bigr] }{ \zeta_{0 \mkern1mu x}}\\
@@ -2609,13 +2831,7 @@ With $\zeta_{0 \mkern1mu x} \approx \zeta_{x}$ and $ct_0 \approx ct$ (set $ct_{\
 \begin{equation*}
 x(ct_0) \approx x_{\mathrm{i}} \, + \, \beta_{x \mkern1mu \mathrm{i} } \mkern2mu ct \, + \, \dfrac{1}{2} \mkern1mu \zeta_{x} (ct)^2 \left[ = x_{\mathrm{i}} \, + \, v_{x \mkern1mu \mathrm{i} } \mkern2mu t \, + \, \dfrac{1}{2} \mkern1mu a_{x} t^2 \right] .
 \end{equation*}
-} Figure \ref{f:equilateralhyperbola} illustrates a special case of the positive-$x$ branch. Refer to it while reading the next few paragraphs.
-
-Equation \ref{eq:hm} is an \emph{equilateral} (or \emph{rectangular}) hyperbola, meaning that its asymptotes have slopes $c \mkern.5mu \Delta t / \Delta x = \pm \, 1$ and intersect at right angles at the hyperbola's center. Specifically, the asymptotes are the lines
-\begin{equation*}
-ct = \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) \pm \left[  x - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \right) \right],
-\end{equation*}
-and the hyperbola's center is the event in spacetime whose coordinates in this frame are $ct = ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$ and $x = x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}$ (and whatever the accelerating traveler's $y$ and $z$ coordinates are---they're constant, remember).
+} Figure \ref{f:equilateralhyperbola} illustrates a special case of the positive-$x$ branch. Refer to it while reading the next few paragraphs (and revisit Section \ref{sssec:sti2} if you need a refresher on spacetime diagrams).
 
 \begin{figure}[h]
 \centering
@@ -2683,9 +2899,15 @@ and the hyperbola's center is the event in spacetime whose coordinates in this f
 \node[font=\scriptsize, rotate=-43] at (-2.3, 1.9) {slope $= -1$};
 
 \end{tikzpicture}
-\caption{The ``hyperbolic motion" of Equation~\ref{eq:hm}, for $\zeta_{0 \mkern1mu x} > 0$ and with the center event conveniently placed at this frame's spacetime origin (i.e., $ct_{\mathrm{i}} = \omega_{x\,\mathrm{i}} / \zeta_{0 \mkern1mu x}$ and $x_{\mathrm{i}} = \gamma_{\mathrm{i}} / \zeta_{0 \mkern1mu x}$). The hyperbola is the accelerating traveler's world line, arrows indicating the direction of increasing proper time $ct_0$. The asymptotes have slopes $c\mkern.5mu\Delta t / \Delta x = \pm\,1$ and meet at right angles at the center. The vertex is this frame's ``turnaround event" (where/when the traveler is momentarily at rest), simultaneous with the center event. The proper distance $\Delta s / \mathrm{i}$ between center event and \emph{any} event on the world line (e.g., $\mathcal{Q}$) is the constant $1/\zeta_{0 \mkern1mu x}$. A standard-configuration Lorentz boost leaves the hyperbola ``intact"; one such boost makes event $\mathcal{Q}$ the turnaround event (but the hyperbola's center is always the same ``center event").}
+\caption{The hyperbolic motion of Equation \ref{eq:hm}, for $\zeta_{0 \mkern1mu x} > 0$ and with the center event conveniently placed at this frame's spacetime origin (i.e., $ct_{\mathrm{i}} = \omega_{x\,\mathrm{i}} / \zeta_{0 \mkern1mu x}$ and $x_{\mathrm{i}} = \gamma_{\mathrm{i}} / \zeta_{0 \mkern1mu x}$). The hyperbola is the accelerating traveler's world line, arrows indicating the direction of increasing proper time $ct_0$. The asymptotes have slopes $c\mkern.5mu\Delta t / \Delta x = \pm\,1$ and meet at right angles at the center. The vertex is this frame's ``turnaround event" (where/when the traveler is momentarily at rest), simultaneous with the center event. The proper distance $\Delta s / \mathrm{i}$ between center event and \emph{any} event on the world line (e.g., $\mathcal{Q}$) is the constant $1/\zeta_{0 \mkern1mu x}$. A standard-configuration Lorentz boost leaves the hyperbola ``intact"; one such boost makes event $\mathcal{Q}$ the turnaround event (but the hyperbola's center is always the same ``center event").}
 \label{f:equilateralhyperbola}
 \end{figure}
+
+Equation \ref{eq:hm} is an \emph{equilateral} (or \emph{rectangular}) hyperbola, meaning that its asymptotes have slopes $c \mkern.5mu \Delta t / \Delta x = \pm \, 1$ and intersect at right angles at the hyperbola's center. Specifically, the asymptotes are the lines
+\begin{equation*}
+ct = \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) \pm \left[  x - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \right) \right],
+\end{equation*}
+and the hyperbola's center is the event in spacetime whose coordinates in this frame are $ct = ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$ and $x = x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}$ (and $y = z = 0$).
 
 There are some intriguing consequences to all this. First, notice that Equation \ref{eq:hm} tells us the spacetime interval $\Delta s$ between a given event on the accelerating traveler's world line and the event that is the hyperbola's center (henceforth the ``center event"):
 \begin{equation*}
@@ -2711,7 +2933,7 @@ and
 \end{equation*}
 (by Equation \ref{eq:25}). So we see again that in each instantaneous rest frame, the center event is simultaneous with the traveler's coming to momentary rest and occurs a distance $|1 / \zeta_{0 \mkern2mu x}|$ away from the traveler.
 
-Next, consider the asymptotes. With their slopes of $\pm \, 1$, they correspond to \emph{lightlike} world lines. In fact, let's go ahead and imagine that they \emph{are} the world lines of two pulses of light that were emitted infinitely long ago---one from far off in the negative $x$-direction and aimed in the positive $x$-direction, the other vice versa, and both with constant $y$ and $z$ coordinates identical to the accelerating traveler's. The pulses then intersect at the center event $(ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}, \, x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}, \, y_{\mathrm{i}}, \, z_{\mathrm{i}})$. Asymptotes being lines that the hyperbola approaches but never reaches, our qualifying inertial observers would say that one pulse approaches but never reaches the traveler, while the other was arbitrarily \emph{close} to the traveler in the distant past but always a smidge ahead. And as far as the accelerating traveler is concerned, the ``eternal" center event a fixed distance $|1 / \zeta_{0 \mkern2mu x}|$ away constitutes the pulses' entire existence!\footnote{Again, we're assuming that the traveler is using the time and space coordinates of the current instantaneous rest frame. There are other options.} They always were and always will be intersecting. We arrive at the inescapable conclusion that \emph{a traveler with constant proper acceleration will ``outrun" a pulse of light that's approaching from the direction opposite to the acceleration}, provided that the light is at least a proper distance $|1 / \zeta_{0 \mkern2mu x}|$ away.
+Next, consider the asymptotes. With their slopes of $\pm \, 1$, they correspond to \emph{lightlike} world lines. In fact, let's go ahead and imagine that they \emph{are} the world lines of two pulses of light that were emitted infinitely long ago---one from far off in the negative $x$-direction and aimed in the positive $x$-direction, the other vice versa, and both with constant $y$ and $z$ coordinates identical to the accelerating traveler's. The pulses then intersect at the center event $(ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}, \, x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}, \, 0, \, 0)$. Asymptotes being lines that the hyperbola approaches but never reaches, our qualifying inertial observers would say that one pulse approaches but never reaches the traveler, while the other was arbitrarily \emph{close} to the traveler in the distant past but always a smidge ahead. And as far as the accelerating traveler is concerned, the ``eternal" center event a fixed distance $|1 / \zeta_{0 \mkern2mu x}|$ away constitutes the pulses' entire existence!\footnote{Again, we're assuming that the traveler is using the time and space coordinates of the current instantaneous rest frame. There are other options.} They always were and always will be intersecting. We arrive at the inescapable conclusion that \emph{a traveler with constant proper acceleration will ``outrun" a pulse of light that's approaching from the direction opposite to the acceleration}, provided that the light is at least a proper distance $|1 / \zeta_{0 \mkern2mu x}|$ away.
 
 Since information can travel no faster than $\beta = 1$, it also follows that information about any event \emph{beyond} the ``approaching" asymptote (the one that comes arbitrarily close to the relevant hyperbola branch in the \emph{future}) will never reach the ever-accelerating traveler. That asymptote then represents an unphysical but nonetheless meaningful ``boundary" in spacetime---called the \textbf{future Rindler horizon}---that ``splits" the $ct$/$x$-plane into two regions: a ``knowable" region populated by events whose existence the traveler may learn of, and an ``unknowable" region populated by events whose existence the traveler must remain forever ignorant of.\footnote{The future Rindler horizon (named after Wolfgang Rindler) is quite like the \textbf{event horizon} of a \textbf{black hole}, though the former's existence depends on the traveler's ``choice" to continue accelerating, whereas the latter is a gravitational phenomenon.} The other asymptote (the one that was arbitrarily close to the accelerating traveler in the \emph{past}) is the \textbf{past Rindler horizon}, and it splits the $ct$/$x$-plane into two regions as well: a ``pingable" region that can receive light signals from the traveler, and an ``unpingable" region that cannot.\footnote{Don't mistake this for a statement that \emph{observers} in the unpingable region can never receive signals from the traveler. On the contrary, an inertial observer in the unpingable region will eventually ``cross" the past horizon and enter the pingable region. Our accelerating traveler, on the other hand, will never cross the future horizon and enter the unknowable region.} Altogether the asymptotes quarter the $ct$/$x$-plane into four \textbf{Rindler wedges}: one contains the traveler's world line and is both knowable and pingable; a second is knowable but unpingable (it's behind the past horizon but not the future horizon); a third is pingable but unknowable (behind the future horizon but not the past horizon); and the last is both unknowable and unpingable (behind both Rindler horizons). This is all illustrated in Figure \ref{f:hypmotion}.
 
@@ -2763,7 +2985,7 @@ Since information can travel no faster than $\beta = 1$, it also follows that in
 
 \subsubsection{Hyperbolic Motion with Four-Vectors}
 
-As a reward for our hard work, let's examine hyperbolic motion in a more elegant way, with four-vectors. We'll start with the ``ideal" proper-time-based formulas, Equations \ref{eq:idealhyperbolic}. That means constant proper acceleration in the positive $x$-direction with magnitude $\zeta_0$, zero initial speed, a zero initial coordinate time (i.e., $ct(ct_0 = 0) = 0$), and an initial $x$-coordinate of $1/\zeta_0$. Let's also set the (constant) $y$- and $z$-coordinates to zero. As a function of proper time, then, the traveler's four-position in this frame \emph{with the hyperbola's ``center event" selected as the origin} is:
+As a reward for our hard work, let's examine hyperbolic motion in a more elegant way, with four-vectors. We'll start with the ``ideal" proper-time-based formulas, Equations \ref{eq:idealhyperbolic}. That means constant proper acceleration in the positive $x$-direction with magnitude $\zeta_0$, zero initial speed, a zero initial coordinate time (i.e., $ct(ct_0 = 0) = 0$), and an initial $x$-coordinate of $1/\zeta_0$. Let's also again set the (constant) $y$- and $z$-coordinates to zero. As a function of proper time, then, the traveler's four-position in this frame \emph{with the hyperbola's ``center event" selected as the origin} is:
 \begin{equation}\label{eq:idealhyperbolicR}
 \vv R (ct_0) = \left \langle \frac{\sinh \big( \zeta_0 \mkern2mu ct_0 \big)}{\zeta_0}, \, \frac{\cosh \big( \zeta_0 \mkern2mu ct_0 \big)}{\zeta_0}, \, 0, \, 0 \right \rangle .
 \end{equation}
@@ -3083,7 +3305,7 @@ If the continuous distribution is also \emph{fluid-like}, by which I mean it has
 \begin{equation*}
 \rho_0 = \lim\limits_{\substack{\\ \Delta V_0 \to 0}} \, \dfrac{\Delta q}{\Delta V_0} = \dfrac{\dd q}{\dd V_0} = \dfrac{1}{\gamma} \, \dfrac{\dd q}{\dd V} = \dfrac{\rho}{\gamma},
 \end{equation*}
-where $V_0$ is the distribution's \textbf{proper volume}---that is, its volume as measured in its rest frame, an invariant. (The Lorentz factor comes from length contraction along the boost axis: $V_0 = \gamma V$. See Section \ref{sssec:td}.) Since both charge and proper volume are invariant, the proper charge density is, too.
+where $V_0$ is the distribution's \emph{proper volume}---that is, its volume as measured in its rest frame, an invariant (see Section \ref{sssec:td}). (The Lorentz factor comes from length contraction along the boost axis: $V_0 = \gamma V$.) Since both charge and proper volume are invariant, the proper charge density is, too.
 
 Now we play a little make-believe. Temporarily, we pretend that all the charge in the universe can be modeled as one continuous, fluid-like distribution. If this is so (it isn't), then we can associate a proper charge density with every event in spacetime and regard it as a scalar field ${\rho_0 = \rho_0 (\vv R)}$. We might even think of this spacetime scalar field as fundamental, and conceive of charge ``merely" as the quantity we get when we take the volume-integral of $\rho = \gamma \rho_0$ over some spatial region in some inertial frame. (Well, you don't have to, but I do think it's helpful in classical field theory to adopt a density-first mindset, or at least to contemplate it.)
 
