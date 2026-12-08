@@ -2596,6 +2596,8 @@ Nicer, yes? Good things tend to happen when you recast your calculus in terms of
 
 \subsection[Advanced Rectilinear Kinematics: Constant Proper Acceleration]{Advanced Rectilinear Kinematics:\\ Constant Proper Acceleration}\label{ssec:ak}
 
+\subsubsection{The Three-Vector Approach Described (and Declined)}
+
 With an important caveat, the Newtonian kinematic equations for constant acceleration are still applicable in special relativity, provided that only \emph{coordinate} quantities appear in them. This is merely a matter of defining velocity and acceleration as the first and second $ct$-derivatives of position. In our notation, for example, and using the subscript i for \emph{initial} values ($ct = 0$):\footnote{It's common to use the naught subscript for initial values, but we're already using that for \emph{proper} quantities.}
 \begin{equation*}
 \begin{aligned}
@@ -2616,231 +2618,115 @@ which is a parabola (\textbf{parabolic motion} through spacetime). The important
 
 But these equations aren't very \emph{interesting} in special relativity, for the simple reason that coordinate acceleration can only be constant in one inertial frame. Much more interesting is the case of constant \emph{proper} acceleration $\vvzeta_{\mkern1mu 0}$, which can be maintained indefinitely (fuel considerations aside) and whose magnitude is invariant. In general, Equation \ref{eq:pa} gives:
 \begin{equation*}
-\int_0^{ct} \left( \gamma^3 \vvzeta_{\parallel \vvbeta} + \gamma^2 \vvzeta_{\perp \vvbeta} \right) c \, \dd t = \int_0^{ct} \vvzeta_{\mkern1mu 0} \, c \, \dd t ,
+\int_0^{ct} \left( \gamma^3 \vvzeta_{\parallel \vvbeta} + \gamma^2 \vvzeta_{\perp \vvbeta} \right) c \, \dd t = \int_0^{ct} \vvzeta_{\mkern1mu 0} \, c \, \dd t .
 \end{equation*}
-or in terms of the traveler's proper time:
-\begin{equation*}
-\int_0^{ct_0} \left( \gamma^3 \vvzeta_{\parallel \vvbeta} + \gamma^2 \vvzeta_{\perp \vvbeta} \right) c \, \dd t_0 = \int_0^{ct_0} \vvzeta_{\mkern1mu 0} \, c \, \dd t_0 .
-\end{equation*}
-The time dependence of the angle between $\vvzeta$ and $\vvbeta$ complicates things, but we'll concern ourselves only with rectilinear motion ($\vvzeta \parallel \vvbeta$), where that's not a problem. First we'll derive kinematic functions of coordinate time (cumbersome), then we'll derive kinematic functions in terms of proper time (less so). Finally we'll discuss the significance of this rectilinear constant-$\vvzeta_{\mkern1mu 0}$ scenario, and bring in four-vectors explicitly.
+The time dependence of the angle between $\vvzeta$ and $\vvbeta$ complicates things, but since the vector $\vvzeta_{\mkern1mu 0}$ is constant, there exists a family of inertial frames for which the motion is rectilinear ($\vvzeta \parallel \vvbeta$, with $\vvzeta = \vvzeta_{\parallel \vvbeta}$).\footnote{\label{fn:framefamily}The family is: any of the traveler's successive instantaneous rest frames, plus all frames related to it by a boost along the axis of the acceleration.}
 
-
-\subsubsection{Functions of Coordinate Time (Team Celerity)}
-
-With $\vvzeta \parallel \vvbeta$, we have:
+Working in such a frame, we \emph{could} now do something like this:
 \begin{equation*}
 \int_0^{ct} \gamma^3 \vvzeta \, c \, \dd t = \int_0^{ct} \vvzeta_{\mkern1mu 0} \, c \, \dd t .
 \end{equation*}
-A gander at Equations \ref{eq:34} and \ref{eq:fa} shows that in this rectilinear case, the quantity $\gamma^3 \vvzeta$ is the $ct$-derivative of the normalized celerity ($\dot{\vvomega} = \gamma \dot{\vvbeta} + \dot{\gamma} \vvbeta$), so for constant proper acceleration:
+Equations \ref{eq:34} and \ref{eq:fa} show that when $\vvzeta \parallel \vvbeta$, the quantity $\gamma^3 \vvzeta$ is the $ct$-derivative of the normalized celerity ($\dot{\vvomega} = \gamma \dot{\vvbeta} + \dot{\gamma} \vvbeta$), so for rectilinear motion with constant proper acceleration:
 \begin{equation*}
 \begin{split}
 \qquad \qquad \int_0^{ct} \dot{\vvomega} \; c \, \dd t &= \int_0^{ct} \vvzeta_{\mkern1mu 0} \, c \, \dd t \\[5pt]
-\vvomega - \vvomega_{ \textrm{i}} &= \vvzeta_{\mkern1mu 0} \mkern1mu ct ,
+\vvomega (ct) &= \vvomega_{ \textrm{i}} + \vvzeta_{\mkern1mu 0} \mkern1mu ct ,
 \end{split}
 \end{equation*}
-similar in form to $\vvbeta =  \vvbeta_{\textrm{i}} + \vvzeta \mkern1mu ct$ for constant coordinate acceleration. Now, we'll need to manipulate vector \emph{components} (we'll point out why when we get there), so let's say that the motion here is in the positive or negative $x$-direction. That way the $y$- and $z$-components of the velocity, celerity, rapidity, and acceleration vectors are zero, and the traveler's $y$ and $z$ coordinates remain constant ($y_{\textrm{i}}$ and $z_{\textrm{i}}$). Then:
-\begin{equation}\label{eq:ce}
-\omega_x (ct) = \omega_{x \mkern2mu \textrm{i}} + \zeta_{0 \mkern2mu x} \mkern2mu ct \qquad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
-\end{equation}
-(The function notation serves in part to clarify that initial values like $\omega_{x \mkern2mu \textrm{i}}$ in this section correspond to when $ct = 0$. In the next section, initial values will have the same notation but will correspond to when $ct_0 = 0$.)
+similar in form to $\vvbeta =  \vvbeta_{\textrm{i}} + \vvzeta \mkern1mu ct$ for constant coordinate acceleration. Then we could write the rapidity in terms of that celerity function (using $\sinh^{-1}$ on its magnitude), express $\vvbeta$ and $\gamma$ in terms of that rapidity function (with $\tanh$ and $\cosh$), and then integrate the $\vvbeta = \dot{\vv r}$ and $\gamma^{-1} = \dd (ct_0) / \dd (ct)$ functions with respect to $ct$ to find equations for position $\vv r$ and proper time $ct_0$ (functions of coordinate time, all).
 
-Equation \ref{eq:ce} is our anchor, and we need only plug it into Equations \ref{eq:rx} to find expressions for $\phi_x$, $\gamma$, and $\beta_x$ as functions of $ct$. First $\phi_x$:
-\begin{equation*}
-\phi_x (ct) = \sinh^{-1} \left( \omega_{x \mkern2mu \textrm{i}} + \zeta_{0 \mkern2mu x} \mkern2mu ct \right) .
-\end{equation*}
-Next, $\gamma$ and $\beta_x$ in terms of $\phi_x$:
-\begin{equation*}
-\gamma (ct) = \cosh \left( \sinh^{-1} \left( \omega_{x \mkern2mu \textrm{i}} + \zeta_{0 \mkern2mu x} \mkern2mu ct \right)  \right)
-\end{equation*}
-\begin{equation*}
-\beta_x (ct) = \tanh \left( \sinh^{-1} \left( \omega_{x \mkern2mu \textrm{i}} + \zeta_{0 \mkern2mu x} \mkern2mu ct \right) \right).
-\end{equation*}
-Alternatively, we can use the identity $\cosh{(\sinh^{-1} q) = \sqrt{1 + q^2}}$ (or Equation \ref{eq:25}) to write the Lorentz factor like this:
-\begin{equation*}
-\gamma (\omega_x(ct)) = \sqrt{1 + \omega^2_x} \, ,
-\end{equation*}
-and we can use $\beta_x = \omega_x / \gamma$ or the identity $\tanh{(\sinh^{-1} q)} = q / \sqrt{1 + q^2}$ to write $\beta_x$ like this:
-\begin{equation*}
-\beta_x (\omega_x(ct)) = \dfrac{\omega_x}{\sqrt{1 + \omega^2_x}} \, .
-\end{equation*}
-As for position, $\vv r (ct) = \langle x (ct) , y_{\mkern1mu \mathrm{i}}, z_{\mkern1mu \mathrm{i}} \rangle$, and we integrate the above equation for $\beta_x = \dot{x}$ to find $x$:
-\begin{equation*}
-\int_0^{ct} \dfrac{\dd x}{\dd (ct)} \, c \, \dd t = \int_0^{ct} \dfrac{\omega_x}{\sqrt{1 + \omega^2_x}} \, c \, \dd t .
-\end{equation*}
-Use substitution, with $u = 1 + \omega^2_x$ and $\dd u = 2 \mkern1mu \omega_x \mkern2mu \zeta_{0 \mkern2mu x} \, c \, \dd t$ (by Equation \ref{eq:ce}):
+A sleeker approach would use $\vvzeta_{\mkern1mu 0} = \mathring{\vvphi}$ for the $\mathring{\vvphi} \parallel \vvphi$ case (Equation \ref{eq:pa3} et seq.) and do everything in terms of the accelerated traveler's proper time:
 \begin{equation*}
 \begin{split}
-x (\omega_x(ct)) - x_{\mathrm{i}} &= \dfrac{1}{2 \zeta_{0 \mkern2mu x}} \int_{ct = 0}^{ct = ct} u^{-1/2} \, \dd u \\[5pt]
-&= \dfrac{1}{ \zeta_{0 \mkern2mu x}} \, \sqrt{1 + \omega^2_x } \, \Big \vert^{ct = ct}_{ct = 0}
+\int_0^{ct_0} \mathring{\vvphi} \, c \, \dd t_0 &= \int_0^{ct_0} \vvzeta_{\mkern1mu 0} \, c \, \dd t_0 \\[5pt]
+\vvphi(ct_0) &= \vvphi_{\mathrm{i}} + \vvzeta_{\mkern1mu 0} \mkern1mu ct_0 .
 \end{split}
 \end{equation*}
-(the need to divide here is why we switched to component notation). But $\gamma = \sqrt{1 + \omega^2_x}$, so that's:
-\begin{equation}\label{eq:x}
-x (\gamma(ct)) = x_{\mathrm{i}} + \dfrac{ \gamma - \gamma_{\mkern1mu \mathrm{i}} }{ \zeta_{0 \mkern2mu x}} \qquad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
+Now there's no need for a $\sinh^{-1}$ ``middleman." Use $\sinh$ and $\cosh$ to write $\vvomega = \mathring{\vv r}$ and $\gamma = \dd (ct) / \dd (ct_0)$ in terms of that rapidity function, and integrate to find equations for $\vv r$ and $ct$ as functions of $ct_0$.
+
+But with our four-vector techniques, we have an even easier and more elegant option.
+
+
+\subsubsection{The Four-Vector Approach}\label{sssec:akfva}
+
+Start with this identity, which follows from the fact that four-velocity and four-acceleration are always orthogonal (see Section \ref{sssec:fa}):
+\begin{equation*}
+0 = \dfrac{\dd}{\dd (ct_0)} \left( \vv Z \cdot \vv B \right) = \mathring{\vv Z} \cdot \vv B \, + \, \vv Z \cdot \vv Z
+\end{equation*}
+($\vv Z = \mathring{\vv B}$ by definition, remember), where $\mathring{\vv Z}$ is the \textbf{normalized four-jerk}. So:
+\begin{equation}\label{eq:jerkvelocity}
+\mathring{\vv Z} \cdot \vv B = - \vv Z \cdot \vv Z = \zeta_0^2 ,
+\end{equation}
+a completely general result. This equation will help us figure out what constant proper acceleration means in terms of four-vectors.
+
+In a traveler's instantaneous rest frame, $\gamma = 1$, $\vvbeta = \vv 0$, $\dd(ct_0) = \dd(ct)$, and $\vvzeta_{\mkern1mu 0} = \vvzeta$. The normalized four-velocity is then $\vv B = \langle 1, \vv 0 \rangle$ (Equation \ref{eq:31}), and the normalized four-acceleration is $\vv Z = \langle 0, \vvzeta \rangle$ (Equation \ref{eq:35}). What about the four-jerk? First, Equation \ref{eq:jerkvelocity} ``picks out" its time component in the rest frame on the left (the ``trick" from Section \ref{sssec:mc}) and equates it with $\zeta_0^2$. For the spatial component, we must differentiate $\gamma^2 \vvzeta + \gamma^4 (\vvbeta \cdot \vvzeta) \vvbeta$ (from Equation \ref{eq:35}) with respect to proper time, which is instantaneously equivalent to differentiating with respect to rest-frame coordinate time:
+\begin{equation*}
+\dfrac{\dd}{\dd (ct)} \Big( \gamma^2 \vvzeta + \gamma^4 (\vvbeta \cdot \vvzeta) \vvbeta \Big) = 2 \gamma \dot{\gamma} \mkern1mu \vvzeta + \gamma^2 \dot{\vvzeta} + \dfrac{\dd}{\dd (ct)} \Big( \gamma^4 (\vvbeta \cdot \vvzeta) \Big) \vvbeta + \gamma^4 (\vvbeta \cdot \vvzeta) \mkern1mu \vvzeta .
+\end{equation*}
+By $\dot{\gamma} = \gamma^3 (\vvbeta \cdot \vvzeta)$ (Equation \ref{eq:gd}), that reduces to the \textbf{normalized three-jerk} $\dot{\vvzeta}$ in the rest frame ($\gamma = 1$, $\vvbeta = \vv 0$), giving:
+\begin{equation}\label{eq:fourjerkrestframe}
+\mathring{\vv Z} = \big \langle \zeta_0^2 , \mkern2mu \dot{\vvzeta} \big \rangle \quad \textrm{\footnotesize{ (in the instantaneous rest frame)}}.
+\end{equation}
+In the rest frame, $\vvzeta$ \emph{is} the proper acceleration $\vvzeta_{\mkern1mu 0}$, and consequently the rest-frame $\dot{\vvzeta}$ momentarily \emph{vanishes} in our constant-$\vvzeta_{\mkern1mu 0}$ scenario. That's:
+\begin{equation*}
+\mathring{\vv Z} = \big \langle \zeta_0^2 , \mkern2mu \vv 0 \big \rangle = \zeta_0^2 \big \langle 1 , \mkern2mu \vv 0 \big \rangle =  \zeta_0^2 \vv B .
+\end{equation*}
+The outer equality is manifestly covariant ($\zeta_0^2$ is Lorentz-invariant), and must hold in all frames at all times (because for every instant there's an instantaneous rest frame that can generate this relationship). So constant proper acceleration must mean:
+\begin{equation}\label{eq:covarianthyperbolic}
+\mathring{\vv Z} (ct_0) = \zeta_0^2 \vv B (ct_0) \quad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0}$)}}.
 \end{equation}
 
-We can also express the accelerating traveler's \emph{proper time} as a function of the inertial observer's coordinate time. By time dilation and $\gamma = \sqrt{1 + \omega^2_x}$:
+Does the converse hold? Does Equation \ref{eq:covarianthyperbolic} by itself guarantee constant proper acceleration? First, the magnitude:
 \begin{equation*}
-\begin{aligned}
-\int^{ct}_0 \dfrac{\dd (c t_0)}{\dd (ct)}  \, c \, \dd t &= \int^{ct}_0 \dfrac{1}{\gamma} \, c \, \dd t \\[5pt]
-\int^{ct_0}_{ct_{0 \mkern1mu \mathrm{i}}} c \, \dd t_0 &= \int^{ct}_0 \dfrac{c \, \dd t}{\sqrt{1 + \omega^2_x}}
-\end{aligned}
+\frac{\dd}{\dd (c t_0)} \, \zeta_0^2 = \frac{\dd}{\dd (c t_0)} \left(- \vv Z \cdot \vv Z \right) = - 2 \, \mathring{ \vv Z } \cdot \vv Z = - 2 \, \zeta_0^2 \vv B \cdot \vv Z = 0
 \end{equation*}
-($ct_{0 \mkern2mu \mathrm{i}} = ct_0 (ct = 0)$ need not be zero!). Use $\dd \omega_x = \zeta_{0 \mkern2mu x} \, c \, \dd t$ (Equation \ref{eq:ce}):
-\begin{equation*}
-ct_0 (\omega_x(ct)) - ct_{0 \mkern2mu \mathrm{i}} = \dfrac{1}{\zeta_{0 \mkern2mu x}} \int^{\omega_x}_{\omega_{x \mkern1mu \textrm{i} }} \dfrac{\dd \omega_x}{\sqrt{1 + \omega^2_x}} \, ,
-\end{equation*}
-and since $1/\sqrt{1 + q^2}$ is the derivative of $\sinh^{-1} q$:
-\begin{equation*}
-ct_0 (\omega_x(ct)) = ct_{0 \mkern2mu \mathrm{i}} + \dfrac{\sinh^{-1} \omega_x - \sinh^{-1} \omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \, ,
-\end{equation*}
-or:
-\begin{equation}\label{eq:pt}
-ct_0 (\phi_x(ct)) = ct_{0 \mkern2mu \mathrm{i}} + \dfrac{ \phi_x - \phi_{x \mkern2mu \mathrm{i} }}{ \zeta_{0 \mkern2mu x}}  \quad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
+(because $\vv B \cdot \vv Z = 0$ always), and $\zeta_0$ is indeed constant. Now the direction. Equation \ref{eq:covarianthyperbolic} is an ordinary differential equation for $\vv B$ with general solution:
+\begin{equation}\label{eq:hyperbolicsolution}
+\vv B (ct_0) = \vv B_{\mathrm{i}} \cosh \big( \zeta_0 \mkern2mu ct_0 \big) + \dfrac{1}{\zeta_0} \, \vv Z_{\mathrm{i}} \sinh \big( \zeta_0 \mkern2mu ct_0 \big) \quad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0}$)}} ,
 \end{equation}
-
-
-To sum up, for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern2mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$, our ``master" function of coordinate time is Equation \ref{eq:ce}:\footnote{If $\zeta_{0 \mkern1mu x}$ isn't constant, then Equation \ref{eq:ce} becomes $\omega_x (ct) = \omega_{x \mkern1mu \textrm{i} } + \int_0^{ct} \zeta_{0 \mkern1mu x} \, c \, \dd t$, but all of the other equations we derived in this section remain the selfsame functions of $\omega_x (ct)$ (though they become different functions of $ct$).}
-\begin{equation*}
-\omega_x (ct) = \omega_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct ,
-\end{equation*}
-and the kinematic functions of $ct$ we built on it are:
-\begin{equation*}
-\begin{aligned}
-\phi_x (\omega_x(ct)) &= \sinh^{-1} \omega_x , \\[5pt]
-\gamma (\phi_x(\omega_x(ct))) &= \cosh \phi_x = \sqrt{1 + \omega^2_x} \, , \\[3pt]
-\beta_x (\phi_x(\omega_x(ct))) &= \tanh \phi_x = \dfrac{\omega_x}{\sqrt{1 + \omega^2_x }}
-\end{aligned}
-\end{equation*}
-(from relations we already knew), and the new Equations \ref{eq:x} and \ref{eq:pt} (specific to the given conditions):
-\begin{equation*}
-\begin{aligned}
-x (\gamma(ct)) &= x_{\mathrm{i}} + \dfrac{ \gamma - \gamma_{\mkern1mu \mathrm{i}} }{ \zeta_{0 \mkern2mu x}} \\[5pt]
-ct_0 (\phi_x(ct)) &= ct_{0 \mkern2mu \mathrm{i}} + \dfrac{ \phi_x - \phi_{x \mkern2mu \mathrm{i} }}{ \zeta_{0 \mkern2mu x}} .
-\end{aligned}
-\end{equation*}
-``Ideal" initial conditions for Equations \ref{eq:x} and \ref{eq:pt} are of course $x_{\mathrm{i}} = \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}$ and $ct_{0 \mkern2mu \mathrm{i}} = \phi_{x \mkern2mu \mathrm{i} } / \zeta_{0 \mkern2mu x}$, leaving $x = \gamma / \zeta_{0 \mkern2mu x}$ and $ct_0 = \phi_x / \zeta_{0 \mkern2mu x}$. For the whole set of equations, the ``ideal" initial condition is $\omega_{\mkern1mu \textrm{i}} = 0$, so that every $\omega_x = \omega_x (ct)$ can be replaced with $\zeta_{0 \mkern2mu x} \mkern2mu ct$.\footnote{Note that if all three conditions are met, then $ct_{0 \mkern2mu \mathrm{i}} = 0$ but $x_{\mathrm{i}} = 1 / \zeta_{0 \mkern1mu x}$ [$\neq 0$].} Also, if our $x$-components are all nonnegative, then we can replace them with their corresponding vector magnitudes (drop the $x$ subscripts). The exception is $x(ct)$ itself---we can't replace it with $r(ct)$ because $\vv r$ has its tail at the origin, and we haven't required that the (constant) $y$- and $z$-coordinates be zero. Putting that all together, ``ideally":
-\begin{equation*}
-\begin{aligned}
-\omega (ct) &= \zeta_0 \mkern2mu ct \\[3pt]
-\phi (ct) &= \sinh^{-1} \big( \zeta_0 \mkern2mu ct \big) \\[5pt]
-\gamma (ct) &= \sqrt{1 + \big( \zeta_0 \mkern2mu ct \big)^2} \\[5pt]
-\beta (ct) &= \dfrac{\zeta_0 \mkern2mu ct}{\sqrt{1 + \big( \zeta_0 \mkern2mu ct \big)^2}} \\[5pt]
-x (\gamma(ct)) &= \dfrac{ \gamma }{ \zeta_0} = \dfrac{\sqrt{1 + \big( \zeta_0 \mkern2mu ct \big)^2}}{ \zeta_0} \\[5pt]
-ct_0 (\phi(ct)) &= \dfrac{ \phi }{ \zeta_0} = \dfrac{\sinh^{-1} \big( \zeta_0 \mkern2mu ct \big)}{ \zeta_0}.
-\end{aligned}
-\end{equation*}
-
-
-\subsubsection{Functions of Proper Time (Team Rapidity)}
-
-For constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern2mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$ (the same rectilinear case we dealt with in the previous section), we can find kinematic functions of the accelerating traveler's \emph{proper} time by starting with Equation \ref{eq:pa3} (for $\mathring{\vvphi} \parallel \vvphi$):
-\begin{equation*}
-\mathring{\phi}_x = \zeta_{0 \mkern2mu x}
-\end{equation*}
-and integrating:
-\begin{equation*}
-\int_0^{ct_0} \mathring{\phi}_x \, c \, \dd t_0 = \int_0^{ct_0}  \zeta_{0 \mkern2mu x} \, c \, \dd t _0 ,
-\end{equation*}
-giving
-\begin{equation}\label{eq:ra}
-\phi_x (ct_0) = \phi_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct_0 \qquad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
-\end{equation}
-
-Before going further, a word of caution. The initial value $\phi_{x \mkern2mu \textrm{i} }$ in Equation \ref{eq:ra} is \emph{not} the $\phi_{x \mkern2mu \textrm{i} }$ that appeared in Equation \ref{eq:pt}. One is $\phi_x (ct_0 = 0)$, the other is $\phi_x (ct = 0)$, and they're only equivalent if we ``start the clock" on coordinate time and proper time simultaneously. Same goes for any such pair of identical-\emph{looking} initial values from this section and the last---though we use the same notation for them, they're different quantities in the general case. The function notation clarifies what's what.
-
-Now apply Equations \ref{eq:rx} to Equation \ref{eq:ra}:
-\begin{equation*}
-\begin{aligned}
-\gamma (ct_0) &= \cosh{\left( \phi_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct_0 \right)} \\[3pt]
-\beta_x (ct_0) &= \tanh{\left( \phi_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct_0 \right)} \\[3pt]
-\omega_x (ct_0) &= \sinh{\left( \phi_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct_0 \right)} .
-\end{aligned}
-\end{equation*}
-Because $\mathring{x} = \omega_x$, we integrate the above equation for $\omega_x$ to find $x(ct_0)$:
-\begin{equation*}
-\begin{split}
-\int^{ct_0}_0 \dfrac{\dd x}{\dd (c t_0)} \, c \, \dd t_0 &= \int^{ct_0}_0 \sinh{\phi_x} \, c \, \dd t_0 \\[6pt]
-x(\phi_x(ct_0)) - x_{\mathrm{i}} &= \dfrac{1}{\zeta_{0 \mkern2mu x}} \int^{\phi_x}_{\phi_{x \mkern1mu \textrm{i} }} \sinh{\phi_x} \, \dd \phi_x
-\end{split}
-\end{equation*}
-(by Equation \ref{eq:ra}). Since $\sinh{q}$ is the derivative of $\cosh{q}$, that's:
-\begin{equation}\label{eq:x2}
-x(\gamma(ct_0)) = x_{\mathrm{i}} + \dfrac{\gamma - \gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \qquad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}
-\end{equation}
-($\gamma = \cosh{\phi_x}$). Last, we can express our inertial observer's coordinate time as a function of our accelerating traveler's proper time. By time dilation and Equation \ref{eq:ra}:
-\begin{equation*}
-\begin{split}
-\int^{ct_0}_0 \dfrac{\dd (ct)}{\dd (c t_0)} \, c \, \dd t_0 &= \int^{ct_0}_0 \gamma \, c \, \dd t_0 \\[6pt]
-\int^{ct}_{ct_{\mathrm{i}}} c \, \dd t &= \dfrac{1}{ \zeta_{0 \mkern2mu x}} \int^{\phi_x}_{\phi_{x \mkern1mu \textrm{i} }} \cosh{\phi_x} \, \dd \phi_x
-\end{split}
-\end{equation*}
-($ct_{\mathrm{i}} = ct (ct_0 = 0)$ need not be zero). Since $\cosh q$ is the derivative of $\sinh q$:
-\begin{equation}\label{eq:ct}
-ct(\omega_x(ct_0)) = ct_{\mathrm{i}} + \dfrac{\omega_x - \omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \qquad \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}
-\end{equation}
-($\omega_x = \sinh{\phi_x}$).
-
-To recap, for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern2mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$, our ``master" function of proper time is Equation \ref{eq:ra}:\footnote{If $\zeta_{0 \mkern1mu x}$ isn't constant, then Equation \ref{eq:ra} becomes $\phi_x (ct_0) = \phi_{x \mkern1mu \textrm{i} } + \int_0^{ct_0} \zeta_{0 \mkern1mu x} \, c \, \dd t_0$, but all of the other equations we derived in this section remain the selfsame functions of $\phi_x (ct_0)$ (though they become different functions of $ct_0$).}
-\begin{equation*}
-\phi_x (ct_0) = \phi_{x \mkern2mu \textrm{i} } + \zeta_{0 \mkern2mu x} \mkern2mu ct_0 ,
-\end{equation*}
-and the kinematic functions of $ct_0$ we built on it are:
-\begin{equation*}
-\begin{aligned}
-\gamma (\phi_x(ct_0)) &= \cosh{\phi_x }  , \\[3pt]
-\beta_x (\phi_x(ct_0)) &= \tanh{\phi_x }  , \\[3pt]
-\omega_x (\phi_x(ct_0)) &= \sinh{\phi_x } 
-\end{aligned}
-\end{equation*}
-(from relations we already knew), and the new Equations \ref{eq:x2} and \ref{eq:ct} (specific to the given conditions):
-\begin{equation*}
-\begin{aligned}
-x(\gamma(ct_0)) &= x_{\mathrm{i}} + \dfrac{\gamma - \gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \\[5pt]
-ct(\omega_x(ct_0)) &= ct_{\mathrm{i}} + \dfrac{\omega_x - \omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} .
-\end{aligned}
-\end{equation*}
-They're a tad sleeker than their coordinate-time counterparts, as there's no $\sinh^{-1}$ function playing middleman here. ``Ideal" initial conditions for Equations \ref{eq:x2} and \ref{eq:ct} are $x_{\mathrm{i}} = \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}$ and $ct_{\mathrm{i}} = \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$, leaving $x = \gamma / \zeta_{0 \mkern2mu x}$ and $ct = \omega_x / \zeta_{0 \mkern2mu x}$. If also the initial rapidity is zero, then $\phi_x (ct_0) = \zeta_{0 \mkern2mu x} \mkern2mu ct_0$, $ct_{\mathrm{i}} = 0$, and $x_{\mathrm{i}} = 1 / \zeta_{0 \mkern2mu x}$, and the initial values in this section (at $ct_0 = 0$) \emph{are} equivalent to the corresponding initial values in the previous section (at $ct = 0$). Finally, if all $x$-components are nonnegative, then we can replace them with the appropriate vector magnitudes (except for $x (ct_0)$ itself, since the $y$- and $z$-coordinates---though constant---might not be zero, and $\vv r$ has its tail at the origin). So the ``ideal" versions of our proper-time functions are:
-\begin{equation}\label{eq:idealhyperbolic}
-\begin{aligned}
-\phi (ct_0) &= \zeta_0 \mkern2mu ct_0 \\[3pt]
-\gamma (ct_0) &= \cosh \big( \zeta_0 \mkern2mu ct_0 \big) \\[3pt]
-\beta (ct_0) &= \tanh \big( \zeta_0 \mkern2mu ct_0 \big) \\[3pt]
-\omega (ct_0) &= \sinh \big( \zeta_0 \mkern2mu ct_0 \big) \\[3pt]
-x(\gamma(ct_0)) &= \dfrac{\gamma}{ \zeta_0 } = \dfrac{\cosh \big( \zeta_0 \mkern2mu ct_0 \big)}{ \zeta_0 } \\[5pt]
-ct(\omega(ct_0)) &= \dfrac{\omega}{ \zeta_0} = \dfrac{\sinh \big( \zeta_0 \mkern2mu ct_0 \big)}{ \zeta_0 }.
-\end{aligned}
-\end{equation}
-
+a linear combination of the initial values of $\vv B$ and $\vv Z$. (As an exercise, you should confirm it: check that scaling by $\zeta_0^2$ gives the same result as taking the second $ct_0$-derivative. The derivative of $\cosh$ is $\sinh$, and vice versa.) This means that the traveler's world line is confined to the plane in spacetime spanned by the mutually orthogonal timelike $\vv B_{\mathrm{i}}$ and spacelike $\vv Z_{\mathrm{i}}$. With only one spatial axis at play here, and with the magnitude $\zeta_0$ constant, the direction of the proper acceleration must be constant, too. So yes, Equation \ref{eq:covarianthyperbolic} is the necessary and sufficient condition for constant proper acceleration.
 
 
 \subsubsection{Hyperbolic Motion}\label{sssec:hyperbolic}
 
-The rectilinear motion with constant proper acceleration we've been studying goes by another name: \textbf{hyperbolic motion} (through spacetime). To see why, let's use our lovely functions of proper time (though we could obtain similar results with Equations \ref{eq:ce} and \ref{eq:x}).
-
-Start with Equations \ref{eq:x2} and \ref{eq:ct}, and rearrange them:
+What about the traveler's world line? Rewrite Equation \ref{eq:covarianthyperbolic} in terms of four-position $\vv R$ on the right:
 \begin{equation*}
-x(\gamma(ct_0)) - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \right) = \dfrac{\gamma }{ \zeta_{0 \mkern2mu x}} \qquad \qquad  ct(\omega_x(ct_0)) - \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) = \dfrac{\omega_x }{ \zeta_{0 \mkern2mu x}} .
+\mathring{\vv Z} (ct_0) = \zeta_0^2 \mathring{\vv R} (ct_0) .
 \end{equation*}
-The right sides of these expressions stand out: by Equation \ref{eq:25}, we know that the square of the first minus the square of the second is just $1 / \zeta^2_{0 \mkern2mu x}$, so we can eliminate two variables by squaring and subtracting our equations. Here:
-\begin{equation}\label{eq:hm}
-\begin{aligned}
-\left[ x(ct_0) - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \mathrm{i}}}{\zeta_{0 \mkern2mu x}} \right) \right] ^2 &- \left[ ct(ct_0) - \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) \right] ^2 = \dfrac{1}{ \zeta^2_{0 \mkern2mu x}} \\[8pt]
-& \textrm{\footnotesize{ (for constant $\vvzeta_{\mkern1mu 0} = \langle \zeta_{0 \mkern1mu x} , 0, 0 \rangle$ and $\vvzeta \parallel \vvbeta$)}}.
-\end{aligned}
+Since $\zeta_0^2$ is constant, that's equivalently:
+\begin{equation*}
+\dfrac{\dd}{\dd (ct_0)} \left( \vv Z - \zeta_0^2 \vv R \right)  =  \textrm{\mbox{\boldmath $\emptyset$}},
+\end{equation*}
+and $\vv Z - \zeta_0^2 \vv R$ is constant. Call it $- \zeta_0^2 \vv R_{\mkern1mu \textrm{c}}$ (subscript explained soon). The world line is then:
+\begin{equation}\label{eq:hyperbolicworldline}
+\vv R (ct_0) = \vv R_{\mkern1mu \textrm{c}} + \dfrac{\vv Z (ct_0)}{\zeta_0^2} ,
 \end{equation}
-Since the only variables left are the spacetime coordinates $x$ and $ct$ (parameterized by $ct_0$), Equation \ref{eq:hm} is a hyperbola in the $ct$/$x$-plane (we'll now choose $y_{\textrm{i}} = z_{\textrm{i}} = 0$). One of its two branches traces the accelerating traveler's world line: if $\zeta_{0 \mkern2mu x} > 0$, then it's the branch that opens in the positive $x$-direction; if $\zeta_{0 \mkern2mu x} < 0$, then it's the branch that opens in the negative $x$-direction.\footnote{To recover the ``parabolic motion" we know from Newtonian mechanics, we can apply the Taylor series $\cosh{q} = 1 + q^2/2! + q^4/4! + q^6/6! + \dots$ to Equation \ref{eq:x2} ($\gamma = \cosh{\phi_x}$). For sufficiently small $| \phi_x | = | \phi_{x \mkern1mu \textrm{i} } + \zeta_{0 \mkern1mu x} \mkern2mu ct_0 |$ and $| \phi_{x \mkern1mu \textrm{i} } |$:
+for some event with four-position $\vv R_{\mkern1mu \textrm{c}}$.
+
+It's not obvious yet, but this world line is (one branch of) a \emph{hyperbola} in spacetime. Let's see why. Subtract $\vv R_{\mkern1mu \textrm{c}}$ and square the equation (again using $\vv Z \cdot \vv Z = - \zeta_0^2$):
+\begin{equation}\label{eq:hyperbolicgeneric}
+\big( \vv R (ct_0) - \vv R_{\mkern1mu \textrm{c}} \big) \cdot \big( \vv R (ct_0) - \vv R_{\mkern1mu \textrm{c}} \big) = - \dfrac{1}{\zeta_0^2} .
+\end{equation}
+Choose a frame for which the motion is rectilinear (see Footnote \ref{fn:framefamily}). Put the acceleration in the positive $x$-direction, with $y = z = 0$ on the world line, so that $\vv R (ct_0) = \langle ct(ct_0), x(ct_0), 0, 0 \rangle$. With zero $y$- and $z$-components for both $\vv R$ and $\vv Z$, Equation \ref{eq:hyperbolicworldline} means zero $y$- and $z$-components for $\vv R_{\mkern1mu \textrm{c}}$, too, giving $\vv R_{\mkern1mu \textrm{c}} = \langle ct_{\mkern1mu \textrm{c}}, x_{\mkern1mu \textrm{c}}, 0, 0 \rangle$. Then Equation \ref{eq:hyperbolicgeneric} becomes:
 \begin{equation*}
-\begin{split}
-x(ct_0) &\approx x_{\mathrm{i}} + \dfrac{ \left[ 1 + \frac{1}{2} \big( \phi_{x \mkern1mu \textrm{i} } + \zeta_{0 \mkern1mu x} \mkern2mu ct_0 \big)^2 \right] \vphantom{\big|_{\mathstrut_{\mathstrut_{A}}}}  - \Bigl[ 1 + \frac{1}{2} \phi^2_{x \mkern1mu \textrm{i} } \Bigr] }{ \zeta_{0 \mkern1mu x}}\\
-&=  x_{\mathrm{i}} \,  + \, \phi_{x \mkern1mu \textrm{i} } \mkern2mu ct_0 \, + \, \dfrac{1}{2} \mkern1mu \zeta_{0 \mkern1mu x} (ct_0)^2 .
-\end{split}
+\big( ct(ct_0) - ct_{\mkern1mu \textrm{c}} \big)^2 - \big( x(ct_0) - x_{\mkern1mu \textrm{c}} \big)^2 = - \dfrac{1}{\zeta_0^2} ,
 \end{equation*}
-With $\zeta_{0 \mkern1mu x} \approx \zeta_{x}$ and $ct_0 \approx ct$ (set $ct_{\mathrm{i}} = 0$), as well as $\phi_{x \mkern1mu \textrm{i} } \approx \beta_{x \mkern1mu \mathrm{i} }$ (by Equations \ref{eq:rx} and the Taylor series $\tanh^{-1}{q} = q + q^3/3 + q^5/5 + \dots$), the parabola reduces to the familiar
+a hyperbola in the $ct$/$x$-plane, centered on $\vv R_{\mkern1mu \textrm{c}}$ (we'll call $\vv R_{\mkern1mu \textrm{c}}$ the \emph{center event}---hence the subscript). Naturally, constant proper acceleration is known as \textbf{hyperbolic motion}.
+
+For convenience, let's place our frame's origin event right on the center event $\vv R_{\mkern1mu \textrm{c}}$, simplifying the hyperbola to:
+\begin{equation}\label{eq:hyperbolicframe}
+(ct)^2 - x^2 = - \dfrac{1}{\zeta_0^2} .
+\end{equation}
+The branch that opens in the positive $x$-direction is our traveler's world line (because of how we oriented the $x$-axis with respect to the acceleration).\footnote{To lowest nontrivial order near the vertex, a hyperbola branch is a parabola. So in the Newtonian limit, one \emph{does} recover the parabolic motion we started this section with.} See Figure \ref{f:equilateralhyperbola} (and revisit Section \ref{sssec:sti2} if you need a refresher on spacetime diagrams).
+
+Before we discuss the hyperbola further, let's leverage $\vv R (ct_0) = \vv Z (ct_0) / \zeta_0^2$ (Equation \ref{eq:hyperbolicworldline} for vanishing $\vv R_{\mkern1mu \textrm{c}}$) to obtain explicit functions for $ct$ and $x$. In our frame, the four-acceleration is $\vv Z(ct_0) = \langle Z^{ct} (ct_0), Z^x (ct_0), 0, 0 \rangle$, and it must be orthogonal to $\vv B (ct_0)$, which is $\vv B(ct_0) = \langle \gamma (ct_0), \omega_x (ct_0), 0, 0 \rangle$ (Equation \ref{eq:31}). So: $\vv B \cdot \vv Z = \gamma Z^{ct} - \omega_x Z^x = 0$. This requires the proportionality $\vv Z = C \langle \omega_x, \gamma, 0, 0 \rangle$ for some $C$. Take the square to pin it down: $-\zeta_0^2 = \vv Z \cdot \vv Z = C^2 (\omega_x^2 - \gamma^2) = - C^2$ (by Equation \ref{eq:25}), giving $C = \zeta_0$ (positive because the acceleration is in the positive $x$-direction). Then in our frame, $\vv Z (ct_0) = \zeta_0 \langle \omega_x (ct_0), \gamma (ct_0), 0, 0 \rangle$. Finally, by $\vv R (ct_0) = \vv Z (ct_0) / \zeta_0^2$:
+\begin{equation}\label{eq:hypcomponents}
+ct (ct_0) = \dfrac{\omega_x (ct_0)}{\zeta_0} \qquad \qquad x(ct_0) = \dfrac{\gamma (ct_0)}{\zeta_0} ,
+\end{equation}
+the equations we were looking for. Go further, and set the zero of proper time to when the traveler comes to momentary rest in our frame. Then $\vv B_{\mathrm{i}} = \langle 1, 0, 0, 0 \rangle$ and $\vv Z_{\mathrm{i}} = \langle 0, \zeta_0, 0, 0 \rangle$ (initial values at $ct_0 = 0$). Plug them into Equation \ref{eq:hyperbolicsolution} and find ${\vv B (ct_0) = \langle \cosh (\zeta_0 \mkern2mu ct_0), \mkern2mu \sinh (\zeta_0 \mkern2mu ct_0), 0, 0 \rangle}$. In other words, $\gamma (ct_0) = \cosh (\zeta_0 \mkern2mu ct_0)$ and $\omega_x (ct_0) = \sinh (\zeta_0 \mkern2mu ct_0)$, and Equations \ref{eq:hypcomponents} become:
 \begin{equation*}
-x(ct_0) \approx x_{\mathrm{i}} \, + \, \beta_{x \mkern1mu \mathrm{i} } \mkern2mu ct \, + \, \dfrac{1}{2} \mkern1mu \zeta_{x} (ct)^2 \left[ = x_{\mathrm{i}} \, + \, v_{x \mkern1mu \mathrm{i} } \mkern2mu t \, + \, \dfrac{1}{2} \mkern1mu a_{x} t^2 \right] .
+ct (ct_0) = \dfrac{\sinh (\zeta_0 \mkern2mu ct_0)}{\zeta_0} \qquad \qquad x (ct_0) = \dfrac{\cosh (\zeta_0 \mkern2mu ct_0)}{\zeta_0} .
 \end{equation*}
-} Figure \ref{f:equilateralhyperbola} illustrates a special case of the positive-$x$ branch. Refer to it while reading the next few paragraphs (and revisit Section \ref{sssec:sti2} if you need a refresher on spacetime diagrams).
 
 \begin{figure}[h]
 \centering
@@ -2885,7 +2771,7 @@ x(ct_0) \approx x_{\mathrm{i}} \, + \, \beta_{x \mkern1mu \mathrm{i} } \mkern2mu
 \draw[thick] (0,0) -- (\px, \pct);
 
 % --- Single label for both spacelike lines ---
-\node[font=\small] (dslabel) at (1.3, -2.8) {$\Delta s / \mathrm{i} = 1/\zeta_{0 \mkern1mu x}$};
+\node[font=\small] (dslabel) at (1.3, -2.8) {$\Delta s / \mathrm{i} = 1/\zeta_0$};
 \draw[->] (dslabel.north) -- (0.45, -0.06);
 \draw[->] (dslabel.north) -- (1.28, 0.90);
 
@@ -2908,43 +2794,13 @@ x(ct_0) \approx x_{\mathrm{i}} \, + \, \beta_{x \mkern1mu \mathrm{i} } \mkern2mu
 \node[font=\scriptsize, rotate=-43] at (-2.3, 1.9) {slope $= -1$};
 
 \end{tikzpicture}
-\caption{The hyperbolic motion of Equation \ref{eq:hm}, for $\zeta_{0 \mkern1mu x} > 0$ and with the center event conveniently placed at this frame's spacetime origin (i.e., $ct_{\mathrm{i}} = \omega_{x\,\mathrm{i}} / \zeta_{0 \mkern1mu x}$ and $x_{\mathrm{i}} = \gamma_{\mathrm{i}} / \zeta_{0 \mkern1mu x}$). The hyperbola is the accelerating traveler's world line, arrows indicating the direction of increasing proper time $ct_0$. The asymptotes have slopes $c\mkern.5mu\Delta t / \Delta x = \pm\,1$ and meet at right angles at the center. The vertex is this frame's ``turnaround event" (where/when the traveler is momentarily at rest), simultaneous with the center event. The proper distance $\Delta s / \mathrm{i}$ between center event and \emph{any} event on the world line (e.g., $\mathcal{Q}$) is the constant $1/\zeta_{0 \mkern1mu x}$. A standard-configuration Lorentz boost leaves the hyperbola ``intact"; one such boost makes event $\mathcal{Q}$ the turnaround event (but the hyperbola's center is always the same ``center event").}
+\caption{The ``hyperbolic motion" of Equation \ref{eq:hyperbolicframe}. The hyperbola is the accelerating traveler's world line, arrows indicating the direction of increasing proper time $ct_0$. The asymptotes have slopes $c\mkern.5mu\Delta t / \Delta x = \pm\,1$ and meet at right angles at the center. The vertex is this frame's ``turnaround event" (where/when the traveler is momentarily at rest), simultaneous with the center event. The proper distance $\Delta s / \mathrm{i}$ between center event and \emph{any} event on the world line (e.g., $\mathcal{Q}$) is the constant $1/\zeta_0$. A standard-configuration Lorentz boost leaves the hyperbola ``intact"; one such boost makes event $\mathcal{Q}$ the turnaround event (but the hyperbola's center is always the same ``center event").}
 \label{f:equilateralhyperbola}
 \end{figure}
 
-Equation \ref{eq:hm} is an \emph{equilateral} (or \emph{rectangular}) hyperbola, meaning that its asymptotes have slopes $c \mkern.5mu \Delta t / \Delta x = \pm \, 1$ and intersect at right angles at the hyperbola's center. Specifically, the asymptotes are the lines
-\begin{equation*}
-ct = \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) \pm \left[  x - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \mathrm{i}}}{ \zeta_{0 \mkern2mu x}} \right) \right],
-\end{equation*}
-and the hyperbola's center is the event in spacetime whose coordinates in this frame are $ct = ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$ and $x = x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}$ (and $y = z = 0$).
+Now, there are some intriguing consequences to all this. First, notice that Equation \ref{eq:hyperbolicframe} \emph{is} the squared spacetime interval $(\Delta s)^2$ between a given event on the accelerating traveler's world line and the center event. This interval is spacelike, since its square is negative, and it's also constant. The invariant $\Delta s / \mathrm{i} = 1 / \zeta_0$ is therefore the proper distance between the center event and \emph{every event on the traveler's world line}! What's more, $ct = 0$ when the traveler is momentarily at rest (Equation \ref{eq:hypcomponents} with $\omega_x = 0$), giving ${(\Delta s)^2 = - x^2}$ at that instant. This means that the center event is simultaneous with the traveler's ``turnaround event" (graphically this is obvious: the turnaround event is one of the hyperbola's vertices, and the vertices and the center lie on the transverse axis $ct = 0$). But there's an instantaneous rest frame corresponding to \emph{every} event on the traveler's world line; they \emph{all} get their ``turn" as the turnaround event. So what we're really saying is that for each of the traveler's successive instantaneous rest frames, the center event is simultaneous with the traveler's coming to momentary rest. As far as the traveler is concerned, the center event is always happening ``right now" at a distance $1 / \zeta_0$ in the direction opposite to the acceleration.\footnote{When we speak of \emph{right now} and \emph{at a distance} here, we're assuming that the accelerating traveler always adopts the $(ct, x, y, z)$ coordinates of the current instantaneous rest frame. But it's important to understand that although these are the only kinds of coordinates we've been working with, \emph{they are just coordinates}, and there are other options. For a traveler with constant proper acceleration, a better choice is arguably \textbf{Rindler coordinates}, which are like the spacetime analogue of polar coordinates, and in which the center event is \emph{not} ``eternal" and a fixed distance away (actually, the center event \emph{has no representation} in Rindler coordinates, much as the pole has no representation in polar coordinates). This ``eternal" and ``fixed-distance" business is just an artifact of choosing particular coordinate systems. There's nothing truly physical about it!}
 
-There are some intriguing consequences to all this. First, notice that Equation \ref{eq:hm} tells us the spacetime interval $\Delta s$ between a given event on the accelerating traveler's world line and the event that is the hyperbola's center (henceforth the ``center event"):
-\begin{equation*}
-(\Delta s)^2 = (c \mkern.5mu \Delta t)^2 - (\Delta x)^2 = - \dfrac{1}{ \zeta^2_{0 \mkern2mu x}},
-\end{equation*}
-where $c \mkern.5mu \Delta t = ct - (ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x})$ and $\Delta x = x - (x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x})$ are the differences in the time and space coordinates of the events (again, as measured in any of the infinitely many inertial frames for which the traveler's $y$ and $z$ coordinates don't change). This interval is spacelike, since its square is negative, and it's also constant. The invariant $\Delta s / \mathrm{i} = |1 / \zeta_{0 \mkern2mu x}|$ is therefore the proper distance between the center event and \emph{every event on the traveler's world line}! What's more, $ct = ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$ when the traveler is momentarily at rest in any of these frames (Equation \ref{eq:ct} with $\omega_x = 0$), giving $c \mkern.5mu \Delta t = 0$ and $(\Delta s)^2 = - (\Delta x)^2$ at that instant. This means that the center event is simultaneous with the traveler's ``turnaround event" (graphically this is obvious: the turnaround event is one of the hyperbola's vertices, and the vertices and the center lie on the major axis $ct = ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}$). But there's an instantaneous rest frame corresponding to \emph{every} event on the traveler's world line; they \emph{all} get their ``turn" as the turnaround event. So what we're really saying is that for each of the traveler's successive instantaneous rest frames, the center event is simultaneous with the traveler's coming to momentary rest. As far as the traveler is concerned, the center event is always happening ``right now" at a distance $|1 / \zeta_{0 \mkern2mu x}|$ in the direction opposite to the acceleration.\footnote{When we speak of \emph{right now} and \emph{at a distance} here, we're assuming that the accelerating traveler always adopts the $(ct, x, y, z)$ coordinates of the current instantaneous rest frame. But it's important to understand that although these are the only kinds of coordinates we've been working with, \emph{they are just coordinates}, and there are other options. For a traveler with constant proper acceleration, a better choice is arguably \textbf{Rindler coordinates}, which are like the spacetime analogue of polar coordinates, and in which the center event is \emph{not} ``eternal" and a fixed distance away (actually, the center event \emph{has no representation} in Rindler coordinates, much as the pole has no representation in polar coordinates). This ``eternal" and ``fixed-distance" business is just an artifact of choosing particular coordinate systems. There's nothing truly physical about it!}
-
-If the center event's perpetual ``now-and-there-ness" for the accelerating traveler is difficult to take in, it may help to confirm it with a Lorentz transformation of $c \mkern.5mu \Delta t $ and $\Delta x$ from the preceding paragraph (i.e., the differences in the $ct$ and $x$ coordinates of the center event and an arbitrary event $\mathcal{Q}$ on the traveler's world line, as reckoned in one of our qualifying frames). First, by Equations \ref{eq:ct} and \ref{eq:x2}:
-\begin{equation*}
-c \mkern.5mu \Delta t = ct - \left( ct_{\mathrm{i}} - \dfrac{\omega_{x \mkern2mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) = \dfrac{\omega_x}{ \zeta_{0 \mkern2mu x}}
-\end{equation*}
-and
-\begin{equation*}
-\Delta x = x - \left( x_{\mathrm{i}} - \dfrac{\gamma_{\mkern1mu \textrm{i} }}{ \zeta_{0 \mkern2mu x}} \right) = \dfrac{\gamma}{ \zeta_{0 \mkern2mu x}} .
-\end{equation*}
-Now use Equations \ref{eq:lt2} to boost to the traveler's (primed) instantaneous rest frame, noting that the boost parameters are $\gamma_{\mathrm{rel}} = \gamma$ and $\omega_{\mathrm{rel}} = \pm \, \omega_x$ (negative if $\omega_x < 0$, in which case this is an ``inverse" transformation and the $\omega_{\textrm{rel}}$ terms below take the $+$ sign):
-\begin{equation*}
-c \mkern.5mu \Delta t^\prime = \gamma_{\textrm{rel}} \, c \mkern.5mu \Delta t \, \pm \, \omega_{\textrm{rel}} \, \Delta x = \gamma \, \dfrac{\omega_x}{ \zeta_{0 \mkern2mu x}} - \omega_x \, \dfrac{\gamma}{ \zeta_{0 \mkern2mu x}} = 0
-\end{equation*}
-and
-\begin{equation*}
-\Delta x^\prime = \gamma_{\textrm{rel}} \, \Delta x \, \pm \, \omega_{\textrm{rel}} \, c \mkern.5mu \Delta t = \gamma \, \dfrac{\gamma}{ \zeta_{0 \mkern2mu x}} - \omega_x \, \dfrac{\omega_x}{ \zeta_{0 \mkern2mu x}} = \dfrac{1}{ \zeta_{0 \mkern2mu x}}
-\end{equation*}
-(by Equation \ref{eq:25}). So we see again that in each instantaneous rest frame, the center event is simultaneous with the traveler's coming to momentary rest and occurs a distance $|1 / \zeta_{0 \mkern2mu x}|$ away from the traveler.
-
-Next, consider the asymptotes. With their slopes of $\pm \, 1$, they correspond to \emph{lightlike} world lines. In fact, let's go ahead and imagine that they \emph{are} the world lines of two pulses of light that were emitted infinitely long ago---one from far off in the negative $x$-direction and aimed in the positive $x$-direction, the other vice versa, and both with constant $y$ and $z$ coordinates identical to the accelerating traveler's. The pulses then intersect at the center event $(ct_{\mathrm{i}} - \omega_{x \mkern2mu \textrm{i} } / \zeta_{0 \mkern2mu x}, \, x_{\mathrm{i}} - \gamma_{\mkern1mu \mathrm{i}} / \zeta_{0 \mkern2mu x}, \, 0, \, 0)$. Asymptotes being lines that the hyperbola approaches but never reaches, our qualifying inertial observers would say that one pulse approaches but never reaches the traveler, while the other was arbitrarily \emph{close} to the traveler in the distant past but always a smidge ahead. And as far as the accelerating traveler is concerned, the ``eternal" center event a fixed distance $|1 / \zeta_{0 \mkern2mu x}|$ away constitutes the pulses' entire existence!\footnote{Again, we're assuming that the traveler is using the time and space coordinates of the current instantaneous rest frame. There are other options.} They always were and always will be intersecting. We arrive at the inescapable conclusion that \emph{a traveler with constant proper acceleration will ``outrun" a pulse of light that's approaching from the direction opposite to the acceleration}, provided that the light is at least a proper distance $|1 / \zeta_{0 \mkern2mu x}|$ away.
-
-Since information can travel no faster than $\beta = 1$, it also follows that information about any event \emph{beyond} the ``approaching" asymptote (the one that comes arbitrarily close to the relevant hyperbola branch in the \emph{future}) will never reach the ever-accelerating traveler. That asymptote then represents an unphysical but nonetheless meaningful ``boundary" in spacetime---called the \textbf{future Rindler horizon}---that ``splits" the $ct$/$x$-plane into two regions: a ``knowable" region populated by events whose existence the traveler may learn of, and an ``unknowable" region populated by events whose existence the traveler must remain forever ignorant of.\footnote{The future Rindler horizon (named after Wolfgang Rindler) is quite like the \textbf{event horizon} of a \textbf{black hole}, though the former's existence depends on the traveler's ``choice" to continue accelerating, whereas the latter is a gravitational phenomenon.} The other asymptote (the one that was arbitrarily close to the accelerating traveler in the \emph{past}) is the \textbf{past Rindler horizon}, and it splits the $ct$/$x$-plane into two regions as well: a ``pingable" region that can receive light signals from the traveler, and an ``unpingable" region that cannot.\footnote{Don't mistake this for a statement that \emph{observers} in the unpingable region can never receive signals from the traveler. On the contrary, an inertial observer in the unpingable region will eventually ``cross" the past horizon and enter the pingable region. Our accelerating traveler, on the other hand, will never cross the future horizon and enter the unknowable region.} Altogether the asymptotes quarter the $ct$/$x$-plane into four \textbf{Rindler wedges}: one contains the traveler's world line and is both knowable and pingable; a second is knowable but unpingable (it's behind the past horizon but not the future horizon); a third is pingable but unknowable (behind the future horizon but not the past horizon); and the last is both unknowable and unpingable (behind both Rindler horizons). This is all illustrated in Figure \ref{f:hypmotion}.
+Next, consider the asymptotes. With their slopes of $\pm \, 1$, they correspond to \emph{lightlike} world lines. In fact, let's go ahead and imagine that they \emph{are} the world lines of two pulses of light that were emitted infinitely long ago---one from far off in the negative $x$-direction and aimed in the positive $x$-direction, the other vice versa, and both with constant $y$ and $z$ coordinates identical to the accelerating traveler's. The pulses then intersect at the center event (the origin). Asymptotes being lines that the hyperbola approaches but never reaches, one pulse approaches but never reaches the traveler, while the other was arbitrarily \emph{close} to the traveler in the distant past but always a smidge ahead. As far as the accelerating traveler is concerned, the ``eternal" center event a fixed distance $1 / \zeta_0$ away constitutes the pulses' entire existence!\footnote{Again, we're assuming that the traveler is using the time and space coordinates of the current instantaneous rest frame. There are other options.} They always were and always will be intersecting. We arrive at the inescapable conclusion that \emph{a traveler with constant proper acceleration will ``outrun" a pulse of light that's approaching from the direction opposite to the acceleration}, provided that the light is at least a proper distance $1 / \zeta_0$ away.
 
 \begin{figure}[h]
 \centering
@@ -2992,36 +2848,11 @@ Since information can travel no faster than $\beta = 1$, it also follows that in
 \label{f:hypmotion}
 \end{figure}
 
-\subsubsection{Hyperbolic Motion with Four-Vectors}
+Since information can travel no faster than $\beta = 1$, it also follows that information about any event \emph{beyond} the ``approaching" asymptote (the one that comes arbitrarily close to the relevant hyperbola branch in the \emph{future}) will never reach the ever-accelerating traveler. That asymptote then represents an unphysical but nonetheless meaningful ``boundary" in spacetime---called the \textbf{future Rindler horizon}---that ``splits" the $ct$/$x$-plane into two regions: a ``knowable" region populated by events whose existence the traveler may learn of, and an ``unknowable" region populated by events whose existence the traveler must remain forever ignorant of.\footnote{The future Rindler horizon (named after Wolfgang Rindler) is quite like the \textbf{event horizon} of a \textbf{black hole}, though the former's existence depends on the traveler's ``choice" to continue accelerating, whereas the latter is a gravitational phenomenon.} The other asymptote (the one that was arbitrarily close to the accelerating traveler in the \emph{past}) is the \textbf{past Rindler horizon}, and it splits the $ct$/$x$-plane into two regions as well: a ``pingable" region that can receive light signals from the traveler, and an ``unpingable" region that cannot.\footnote{Don't mistake this for a statement that \emph{observers} in the unpingable region can never receive signals from the traveler. On the contrary, an inertial observer in the unpingable region will eventually ``cross" the past horizon and enter the pingable region. Our accelerating traveler, on the other hand, will never cross the future horizon and enter the unknowable region.} Altogether the asymptotes quarter the $ct$/$x$-plane into four \textbf{Rindler wedges}: one contains the traveler's world line and is both knowable and pingable; a second is knowable but unpingable (it's behind the past horizon but not the future horizon); a third is pingable but unknowable (behind the future horizon but not the past horizon); and the last is both unknowable and unpingable (behind both Rindler horizons). This is all illustrated in Figure \ref{f:hypmotion}.
 
-As a reward for our hard work, let's examine hyperbolic motion in a more elegant way, with four-vectors. We'll start with the ``ideal" proper-time-based formulas, Equations \ref{eq:idealhyperbolic}. That means constant proper acceleration in the positive $x$-direction with magnitude $\zeta_0$, zero initial speed, a zero initial coordinate time (i.e., $ct(ct_0 = 0) = 0$), and an initial $x$-coordinate of $1/\zeta_0$. Let's also again set the (constant) $y$- and $z$-coordinates to zero. As a function of proper time, then, the traveler's four-position in this frame \emph{with the hyperbola's ``center event" selected as the origin} is:
-\begin{equation}\label{eq:idealhyperbolicR}
-\vv R (ct_0) = \left \langle \frac{\sinh \big( \zeta_0 \mkern2mu ct_0 \big)}{\zeta_0}, \, \frac{\cosh \big( \zeta_0 \mkern2mu ct_0 \big)}{\zeta_0}, \, 0, \, 0 \right \rangle .
-\end{equation}
-Its derivative is the (normalized) four-velocity:
-\begin{equation}\label{eq:idealhyperbolicB}
-\vv B (ct_0) = \left \langle \cosh \big( \zeta_0 \mkern2mu ct_0 \big), \, \sinh \big( \zeta_0 \mkern2mu ct_0 \big), \, 0, \, 0 \right \rangle .
-\end{equation}
-And the next derivative is the (normalized) four-acceleration:
-\begin{equation*}
-\vv Z (ct_0) = \left \langle  \zeta_0 \sinh \big( \zeta_0 \mkern2mu ct_0 \big), \,  \zeta_0 \cosh \big( \zeta_0 \mkern2mu ct_0 \big), \, 0, \, 0 \right \rangle .
-\end{equation*}
 
-The key relationship here is $\vv Z(ct_0) = \zeta_0^2 \vv R(ct_0)$, where the proper acceleration three-vector $\vvzeta_{\mkern1mu 0}$ is \emph{constant}, and where (again) the chosen origin is the hyperbola's center event $\vv R_{\mkern1mu \textrm{c}}$. This is a manifestly Lorentz-covariant description of hyperbolic motion (though still only a subset of observers will describe the spatial motion as rectilinear). To accommodate an arbitrary choice of origin, we can write ${\vv Z(ct_0) = \zeta_0^2 (\vv R(ct_0) - \vv R_{\mkern1mu \textrm{c}})}$, and now our description is \emph{Poincar\'e}-covariant.
 
-Note that it wouldn't have been quite enough to stipulate only that ${\zeta_0^2 = - \vv Z \cdot \vv Z }$ is constant. That wouldn't guarantee that the motion is rectilinear for some class of inertial frames. To rule out scenarios like helical motion, we had to specify a constant proper-acceleration \emph{vector} $\vvzeta_{\mkern1mu 0}$. A cleaner approach is to take one more derivative to get the (normalized) four-jerk:
-\begin{equation*}
-\mathring{ \vv Z } (ct_0) = \left \langle  \zeta_0^2 \cosh \big( \zeta_0 \mkern2mu ct_0 \big), \,  \zeta_0^2 \sinh \big( \zeta_0 \mkern2mu ct_0 \big), \, 0, \, 0 \right \rangle ,
-\end{equation*}
-and instead use $\mathring{\vv Z} (ct_0) = \zeta_0^2 \vv B (ct_0)$ as our manifestly covariant description. Constant ${\zeta_0^2 = - \vv Z \cdot \vv Z }$ is now satisfied automatically:
-\begin{equation*}
-\frac{\dd}{\dd (c t_0)} \, \zeta_0^2 = \frac{\dd}{\dd (c t_0)} \left(- \vv Z \cdot \vv Z \right) = - 2 \, \mathring{ \vv Z } \cdot \vv Z = - 2 \, \zeta_0^2 \vv B \cdot \vv Z = 0
-\end{equation*}
-($\vv B$ and $\vv Z$ are \emph{always} orthogonal). And the \emph{direction} of $\vvzeta_{\mkern1mu 0}$ can't change either, since the general solution to ${\mathring{\vv Z} (ct_0) = \zeta_0^2 \vv B (ct_0)}$ (an ordinary differential equation for $\vv B$) is:
-\begin{equation*}
-\vv B (ct_0) = \vv B_{\mathrm{i}} \cosh \big( \zeta_0 \mkern2mu ct_0 \big) + \dfrac{1}{\zeta_0} \, \vv Z_{\mathrm{i}} \sinh \big( \zeta_0 \mkern2mu ct_0 \big) ,
-\end{equation*}
-a linear combination of the initial values of $\vv B$ and $\vv Z$. (In other words, the world line is confined to the plane in spacetime spanned by the mutually orthogonal timelike $\vv B_{\mathrm{i}}$ and spacelike $\vv Z_{\mathrm{i}}$, so there's only one spatial axis at play here.) As an exercise, you could confirm that the solution is correct (check that scaling it by $\zeta_0^2$ gives the same result as taking its second $ct_0$-derivative). And if you plug in our ``ideal" setup $\vv B_{\mathrm{i}} = \langle 1, \vv 0 \rangle$ and ${\vv Z_{\mathrm{i}} = \langle 0, \zeta_0, 0, 0 \rangle }$, you should be able to reproduce Equation \ref{eq:idealhyperbolicB} for $\vv B (ct_0)$, which can be integrated to reproduce Equation \ref{eq:idealhyperbolicR} exactly for $\vv R (ct_0)$ (the four-vector integration constant vanishes by $\vv R_{\mkern.5mu \mathrm{i}} = \langle 0, 1/\zeta_0, 0, 0 \rangle$ and the identities $\cosh 0 = 1$ and $\sinh 0 = 0$). Conclusion: the condition $\mathring{\vv Z} (ct_0) = \zeta_0^2 \vv B (ct_0)$ \emph{alone} suffices to pin down hyperbolic motion.
+
 
 \clearpage
 
@@ -4991,14 +4822,10 @@ To get the particle's \emph{total} ``self-$\vv F$," the Abraham--Lorentz--Dirac 
 \begin{equation*}
 \vv F_{\textrm{ALD}} = \vv F_{\textrm{rad}} \, + \, \vv F_{\textrm{other}} = \dfrac{1}{4\pi} \, \dfrac{2}{3} \, q^2 \mkern1mu ( \vv Z \cdot \vv Z ) \vv B \, + \, \vv F_{\textrm{other}} ,
 \end{equation*}
-with the stipulation that $\vv F_{\textrm{ALD}} \cdot \vv B = 0$.\footnote{Well, the \emph{total} four-force must be orthogonal to $\vv B$, and that includes not only $\vv F_{\textrm{ALD}}$ but also the Lorentz four-force $\vv F_{\mathrm{L}}$ (in response to the \emph{external} fields) and any nonelectromagnetic four-forces. But we already know that $\vv F_{\mathrm{L}}$ is orthogonal to $\vv B$ (see Section \ref{sssec:lff}), and we assume that any nonelectromagnetic forces are as well (since we take the particle's rest energy as constant), so we must have $\vv F_{\textrm{ALD}} \cdot \vv B = 0$ to satisfy $\vv F_{\mathrm{total}} \cdot \vv B = 0$.} We can make use of the following product rule (differentiating with respect to particle proper time, and using our over-circle convention):
+with the stipulation that $\vv F_{\textrm{ALD}} \cdot \vv B = 0$.\footnote{Well, the \emph{total} four-force must be orthogonal to $\vv B$, and that includes not only $\vv F_{\textrm{ALD}}$ but also the Lorentz four-force $\vv F_{\mathrm{L}}$ (in response to the \emph{external} fields) and any nonelectromagnetic four-forces. But we already know that $\vv F_{\mathrm{L}}$ is orthogonal to $\vv B$ (see Section \ref{sssec:lff}), and we assume that any nonelectromagnetic forces are as well (since we take the particle's rest energy as constant), so we must have $\vv F_{\textrm{ALD}} \cdot \vv B = 0$ to satisfy $\vv F_{\mathrm{total}} \cdot \vv B = 0$.} Recall Equation \ref{eq:jerkvelocity}:
 \begin{equation*}
-0 = \dfrac{\dd}{\dd (ct_0)} \left( \vv Z \cdot \vv B \right) = \mathring{\vv Z} \cdot \vv B \, + \, \vv Z \cdot \vv Z
-\end{equation*}
-($\vv Z = \mathring{\vv B}$ by definition, remember), so:
-\begin{equation}\label{eq:jerkvelocity}
 \vv Z \cdot \vv Z = - \mathring{\vv Z} \cdot \vv B .
-\end{equation}
+\end{equation*}
 With $\vv B \cdot \vv B = 1$, then:
 \begin{equation*}
 \begin{aligned}
@@ -5024,9 +4851,9 @@ Equation \ref{eq:aldff} goes by several names: Abraham--Lorentz--Dirac four-forc
 
 \subsubsection{What Goes Wrong: Radiation Reaction Pathologies}\label{sssec:pathologies}
 
-We've mentioned already that the particle's self-force causes problems that aren't fully resolvable in classical electrodynamics. We won't go into too much detail, but the issue is the Schott term. Consideration of the nonrelativistic limit suffices to see what goes wrong. Start with the particle's instantaneous rest frame, using $\gamma = 1$, $\vvbeta = \vv 0$, $ct_0 = ct$, and $\vvzeta_0 = \vvzeta$. The normalized four-velocity is then $\vv B = \langle 1, \vv 0 \rangle$ (Equation \ref{eq:31}), the normalized four-acceleration is $\vv Z = \langle 0, \vvzeta \rangle$ (Equation \ref{eq:35}), and any four-force acting on the particle must be like ${\vv F = \langle 0, \vv f \rangle}$ (by Equation \ref{eq:fb}).
+We've mentioned already that the particle's self-force causes problems that aren't fully resolvable in classical electrodynamics. We won't go into too much detail, but the issue is the Schott term. Consideration of the nonrelativistic limit suffices to see what goes wrong. Start with the particle's instantaneous rest frame, using $\gamma = 1$, $\vvbeta = \vv 0$, $\dd (ct_0) = \dd (ct)$, and $\vvzeta_0 = \vvzeta$. The normalized four-velocity is then $\vv B = \langle 1, \vv 0 \rangle$ (Equation \ref{eq:31}), the normalized four-acceleration is $\vv Z = \langle 0, \vvzeta \rangle$ (Equation \ref{eq:35}), and any four-force acting on the particle must be like ${\vv F = \langle 0, \vv f \rangle}$ (by Equation \ref{eq:fb}).
 
-What about the normalized four-jerk $\mathring{\vv Z}$? First use $\mathring{\vv Z} \cdot \vv B = - \vv Z \cdot \vv Z$ (Equation \ref{eq:jerkvelocity}), which ``picks out" the four-jerk's time component in the rest frame on the left (the ``trick" from Section \ref{sssec:mc}) and equates it with $- \vv Z \cdot \vv Z = \zeta_0^2 = \zeta^2$. For the spatial component, we have no such shortcut at the moment, so we must differentiate $\gamma^2 \vvzeta + \gamma^4 (\vvbeta \cdot \vvzeta) \vvbeta$ (the general spatial component of the four-acceleration, from Equation \ref{eq:35}) with respect to proper time, which is equivalent to differentiating with respect to rest-frame coordinate time. Using the relation $\dot{\gamma} = \gamma^3 (\vvbeta \cdot \vvzeta)$ (Equation \ref{eq:gd}) to calculate, and then plugging in rest-frame values, we find that the result is the normalized three-jerk $\dot{\vvzeta}$ (using the rest-frame $ct$-derivative). That happens to be exactly what we'd have gotten if we'd differentiated the \emph{rest-frame} spatial component of the four-acceleration instead, but that wouldn't have been a valid approach. In terms of components, then, the recoil four-force (Equation \ref{eq:aldff}) in the particle's instantaneous rest frame reduces to:
+What about the normalized four-jerk $\mathring{\vv Z}$? We actually did this back in Section \ref{sssec:akfva}. We found that, momentarily in the instantaneous rest frame, the time component is $\zeta^2$ and the spatial component is $\dot{\vvzeta}$ (Equation \ref{eq:fourjerkrestframe}). In terms of components, then, the recoil four-force (Equation \ref{eq:aldff}) in the particle's rest frame reduces to:
 \begin{equation*}
 \big \langle 0, \mkern1mu \vv f_{\textrm{ALD}} \big \rangle = \dfrac{1}{4 \pi} \, \dfrac{2}{3} \, q^2  \left[ - \zeta^2 \big \langle 1, \mkern1mu \vv 0 \big \rangle + \big \langle \zeta^2, \mkern1mu \dot{\vvzeta}  \big \rangle \right] .
 \end{equation*}
