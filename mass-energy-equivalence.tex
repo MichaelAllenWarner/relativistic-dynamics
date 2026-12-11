@@ -1731,25 +1731,26 @@ Equation \ref{eq:35} isn't quite so messy when the three-acceleration is paralle
 \end{equation*}
 (by Equation \ref{eq:20}), and so:
 \begin{equation}\label{eq:fa}
-\vv Z = \gamma^4 \langle \pm \, \beta \zeta, \vvzeta \rangle \quad \textrm{\footnotesize{ (for $\vvbeta \parallel \vvzeta$)}}.
+\vv Z = \gamma^4 \big \langle \mkern-4mu \pm \beta \zeta, \vvzeta \big \rangle \quad \textrm{\footnotesize{ (for $\vvbeta \parallel \vvzeta$)}}.
 \end{equation}
-Then the magnitude of the four-acceleration is:
+Then the magnitude of the four-acceleration is (again with Equation \ref{eq:20}):
 \begin{equation}\label{eq:36}
 \begin{split}
-Z &= \sqrt{\gamma^8 \beta^2 \zeta^2 - \gamma^8 \zeta^2} \\[2pt]
-&= \gamma^3 \zeta \, \sqrt{\gamma^2 (\beta^2 - 1)} \\[2pt]
-&= \gamma^3 \zeta \, \sqrt{\frac{\beta^2 - 1}{1 - \beta^2}} \\[2pt]
+Z^2 = \vv Z \cdot \vv Z &= \gamma^8 \beta^2 \zeta^2 - \gamma^8 \zeta^2 \\[2pt]
+&= - \gamma^8 \zeta^2 (1 - \beta^2) \\[2pt]
+&= - \gamma^6 \zeta^2 \\[2pt]
 Z &= \gamma^3 \zeta \mkern1mu \mathrm{i} \quad \textrm{\footnotesize{ (for $\vvbeta \parallel \vvzeta$)}}.
 \end{split}
 \end{equation}
 Ignore the $\mathrm{i}$ for now. Since $Z$ is Lorentz-invariant (it's the magnitude of a four-vector) and reduces to $\zeta$ in each of the traveler's successive instantaneous rest frames (where $\gamma = 1$), it must be true that Equation \ref{eq:36} allows \emph{all} qualifying inertial observers (those for whom the traveler's $\vvbeta \parallel \vvzeta$) to calculate the magnitude of acceleration measured in the traveler's frame by using their \emph{own} coordinate measurements of the traveler's $\gamma^3 \zeta$. For this reason, we call $Z / \mathrm{i}$ the magnitude of the (normalized) \textbf{proper acceleration}. Proper acceleration is the three-acceleration a traveler actually experiences and measures with an on-board accelerometer. It's the traveler's acceleration as measured in the traveler's instantaneous rest frame. In keeping with our practice with other ``proper" quantities, we'll use the naught subscript for this one: $\vvzeta_{\mkern1mu 0}$.\footnote{``Unnormalized" proper acceleration is $\vv a_0 = \vvzeta_{\mkern1mu 0} c^2$. We won't use it.} Equation \ref{eq:36} tells us that when $\vvbeta \parallel \vvzeta$, the normalized proper acceleration is $\vvzeta_{\mkern1mu 0} = \gamma^3 \vvzeta$, and its invariant magnitude is $\zeta_0 = \gamma^3 \zeta$ (where, again, $\gamma$ and $\zeta$ are coordinate measurements made by a qualifying inertial observer).
 
-For \emph{arbitrary} angle $\theta$ between $\vvbeta$ and $\vvzeta$, computing $Z$ (and thus $\zeta_0$, we'll see) is more tedious, but not difficult. From Equation \ref{eq:35} (and Equation \ref{eq:20}):
+For \emph{arbitrary} angle $\theta$ between $\vvbeta$ and $\vvzeta$, computing $Z$ (and thus $\zeta_0$, we'll see) is more tedious, but not difficult. From Equation \ref{eq:35} (and the ubiquitous Equation \ref{eq:20}):
 \begin{equation}\label{eq:pa2}
 \begin{split}
-Z &= \sqrt{\vv Z \cdot \vv Z} = \sqrt{ \left[ \gamma^4 (\vvbeta \cdot \vvzeta) \right]^2 - \left[ \gamma^2 \vvzeta + \gamma^4 (\vvbeta \cdot \vvzeta) \vvbeta \right]^2}\\[2pt]
-&= \sqrt{\gamma^8(\vvbeta \cdot \vvzeta)^2 - \gamma^4 \zeta^2 - 2\gamma^6 (\vvbeta \cdot \vvzeta)^2 - \gamma^8 (\vvbeta \cdot \vvzeta)^2 \beta^2 }\\[2pt]
-&= \sqrt{(\vvbeta \cdot \vvzeta)^2 \Big[ \gamma^8 (1 - \beta^2) - 2\gamma^6 \Big] - \gamma^4 \zeta^2} \\[2pt]
+Z^2 &= \left[ \gamma^4 (\vvbeta \cdot \vvzeta) \right]^2 - \left[ \gamma^2 \vvzeta + \gamma^4 (\vvbeta \cdot \vvzeta) \vvbeta \right]^2 \\[3pt]
+&= \gamma^8(\vvbeta \cdot \vvzeta)^2 - \gamma^4 \zeta^2 - 2\gamma^6 (\vvbeta \cdot \vvzeta)^2 - \gamma^8 (\vvbeta \cdot \vvzeta)^2 \beta^2 \\
+&= (\vvbeta \cdot \vvzeta)^2 \Big[ \gamma^8 (1 - \beta^2) - 2\gamma^6 \Big] - \gamma^4 \zeta^2 \\[3pt]
+&= (\vvbeta \cdot \vvzeta)^2 \left[ - \gamma^6 \right] - \gamma^4 \zeta^2 \\[2pt]
 Z &= \mathrm{i} \, \sqrt{\gamma^4 \zeta^2 + \gamma^6 (\vvbeta \cdot \vvzeta)^2} .
 \end{split}
 \end{equation}
@@ -1788,9 +1789,9 @@ That warrants some fleshing out.
 
 The $\mathrm{i}$ is physically meaningless, an artifact of the ($+$$-$$-$$-$) sign convention we've adopted (see Footnote \ref{fn:sc}). What's physically meaningful is that four-acceleration has something in common with spacelike intervals---namely, the sign of its squared magnitude (negative for us). Likewise, the squared magnitude of the four-velocity (Equation \ref{eq:31}) is \emph{positive} under our sign convention, which is the distinguishing characteristic of \emph{timelike} intervals. And the squared magnitude of the four-displacement (Equation \ref{eq:30}) or the four-momentum (Equation \ref{eq:32}) can be either positive ($\beta < 1$) or zero ($\beta = 1$), like a timelike or lightlike interval.\footnote{The magnitude of a four-displacement \emph{is} a spacetime interval! More broadly, the magnitude of a four-\emph{separation} is a spacetime interval (an imaginary number if the interval is spacelike)---see Footnote \ref{fn:sp}.} A way of classifying four-vectors suggests itself:
 \begin{itemize}
-\item A four-vector is spacelike if the magnitude of its spatial three-vector component is greater than the absolute value of its time component.
-\item A four-vector is timelike if the opposite is true.
-\item A four-vector is lightlike (null) if the magnitude of its spatial three-vector component is equal to the absolute value of its time component.
+\item A four-vector is spacelike if its squared magnitude is negative (equivalently, the magnitude of its spatial three-vector component is greater than the absolute value of its time component, an invariant condition).
+\item A four-vector is timelike if its squared magnitude is positive (absolute value of time component exceeds magnitude of spatial component).
+\item A four-vector is lightlike (null) if its magnitude is zero (absolute value of time component equals magnitude of spatial component).
 \end{itemize}
 
 Timelike and (nonzero) lightlike vectors are further classified as either \textbf{future-pointing} or \textbf{past-pointing}, depending on whether their time component is positive or negative, respectively. Recall the discussion of light cones from Section \ref{sssec:sti2}. The set of future-pointing lightlike vectors originating from an event $\mathcal{Q}$ is another (equivalent) way to define the event's future light cone; their endpoints are the events in spacetime that can be reached by a light signal emitted from $\mathcal{Q}$. The set of past-pointing lightlike vectors originating from $\mathcal{Q}$ can define the event's past light cone; their endpoints are the events that could have sent a light signal to $\mathcal{Q}$.
@@ -1826,9 +1827,9 @@ This says symbolically what we've already put into words: rest energy is the mea
 When we first discussed the four-force in Section \ref{sssec:ff}, we didn't bother finding its magnitude $F$. We could have ``plug-and-chugged" with the temporal and spatial components (like we later did to calculate the magnitude of the four-acceleration), but that would have been a chore. Now that we've covered the four-acceleration $\vv Z$ and the proper acceleration $\vvzeta_{\mkern1mu 0}$ (with invariant magnitude $Z/\mathrm{i}$), we have a better option, manifestly covariant:
 \begin{equation}\label{eq:40}
 \begin{split}
-F &= \sqrt{\vv F \cdot \vv F} = \sqrt{\mathring{\vv P} \cdot \mathring{\vv P}} \\[2pt]
-&= \sqrt{ \left( \mathring{E}_0 \mkern.5mu \vv B + E_0 \mkern.5mu \vv Z \right) \cdot \left( \mathring{E}_0 \mkern.5mu \vv B + E_0 \mkern.5mu \vv Z \right) }\\[2pt]
-&= \sqrt{ \mathring{E}_0^2 \left( \vv B \cdot \vv B \right) + 2 E_0 \mathring{E}_0 \left( \vv B \cdot \vv Z \right) + E_0^2 \left( \vv Z \cdot \vv Z \right) } \\[2pt]
+F^2 = \vv F \cdot \vv F &= \mathring{\vv P} \cdot \mathring{\vv P} \\[2pt]
+&= \left( \mathring{E}_0 \mkern.5mu \vv B + E_0 \mkern.5mu \vv Z \right) \cdot \left( \mathring{E}_0 \mkern.5mu \vv B + E_0 \mkern.5mu \vv Z \right) \\[2pt]
+&= \mathring{E}_0^2 \left( \vv B \cdot \vv B \right) + 2 E_0 \mathring{E}_0 \left( \vv B \cdot \vv Z \right) + E_0^2 \left( \vv Z \cdot \vv Z \right) \\[2pt]
 F &= \sqrt{ \mathring{E}_0^2 - \left( E_0 \vvzeta_{\mkern1mu 0} \right)^2 }
 \end{split}
 \end{equation}
@@ -2713,7 +2714,7 @@ Choose a frame for which the motion is rectilinear (see Footnote \ref{fn:framefa
 \end{equation*}
 a hyperbola in the $ct$/$x$-plane, centered on $\vv R_{\mkern1mu \textrm{c}}$ (we'll call $\vv R_{\mkern1mu \textrm{c}}$ the \emph{center event}---hence the subscript). Naturally, constant proper acceleration is known as \textbf{hyperbolic motion}.
 
-For convenience, let's place our frame's origin event right on the center event $\vv R_{\mkern1mu \textrm{c}}$, simplifying the hyperbola to:
+For convenience, let's make the center event our frame's spacetime origin, setting $\vv R_{\mkern1mu \textrm{c}} = \textrm{\mbox{\boldmath $\emptyset$}}$ and simplifying the hyperbola to:
 \begin{equation}\label{eq:hyperbolicframe}
 (ct)^2 - x^2 = - \dfrac{1}{\zeta_0^2} .
 \end{equation}
