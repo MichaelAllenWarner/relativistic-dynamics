@@ -48,6 +48,7 @@
   \mathop{#2}\limits^{\vbox to -.5ex{\kern-0.95ex\hbox{$#1$}\vss}}}
 \newcommand{\superdy}[1]{\superoverset{\text{\tiny$\bm\leftrightarrow$}}{#1}}
 \newcommand{\capdy}[1]{ \overset{ \text{\tiny$\bm\leftrightarrow$} }{\vphantom{\text{\small{A}}}\smash{#1}} }
+\newcommand{\lambdabar}{{\mkern0.75mu\mathchar'26\mkern-9.75mu\lambda}}
 
 \makeatletter
 \DeclareRobustCommand*\vvell{\mathpalette\@vvell\relax}
@@ -4814,9 +4815,9 @@ Every power (times Lorentz factor $\gamma$) is the time component of a four-forc
 \vv F_{\textrm{rad}} = \gamma \big \langle \mathcal{P}_{\textrm{rad}}, \mkern.5mu \vv f_{\mathrm{rad}} \big \rangle ,
 \end{equation*}
 the ``radiation" portion of the particle's ``self-$\vv F$." We'll now deduce that the three-force $\vv f_{\mathrm{rad}}$ vanishes in the particle's rest frame, by appealing heuristically to $E = pc$ for light (which the Li\'enard--Wiechert fields behave like at infinity).\footnote{Our deduction will retroactively become more rigorous once we establish in Section \ref{ssec:emm} that the Poynting vector doubles as the electromagnetic momentum density (see also Footnote \ref{fn:epc}).} Since the negative of $\mathcal{P}_{\textrm{rad}}$ is the portion of the particle-to-fields energy transfer rate that will propagate unabated forever as an expanding spherical shell, the negative of $\vv f_{\mathrm{rad}}$ is the corresponding portion of the three-momentum transfer rate that will do the same. ``Fast-forward" ahead to when the spherical shell gets to infinity, and our rest-frame Poynting-vector integral from earlier is operative again. We know that at any point on the shell, the outward rate of electromagnetic three-momentum transfer is proportional to the outward rate of electromagnetic energy transfer. And we found that the angular dependence of the Poynting vector on the shell (the flux density of electromagnetic energy) was simply $\sin^2 \theta$, without any appearance of the azimuthal coordinate $\phi$. But $\sin^2 (\pi - \theta) = \sin^2 \theta$, and therefore the vectorial transfer rate of electromagnetic momentum at coordinates ($\theta$, $\phi$) on the shell is exactly canceled by that at the antipode ($\pi - \theta$, $\phi + \pi$)---same magnitude, opposite directions. This remains true of the ``radiation shell" as we ``rewind" back to the emission time (with the important caveat that now this electromagnetic momentum transfer rate is only \emph{part} of the total), and we conclude that $\vv f_{\mathrm{rad}}$ indeed vanishes in the particle's rest frame. With $\gamma = 1$, we have in this frame $\vv F_{\textrm{rad}} = \gamma \langle \mathcal{P}_{0 \, \textrm{rad}}, \mkern.5mu \vv 0 \rangle = \mathcal{P}_{0 \, \textrm{rad}} \langle 1, \mkern.5mu \vv 0 \rangle$.\footnote{Under a Lorentz boost to a ``primed" frame, the time component is $F_{\mathrm{rad}}^{\prime \mkern1mu ct} = \gamma \mathcal{P}_{0 \, \textrm{rad}}$ (since the ``unprimed" spatial component vanishes). But the time component of a four-force is always the power scaled by the particle's Lorentz factor $\gamma$, which in this case is the very $\gamma$ from the transformation. It follows that $\mathcal{P}_{\textrm{rad}}^{\prime} = \mathcal{P}_{0 \, \textrm{rad}}$, as claimed in Footnote \ref{fn:pradinv}, and $\mathcal{P}_{0 \, \textrm{rad}} = \mathcal{P}_{\textrm{rad}} = (q^2 / (6 \pi)) \gamma^6 [(\vvbeta \times \vvzeta)^2 - \zeta^2]$ in any inertial frame. The negative of this is Li\'enard's relativistic generalization of the Larmor formula, likewise an invariant: everyone agrees on the value of the portion of the particle-to-fields energy transfer rate that's destined to radiate to infinity, and it's $(q^2 / (6 \pi)) \gamma^6 [\zeta^2 - (\vvbeta \times \vvzeta)^2]$.} Covariantly, by Equation \ref{eq:powerrad}:
-\begin{equation*}
+\begin{equation}\label{eq:frad}
 \vv F_{\textrm{rad}} = \dfrac{1}{4 \pi} \, \dfrac{2}{3} \, q^2 \mkern1mu ( \vv Z \cdot \vv Z ) \vv B ,
-\end{equation*}
+\end{equation}
 where $\vv B$ is the particle's normalized four-velocity.
 
 To get the particle's \emph{total} ``self-$\vv F$," the Abraham--Lorentz--Dirac four-force $\vv F_{\textrm{ALD}}$, we must account for the near fields, too. We'll do this indirectly, leveraging the fact that the total four-force must be codirectional with the four-acceleration (because $\vv F = E_0 \mkern.5mu \vv Z$ when the particle's rest energy $E_0$ doesn't change---Equation \ref{eq:39}) and therefore orthogonal to the four-velocity ($\vv Z \cdot \vv B$ always vanishes---see Section \ref{sssec:fa}). Defining $\vv F_{\textrm{other}}$ as all action of the self-fields on the particle that isn't already captured by $\vv F_{\textrm{rad}}$, we have:
@@ -4858,7 +4859,11 @@ What about the normalized four-jerk $\mathring{\vv Z}$? We actually did this bac
 \begin{equation*}
 \big \langle 0, \mkern1mu \vv f_{\textrm{ALD}} \big \rangle = \dfrac{1}{4 \pi} \, \dfrac{2}{3} \, q^2  \left[ - \zeta^2 \big \langle 1, \mkern1mu \vv 0 \big \rangle + \big \langle \zeta^2, \mkern1mu \dot{\vvzeta}  \big \rangle \right] .
 \end{equation*}
-The time components on the right side correctly cancel.
+The time components on the right side correctly cancel, leaving
+\begin{equation}\label{eq:ald3}
+\vv f_{\textrm{ALD}} = \dfrac{1}{4 \pi} \, \dfrac{2}{3} \, q^2 \dot{\vvzeta} = \mkern.5mu c \mkern.5mu \tau \mkern1.5mu E_0 \dot{\vvzeta} \quad \textrm{\footnotesize{ (in the instantaneous rest frame)}} ,
+\end{equation}
+with $c \mkern.5mu \tau \equiv (q^2 / E_0)/(6 \pi)$ (this constant will be useful).
 
 Let's focus on that three-force. Say there was a nonzero external Lorentz force earlier (no nonelectromagnetic forces now), with $\vv f = \vv f_{\textrm{L}} + \vv f_{\textrm{ALD}}$, and we're studying the particle from the moment the external force is ``turned off." We suddenly have $\vv f_{\textrm{ALD}} = \vv f = E_0 \vvzeta$ in the rest frame (Newton's second law---see Section \ref{sssec:pf}), and:
 \begin{equation*}
@@ -4868,7 +4873,7 @@ or:
 \begin{equation*}
 \vvzeta = c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} \mkern1mu ,
 \end{equation*}
-with constant $c \mkern.5mu \tau \equiv (q^2 / E_0)/(6 \pi)$. Now, this relationship holds exactly only while the particle is at rest, but we know that three-acceleration and coordinate time are Galilean invariants, and that consequently three-jerk is as well. So provided the particle's speed isn't too high, we can ``upgrade" our rest-frame equation to a nonrelativistic approximation and make it a function of time:
+with $c \mkern.5mu \tau = (q^2 / E_0)/(6 \pi)$ as above. Now, this relationship holds exactly only while the particle is at rest, but we know that three-acceleration and coordinate time are Galilean invariants, and that consequently three-jerk is as well. So provided the particle's speed isn't too high, we can ``upgrade" our rest-frame equation to a nonrelativistic approximation and make it a function of time:
 \begin{equation*}
 \vvzeta (ct) = c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} (ct).
 \end{equation*}
@@ -4881,9 +4886,9 @@ where $\vvzeta_{\mkern1mu \textrm{i}}$ is the initial three-acceleration (its va
 Question: what is the value of $\vvzeta_{\mkern1mu \textrm{i}}$? While the Lorentz force was acting, the acceleration was $\vvzeta = (\vv f_{\textrm{L}} + \vv f_{\textrm{ALD}}) / E_0 = \vv f_{\textrm{L}} / E_0 + c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta}$. Now that the external fields have dropped to zero, does the acceleration vanish immediately, or is there some lingering acceleration from the $\vv f_{\textrm{ALD}}$ term? If there's a lingering ``contribution" from $\vv f_{\textrm{ALD}}$, then we have a serious problem: \textbf{runaway acceleration}, where the exponential function causes $\vvzeta$'s magnitude to \emph{increase without bound} over time (though naturally in the relativistic treatment the speed of light can't be reached). Since we never see this ridiculous behavior in reality, we must presume that the acceleration hits zero \emph{immediately} when the external force drops out. The particle coasts forever, and everything's okay.
 
 But there's more to the story, and everything is not okay. Consider the whole timeline. First there's no force at all, then the external Lorentz force acts for a while, and finally the Lorentz force turns off permanently. To model the acceleration here, we need the solution not to $\vvzeta = c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} $, but rather to:
-\begin{equation*}
+\begin{equation}\label{eq:wholetimeline}
 \vvzeta(ct) - c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} (ct) = \dfrac{\vv f_{\textrm{L}} (ct)}{E_0} .
-\end{equation*}
+\end{equation}
 The trick is to multiply both sides by a factor that makes the left a simple derivative. The ``integrating factor" is $\textrm{e}^{-ct / (c \tau)}$, because of this product rule:
 \begin{equation*}
 \dfrac{\dd}{\dd (ct)} \left( - c \mkern.5mu \tau \mkern2.5mu \textrm{e}^{-ct / (c \tau)} \mkern1mu \vvzeta \right) = - c \mkern.5mu \tau \left( \textrm{e}^{-ct / (c \tau)} \mkern1mu \dot{\vvzeta} - \dfrac{\textrm{e}^{-ct / (c \tau)} \mkern1mu \vvzeta}{c \mkern.5mu \tau} \right) = \textrm{e}^{-ct / (c \tau)} \left( \vvzeta - c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} \right) ,
@@ -4903,39 +4908,63 @@ Integrate, from initial time $ct_{\textrm{i}} = 0$ (before Lorentz force starts 
 To be clear, the symbol $\vvzeta_{\mkern1mu \textrm{i}}$ has a different meaning here than it did a few paragraphs up, when we were concerned only with what happens \emph{after the Lorentz force is switched off}. There, $\vvzeta_{\mkern1mu \textrm{i}}$ meant the particle's normalized acceleration at the switch-off moment, but here, $\vvzeta_{\mkern1mu \textrm{i}}$ is the acceleration at some reference time \emph{before the Lorentz force has been switched on}. Same symbol, different meanings. But they do have something in common! Each should be zero. The ``old" one should be zero to avoid runaway acceleration. The ``new" one should be zero because the force hasn't acted yet, and the particle should be inertial.
 
 Now, let's see what happens when we \emph{impose} the no-runaway-acceleration requirement. This simply means that ${\vvzeta (ct_{\textrm{f}}) = \vv 0}$, since we've stipulated that $ct_{\textrm{f}}$ is some time after the Lorentz force has switched off (and we've already established that the acceleration runs away if it hasn't vanished by then). Sounds innocent enough, but look:
-\begin{equation*}
-\begin{aligned}
+\begin{equation}\label{eq:preaccel}
+\begin{split}
 \vv 0 &= \textrm{e}^{ct_{\textrm{f}} / (c \tau)} \left( \vvzeta_{\mkern1mu \textrm{i}} - \dfrac{1}{c \mkern.5mu \tau} \int_{0}^{ct_{\textrm{f}}} \textrm{e}^{-ct / (c \tau)} \, \dfrac{ \vv f_{\textrm{L}} (ct)}{E_0}  \; c \, \dd t \right) \\[4pt]
 \vvzeta_{\mkern1mu \textrm{i}} &= \dfrac{1}{c \mkern.5mu \tau} \int_{0}^{ct_{\textrm{f}}} \textrm{e}^{-ct / (c \tau)} \, \dfrac{ \vv f_{\textrm{L}} (ct)}{E_0}  \; c \, \dd t .
-\end{aligned}
-\end{equation*}
+\end{split}
+\end{equation}
 That's not the zero we were expecting. The initial acceleration---before the Lorentz force has even started to act---\emph{depends on the Lorentz force at future times}! To avoid runaway acceleration at the end, we must accept \textbf{preacceleration} at the beginning: the particle accelerates \emph{before it's subject to the force}. A true catch-22! Point charges break the classical theory.
  
-
-% \footnote{The ``resolution" is not to bring true point charges into the theory at all! Without them, it's still possible to consider what happens to a small but \emph{finite} body, but to avoid pathologies in the vanishing-size limit requires \emph{also} having the body's charge and mass approach zero in a particular way. Granted, a classical point charge has \emph{finite} $q$ and $E_0$, so this procedure doesn't rescue the particle model, but it does generate an expansion for the self-force in a vanishing-size limit that includes a pathology-free term resembling the Abraham--Lorentz--Dirac force. See Samuel E. Gralla, Abraham I. Harte, and Robert M. Wald, ``Rigorous derivation of electromagnetic self-force," \emph{Physical Review D} 80, no. 2 (2009): 024031. Preprint: \url{https://arxiv.org/abs/0905.2391}.}
-
-%Equation \ref{eq:larmorrestframe} is called the \textbf{Larmor formula}. I've avoided the word \emph{power}, since I prefer to reserve that word (and the word \emph{force}) for what happens to ``things," not fields, but of course the Larmor formula \emph{is} a ``power"
+Is there a way around this? For a true point particle, apparently not. There are other approaches to deriving the electromagnetic radiation reaction, some more sophisticated than ours, but they all lead to the same pathological Abraham--Lorentz--Dirac four-force. You might wonder about starting with the self-force for a small but finite charged body, and then using an explicit limiting procedure, letting the size tend to zero while keeping only the lowest-order terms in a series expansion. But that doesn't help, because the lowest-order terms turn out to be what we've already derived.\footnote{Caveat: if you \emph{also} send the charge and rest energy to zero in a particular way, then you \emph{can} arrive at a pathology-free self-force resembling the Abraham--Lorentz--Dirac equation. That's maybe the ``right" way to do it, but it doesn't rescue the finite-charge point particle. See Samuel E. Gralla, Abraham I. Harte, and Robert M. Wald, ``Rigorous derivation of electromagnetic self-force," \emph{Physical Review D} 80, no. 2 (2009): 024031. Preprint: \url{https://arxiv.org/abs/0905.2391}.}
 
 
-%Now, since the radiated energy here was sourced from the accelerating particle, the \emph{additive inverse} of Equation \ref{eq:larmorrestframe} pertains to energy transferred \emph{to} the charge (from the fields):
-%\begin{equation*}
-%\mathcal{P}_{\mathrm{rad}} = - \left. \dfrac{\dd E_{\textrm{em}}}{\dd (ct)} \right|_{[d] \rightarrow \infty} = - \dfrac{q^2 [\zeta]^2}{6 \pi}
-%\end{equation*}
-%(recall that we express power in force-units). But this term represents only \emph{part} of the total fields-to-particle power. Of course, there's the Lorentz power $\mathcal{P}_{\textrm{L}} = q ( \vvbeta \cdot \vv e )$ (Equation \ref{eq:lp}), but we don't care about that at the moment (the $\vv e$ there \emph{excludes} the self-fields whose effects we're trying to quantify). More relevant is the fact that so far we've only accounted for the Li\'enard--Wiechert fields \emph{at infinity}. The particle also sources electromagnetic energy-transfer closer in!
+\subsubsection{What Goes Right}
 
-%Instead of dealing directly with the Li\'enard--Wiechert fields again, we can use what we know about relativistic dynamics.
+Then why isn't this a disaster? Why does the classical theory work so well, even though it predicts this unphysical nonsense? Moreover, how can elementary treatments ``get away" without mentioning the radiation reaction at all?
 
-%where we've added some naught-subscripts to make the equation manifestly covariant (the power and acceleration-magnitude in the rest frame notated this way are Lorentz-invariant \emph{proper} quantities; see Section \ref{sssec:pf}).
+The pathologies aren't a disaster because quantum electrodynamics accurately predicts the self-interaction \emph{without} introducing them, and we're obligated to account for quantum mechanics well before we get to the scale at which the classical theory predicts self-force pathologies to become significant. The latter scale is ${c \mkern.5mu \tau = (q^2 / E_0)/(6 \pi)}$ from our equations above. To see this, demand no runaway acceleration and accept preacceleration. Suppose the Lorentz force switches on at time $ct = cT > 0$, and that its magnitude $f_{\textrm{L}}$ peaks at some $f_{\textrm{max}}$. Then the integrand in Equation \ref{eq:preaccel} vanishes for $ct < cT$ (just because $\vv f_{\textrm{L}} = \vv 0$), and:
+\begin{equation*}
+\zeta_{\mkern1mu \textrm{i}} \, \le \, \dfrac{1}{c \mkern.5mu \tau} \, \dfrac{f_{\textrm{max}}}{E_0} \int_{cT}^{\infty} \textrm{e}^{-ct / (c \tau)} \; c \, \dd t \, = \, \dfrac{f_{\textrm{max}}}{E_0} \, \textrm{e}^{- cT / (c \mkern.5mu \tau)}
+\end{equation*}
+(using infinity as the integration limit to simplify the calculation). Here, the ``delay" between $ct = 0$ (when $\zeta_{\mkern1mu \textrm{i}}$ is measured) and $ct = cT$ (when the force turns on) is just $cT$. What happens as it increases? Each additional $c \mkern.5mu \tau$ of delay shrinks our upper bound on $\zeta_{\mkern1mu \textrm{i}}$ by another factor of $\textrm{e}$, driving $\zeta_{\mkern1mu \textrm{i}}$ toward zero \emph{very} quickly! So preacceleration should only show up when the delay $cT$ is on the order of $c \mkern.5mu \tau$ or less.
 
+Now, the scale at which quantum effects can't be ignored is the particle's reduced \textbf{Compton wavelength} $\lambdabar = \hbar c / E_0$,\footnote{\label{fn:uncertainty}Confine a quantum particle to a space around this size or smaller, and the uncertainty in its momentum becomes large enough that you get significant pair production. Alternatively (and more appropriately for the comparison with $c \mkern.5mu \tau$ we're about to make), interpret $\lambdabar$ as the reduced Compton \emph{period} (in length units); the energy--time version of the uncertainty principle then leads to the same conclusion.} where $\hbar$ is the reduced \textbf{Planck constant}.\footnote{For reference, $\hbar \approx 1.055 \times 10^{-34} \; \textrm{J} \, \textrm{s}$ (that's joule and second), and $c = 299{,}792{,}458 \; \textrm{m} / \textrm{s}$ (exactly, by definition of the meter).} Compare:
+\begin{equation*}
+\dfrac{c \mkern.5mu \tau}{\lambdabar} = \dfrac{(q^2 / E_0) / (6 \pi)}{\hbar c / E_0} = \dfrac{2}{3} \, \dfrac{q^2}{4 \pi \hbar c} .
+\end{equation*}
+For a particle with the \emph{elementary} charge of an electron or proton,\footnote{That's $\vert q \vert \approx 1.602 \times 10^{-19} \; \textrm{C}$ in the SI, or $\vert q \vert \approx 5.38 \times 10^{-14} \; \textrm{J}^{1/2} \, \textrm{m}^{1/2}$ in the ``MKS HLU" described in the \hyperref[sec:appendix]{Appendix}.} that last expression is $2/3$ times the dimensionless \textbf{fine-structure constant} (about $1 / 137$), which comes out to approximately $1 / 206$. So in the \emph{worst} case that Nature makes available for real particles, the scale at which we must consider quantum effects is over $200$ times greater than the scale at which the classical theory predicts self-force preacceleration to become relevant.
 
+Next, why doesn't the classical self-force always need to be accounted for? Why is it usually acceptable to pretend that the external Lorentz force is the only electromagnetic influence on a charged particle? The same scale hierarchy answers this question, too. Compare the rest-frame $\vv f_{\textrm{ALD}} = c \mkern.5mu \tau \mkern1.5mu E_0 \dot{\vvzeta}$ (Equation \ref{eq:ald3}) to the rest-frame total force $\vv f = E_0 \vvzeta$:
+\begin{equation*}
+\dfrac{f_{\textrm{ALD}}}{f} = c \mkern.5mu \tau \, \dfrac{\big \vert \dot{\vvzeta} \big \vert}{\zeta} .
+\end{equation*}
+The radiation reaction is ``significant" only when $\big \vert \dot{\vvzeta} \big \vert$ is an appreciable fraction of $\zeta / (c \mkern.5mu \tau)$, meaning the acceleration changes by an amount comparable to itself in a time as short as $c \mkern.5mu \tau$. But in quantum mechanics (see Footnote \ref{fn:uncertainty}), a process confined to that time interval has an energy uncertainty of order $\hbar c / (c \mkern.5mu \tau) = E_0 \lambdabar / (c \mkern.5mu \tau)$, where again $\lambdabar$ is the reduced Compton scale, and we already showed that $\lambdabar / (c \mkern.5mu \tau)$ is about $206$ for a particle with the elementary charge. So the energy uncertainty here would be at least a couple hundred times the particle's rest energy, firmly in quantum pair-production territory. It follows that if we have a classical regime at all---and we do---the instantaneous self-force in that regime must be a negligible fraction of the total force producing the acceleration (at least in the particle's rest frame).
 
-% Step 1: Refer back to far-field / near-field split of LW fields, and note that in the limit that d goes to infinity, only the far-field contributes. Note that the total radiation-reaction four-force can be split into two terms: one term that's (minus) the rate-of-4-momentum-transfer to the far fields (maybe call this the Larmor or Lienard four-force?) (whose time component is the Lienard power which reduces to the Larmor power in the non-relativistic limit) and a second term that's everything else (Schott four-force term).
-% Step 2: For the particle's rest frame, calculate the time component of the Larmor/Lienard four-force (i.e., the rate of energy-transfer [power] in the fields at infinity from the particle). Gives something proportional to squared proper-acceleration.
-% Step 3: Use symmetry argument to show that in that same frame (particle's rest frame), the corresponding spatial component of the Larmor/Lienard four-force (i.e., rate of 3-momentum transfer in the fields at infinity due to the particle) vanishes. Therefore the Larmor/Lienard four-force (not the entire radiation-reaction four-force) has components <P_{0 rad}, 0, 0, 0> in this frame, where P_{0 rad} is the proper radiated power (an invariant). Since P_{0 rad} is proportional to (Z dot Z) (from square proper-acceleration calculation), the <P_{0 rad}, 0, 0, 0> is proportional to (Z dot Z)B (B is particle's four-velocity, equal to <1, 0, 0, 0> in this frame), and that's our Larmor/Lienard term.
-% Step 4: B/c particle loses no rest energy, we must have vanishing of total radiation-reaction force dotted with particle four-velocity. Assume that the Schott four-force term can involve four-jerk but no higher derivatives of particle acceleration. These conditions suffice to conclude with some straightforward algebra that the Schott four-force term is proportional to the particle's four-jerk (not unique, actually, but added terms would be to proportional to four-acceleration and proportionality constant could just be 'added' to the particle's mass [rest energy], so they're not important [this process is called mass renormalization]). Full radiation-reaction four-force (ALD four-force) is then sum of L/L and Schott terms.
-% Step 5: show a little of the pathologies (runaway acceleration at least). Perhaps mention that Gralla/Harte/Wald do a different sort of limiting procedure that generates a non-pathological term that's very much like the ALD four-force. Maybe mention Landau/Lifshitz approximation.
+Ultimately, then, we have Nature to thank: both results boil down to the smallness of the fine-structure constant. Were it closer to $1$, there'd be no gap between the scale where the classical self-force misbehaves and the scale where quantum mechanics takes over, and the instantaneous radiation reaction wouldn't be automatically negligible throughout the classical regime. We got lucky!
 
-%The Abraham--Lorentz--Dirac force mentioned in Footnote \ref{fn:recoil}.  That result and the associated pathologies arise from attempting to account for the effect an accelerating particle's \emph{own} radiation field should have \emph{on itself}, and we won't get into that here. It's worth mentioning that }
+That said, a self-force that's instantaneously negligible in the rest frame isn't always negligible in practice. In a circular particle accelerator, for example, the magnetic force keeping the particles in orbit does no work, and the energy lost to the radiation reaction accumulates over time. To compensate, electric forces must ``replenish" the particles' energy on every lap. Modeling such a scenario with the Abraham--Lorentz--Dirac force itself would be awkward, though, given its pathological solutions. Instead, physicists use approximation schemes. Here's one. Start with this nonrelativistic equation from earlier (Equation \ref{eq:wholetimeline}):
+\begin{equation*}
+\vvzeta(ct) - c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta} (ct) = \dfrac{\vv f_{\textrm{L}} (ct)}{E_0} ,
+\end{equation*}
+and assume that $c \mkern.5mu \tau \mkern1.5mu \dot{\vvzeta}$ on the left is small (we actually just established that it \emph{must} be small in the rest frame!), so that to lowest order:
+\begin{equation*}
+\vvzeta(ct) \approx \dfrac{\vv f_{\textrm{L}} (ct)}{E_0} .
+\end{equation*}
+Differentiate:
+\begin{equation*}
+\dot{\vvzeta} (ct) \approx \dfrac{\dot{\vv f}_{\textrm{L}} (ct)}{E_0},
+\end{equation*}
+and plug that back into the original equation:
+\begin{equation*}
+\vvzeta(ct) \, \approx \, \dfrac{\vv f_{\textrm{L}} (ct) + c \mkern.5mu \tau \mkern1.5mu \dot{\vv f}_{\textrm{L} }(ct)}{E_0} .
+\end{equation*}
+No more pathologies: once $\vv f_{\textrm{L}}$ has been shut off, both terms on the right vanish, and so does the acceleration (no runaway); and the acceleration at any moment depends only on the \emph{instantaneous} force and its rate of change (no preacceleration). Of course, to model the circular-accelerator scenario, we'd need the \emph{relativistic} version of that approximation scheme. Apply the same kind of substitution to Equation \ref{eq:aldff} (i.e., $\vv Z \approx \vv F_{\textrm{L}} / E_0$ and its proper-time derivative), and plug it into $E_0 \vv Z = \vv F_{\textrm{L}} + \vv F_{\textrm{ALD}}$:
+\begin{equation*}
+E_0 \vv Z \, \approx \, \vv F_{\textrm{L}} + c \mkern.5mu \tau \left[ \mathring{\vv F}_{\textrm{L}} + \dfrac{\vv F_{\textrm{L}} \cdot \vv F_{\textrm{L}}}{E_0} \, \vv B \right] .
+\end{equation*}
+This is the \textbf{Landau--Lifshitz equation}, and it seems to suffice whenever the classical self-force must be accounted for.\footnote{Since $\vv F_{\textrm{L}}$ depends on the four-velocity (see Equation \ref{eq:ff}), $\mathring{\vv F}_{\textrm{L}}$ in the Landau--Lifshitz equation involves $\vv Z$. That $\vv Z$ gets replaced by $\vv F_{\textrm{L}} / E_0$, too.}
+
 
 
 \clearpage
