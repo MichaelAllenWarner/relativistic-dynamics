@@ -98,6 +98,17 @@
 \usepackage{tocloft}
 \cftsetrmarg{9em}% TOC right-margin (default is 2.55em)
 
+% for short TOC
+\usepackage{shorttoc}
+
+\renewcommand{\cftsecafterpnum}{\par\nobreak}% keep top-level section entries with the next entry in Contents / Brief Contents
+
+% more space below the Contents / Brief Contents titles
+\setlength{\cftaftertoctitleskip}{4ex plus .2ex}% full Contents (default ~2.3ex)
+\makeatletter
+\patchcmd{\shorttableofcontents}{\@startshorttoc}{\addvspace{4ex}\@startshorttoc}{}{}
+\makeatother
+
 \usepackage{nomencl}
 \makenomenclature
 
@@ -112,7 +123,7 @@
 \date{Last updated: \today}
 
 \begin{titlingpage}
-\addcontentsline{toc}{section}{Title}
+\pdfbookmark[1]{Title}{title}
 \maketitle
 \end{titlingpage}
 
@@ -120,8 +131,12 @@
 
 \phantomsection
 \setcounter{page}{2}
-\addcontentsline{toc}{section}{Contents}
+\addcontentsline{toc}{section}{Brief Contents}
 \hyphenchar\font=-1 % disable hyphen
+\shorttableofcontents{Brief Contents}{2}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
 \tableofcontents
 \hyphenchar\font=`\- % reset hyphen
 
