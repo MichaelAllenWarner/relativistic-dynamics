@@ -7,3 +7,5 @@ Note to self: when making changes to the List of Symbols (or when building the P
 ```bash
 makeindex mass-energy-equivalence.nlo -s nomencl.ist -o mass-energy-equivalence.nls
 ```
+
+Index: the first line of the `.tex` makes TeXShop build with the `pdflatex-index` engine, which generates the index from `index-terms.txt` (rule syntax is explained at the top of that file) and also runs the `makeindex` step above automatically. On a new Mac, run `index-tools/install-texshop-engine.sh` once and restart TeXShop. For the index to be in sync with the text, run the PDF-build twice after each change (each change to the `.tex` file even!).

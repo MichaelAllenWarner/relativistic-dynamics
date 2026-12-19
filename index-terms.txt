@@ -1,0 +1,607 @@
+# Index term list for mass-energy-equivalence.tex  (the .tex itself is never touched)
+#
+#   ENTRY                          phrase = entry itself (plural matched too)
+#   ENTRY = phrase1; phrase2       phrases in LaTeX source form
+#   ENTRY = phrase [in LABEL]      match only inside that section
+#   ENTRY @ LABEL                  page range = that whole section
+#   ENTRY -> see OTHER             cross-reference (or: -> see also OTHER)
+#   "!" makes a sub-entry:  four-force!on a point charge
+#   ENTRY1 | ENTRY2 = ...         several names for one thing: ENTRY1 gets the
+#                                  pages, ENTRY2 becomes "see ENTRY1"
+#                                  e.g.  proper time | time!proper
+#
+#   ENTRY [main]                   only the bolded definition (else first mention)
+#   ENTRY [all]                    every section that mentions it
+#   ENTRY = phrase; -longer phrase ignore matches inside "longer phrase"
+#   ENTRY @ "Title fragment"       range over the section whose title contains it
+#   ENTRY @ eq:label               just the page of that equation/footnote/figure
+#   ENTRY @ eq:a .. eq:b           range from one label to another
+#   ENTRY [def] @ TARGET           that range is the main treatment: bold,
+#                                  and it absorbs page numbers inside it
+#
+#   exclude LABEL                  never index inside that section
+#   prologue TEXT                  note printed under the index heading
+#
+# Which pages an entry gets (default): one per (sub)subsection, the \textbf
+# definition (bold page) preferred over the first mention. Terms found in
+# only a few sections list them all. Widespread terms list only the
+# definition plus the sections that are about them: the term is in the
+# (sub)subsection title (page range over it), or used far more there than
+# usual. A mention inside a longer indexed term counts only for the longer
+# one ("spacetime" in "spacetime interval"). Details: index-tools/make-index.py.
+
+prologue \noindent This index was compiled with AI assistance. Thanks Claude!
+
+exclude sec:p      # Preface (overview, not treatment)
+exclude sec:r      # Influences (bibliographic essay)
+
+# ---------- Foundations, SR review ----------
+additivity = additive; additivity
+conservation = conservation
+conservation!local = locally conserved; local conservation
+conservation!of energy | energy!conservation of = conservation of energy; energy conservation; energy-conservation; energy is conserved; conserves energy
+conservation!of energy | energy!conservation of @ "Newton and Maxwell; Additivity and Conservation"
+conservation!of momentum | momentum!conservation of = conservation of momentum; momentum conservation; three-momentum conservation; momentum is conserved
+conservation!of momentum | momentum!conservation of @ "Newton and Maxwell; Additivity and Conservation"
+conservation!of momentum = by conservation [in sssec:tc]
+conservation!of four-momentum | four-momentum!conservation = conservation of four-momentum; four-momentum conservation
+conservation!of charge | electric charge!conservation = charge conservation; conservation of charge; charge is conserved
+closed system = closed
+open system = open
+internal energy | energy!internal
+rest energy | energy!rest
+proper energy -> see rest energy
+rest energy!equivalence with mass = equivalence of mass and rest energy
+binding energy | energy!binding
+potential energy | energy!potential = potential energy
+potential energy!as field energy | energy!potential!as field energy = field energy [in sssec:sy]
+potential energy!sign and zero of | energy!potential!sign and zero of = \emph{attractive} [in sssec:sy]
+deuteron
+photon
+invariant
+invariant speed
+center-of-momentum frame
+event
+inertial frame = inertial frame; inertial reference frame
+coordinate time
+standard configuration
+relativistic kinematics @ ssec:sr
+relativistic kinematics!constant proper acceleration (rectilinear) @ "Advanced Rectilinear Kinematics"
+special relativity = special relativity
+special relativity!invariant speed as starting point -> see invariant speed
+special relativity -> see also relativistic kinematics; general relativity
+spacetime
+spacetime interval = spacetime interval; invariant interval
+timelike
+spacelike
+lightlike
+null -> see lightlike
+Lorentz transformation = Lorentz transformation
+Lorentz factor
+Lorentz factor!as time-dilation ratio $\dd(ct)/\dd(ct_0)$ = Lorentz factor [in sssec:b]
+Lorentz factor!and rapidity = Lorentz factor [in sssec:rapidity]
+Lorentz factor!relative, as dot product of four-velocities = Lorentz factor [in "What and Why?"]
+Lorentz invariance = Lorentz invariance; Lorentz-invariant; \emph{Lorentz}-invariant
+Galilean transformation = Galilean transformation; Galilean boost; Galilean
+relativity of simultaneity [all] = relativity of simultaneity; relative simultaneity; relativity-of-simultaneity; \emph{not} simultaneous
+simultaneity [all] = simultaneity; simultaneous events
+simultaneity -> see also relativity of simultaneity; lines of simultaneity
+lines of simultaneity
+time dilation
+length contraction
+proper time
+proper length
+proper distance
+proper volume
+light clock
+Einstein synchronization
+clock hypothesis
+light cone
+spacetime diagram = spacetime diagram; Minkowski diagram
+world line = world line; worldline
+four-vector!future- and past-pointing = future-pointing; past-pointing
+aberration of light = aberration
+Doppler effect [main] = Doppler effect; Doppler formula; Doppler shift
+Doppler effect!in Einstein's thought experiment = Doppler [in sssec:tc]
+Doppler effect!and light's energy = Doppler effect [in "Transforming Light"]
+Bondi k-factor = Bondi
+normalized velocity
+normalized velocity!and rapidity = speed [in sssec:rapidity]
+normalized speed
+ultrarelativistic limit
+
+# ---------- Energy, momentum, mass ----------
+relativistic energy | energy!relativistic
+relativistic momentum | momentum!relativistic
+kinetic energy | energy!kinetic
+energy--momentum relation
+mass [main] = mass
+mass!classical (Newtonian) = mass [in "Newton and Maxwell"]
+mass!invariance of = mass [in sssec:sy]
+mass!nonadditivity of = mass [in ssec:re]
+mass!nonadditivity of = mass [in sssec:tc]
+mass!as rest energy ($m=E_0/c^2$) -> see rest energy, and $m=E_0/c^2$
+energy = energy
+momentum = momentum; linear momentum
+momentum!classical (Newtonian) @ eq:1
+momentum!four- -> see four-momentum
+kinetic energy!classical @ eq:2
+velocity = velocity; three-velocity
+velocity!normalized -> see normalized velocity
+velocity!transformation of -> see Lorentz transformation, of velocity
+acceleration = acceleration; three-acceleration
+acceleration!proper -> see proper acceleration
+acceleration!runaway -> see runaway acceleration
+acceleration!transformation of -> see Lorentz transformation, of acceleration
+force [def] @ "Four-Force, Three-Force, Power"
+force!and acceleration = force [in ssec:in]
+force!inapplicable to light = force [in sssec:pf]
+force!transformation of -> see Lorentz transformation, of force
+power = power; -processing power; -first power; -power and elegance; -powers of
+power!radiated -> see Larmor formula
+rest mass -> see mass
+invariant mass -> see mass
+relativistic mass | mass!relativistic
+transverse mass | mass!transverse
+longitudinal mass | mass!longitudinal
+proper mass -> see mass
+inertia = inertia
+inertia!measure of = measure of inertia; Measure of Inertia
+inertia!spacetime = spacetime inertia
+mass!measure of inertia -> see inertia, measure of
+celerity [main]
+celerity!and rapidity = celerity [in sssec:rapidity]
+proper velocity (misnomer for celerity) [all] = proper velocity
+proper velocity (misnomer for celerity) -> see also celerity
+restless
+
+# ---------- Four-vectors ----------
+four-vector
+four-vector!classification = Classifying Four-Vectors [in sssec:classifying]
+four-vector!Lorentz transformation of components = four-vector [in "Lorentz Transformation with Matrices"]
+covector | four-covector = four-\emph{co}vector; covector
+covector!and the metric = covector [in "Dotting Four-Dyadics with Four-Vectors"]
+covector!as tensor inputs = covector [in ssec:index]
+one-form -> see covector
+dual vector -> see covector
+covariant vector -> see covector
+four-position
+four-displacement
+four-separation
+four-velocity
+four-velocity!and rapidity = four-velocity [in sssec:rapidity]
+four-velocity!and the unit hyperbola = four-velocity [in "What and Why?"]
+four-momentum
+conservation!of four-momentum = additivity and conservation of four-momentum; Four-Momentum Conservation
+four-acceleration
+four-jerk
+four-force | force!four-
+four-force!on a point charge = four-force [in ssec:pointchargesources]
+three-vector
+three-force | force!three- = three-force; relativistic three-force
+three-jerk
+proper acceleration
+proper force | force!proper
+proper power | power!proper
+relativistic power | power!relativistic
+work--kinetic energy principle = work--kinetic energy principle; work--energy principle
+Minkowski dot product | dot product!Minkowski (four-vectors)
+Minkowski spacetime
+Minkowski coordinates
+Minkowski components
+Minkowski force -> see four-force
+force!Minkowski -> see four-force
+manifest covariance = manifestly covariant; manifest covariance
+instantaneous rest frame = instantaneous rest frame; momentarily comoving frame
+momentarily comoving frame -> see instantaneous rest frame
+rest frame
+zero four-vector
+null vector
+parallel vectors
+orthogonal vectors
+basis vectors
+parallel vectors!codirectional = codirectional
+parallel vectors!contradirectional = contradirectional
+
+# ---------- Rapidity, hyperbolic motion ----------
+hyperbolic angle = hyperbolic angle
+rapidity
+rapidity!longitudinal = longitudinal rapidity
+pseudorapidity
+hyperbolic motion
+hyperbolic motion!constant proper acceleration = Constant Proper Acceleration
+Rindler coordinates
+Rindler wedges
+Rindler horizon = Rindler horizon
+event horizon
+black hole
+parabolic motion
+Lorentz boost matrix = Lorentz boost matrix; boost matrix
+inverse Lorentz boost matrix
+Rodrigues rotation formula = Rodrigues rotation formula; Rodrigues formula; Rodrigues
+
+# ---------- Vector calculus ----------
+vector calculus
+del = del; nabla
+gradient
+divergence
+curl
+Laplacian
+directional derivative
+divergence theorem
+Stokes theorem = Stokes theorem; Stokes' theorem; generalized Stokes theorem
+cross product = cross product; vector product
+differential four-vector triple product = differential four-vector triple product
+four-vector triple product -> see differential four-vector triple product
+four-del
+four-gradient
+four-divergence
+d'Alembertian = d'Alembertian; wave operator; four-Laplacian
+wave operator -> see d'Alembertian
+four-Laplacian -> see d'Alembertian
+Poincar\'e lemma
+exterior derivative
+
+# ---------- Electrodynamics ----------
+electric charge
+charge density
+proper charge density | charge density!proper = proper charge density
+electric current
+three-current density
+four-current density
+continuity equation
+flux
+flux density
+electrodynamics [main] = electrodynamics [in sec:rem]
+electrodynamics [main] = electrodynamics [in sec:dy]
+electrodynamics!classical vs. quantum [all] = quantum electrodynamics; best theory of electromagnetism
+electrodynamics!linearity of = linear theory
+electrodynamics!summed up in a few equations [all] = ``All" of classical electromagnetism; ``all" of electrodynamics; ``all" of classical electrodynamics
+electromagnetism -> see electrodynamics
+electrodynamics!classical, particles vs. continua -> see point charge, continua vs.
+electrodynamics!classical, breakdown for point charges -> see point charge, classical theory breaks down
+electrodynamics!covariant formulation -> see four-potential; Faraday tensor
+electrodynamics!macroscopic vs. microscopic @ "A Cautionary Interlude"
+four-potential
+gauge transformation
+gauge freedom
+gauge invariance
+Lorenz gauge
+Coulomb gauge
+electromagnetic field equation = field equation; -Einstein's field equations
+Lorentz four-force
+Lorentz four-force density | force density!Lorentz four-
+force density!Lorentz three- = Lorentz three-force density; Lorentz force density
+Lorentz three-force | force!Lorentz = Lorentz three-force; Lorentz force
+Lorentz power | power!Lorentz
+electric field
+magnetic field
+electric force | force!electric
+magnetic force | force!magnetic
+Maxwell's equations = Maxwell's equations; Maxwell equations
+Gauss's law
+Faraday's law
+Amp\`ere--Maxwell law
+displacement current
+Riemann--Silberstein vector = Riemann--Silberstein
+Euler--Lagrange equations = Euler--Lagrange
+Lagrangian
+Poynting's theorem
+Poynting vector
+electromagnetic energy density
+electromagnetic momentum density
+light!as solution of free-space field equation = free space
+electromagnetic waves = electromagnetic waves; plane wave
+four-wavevector
+four-frequency
+retarded potential = retarded potential; retarded four-potential
+advanced four-potential = advanced potential; advanced four-potential
+retarded time
+advanced time
+Green function = Green function; Green's function
+Green function!manifestly covariant retarded = manifestly covariant retarded Green function
+Dirac delta function [main] = Dirac delta function; Dirac delta
+Heaviside step function
+electrostatics
+magnetostatics
+Coulomb's law
+Coulomb field
+generalized Coulomb field | Coulomb field!generalized = generalized Coulomb field
+Biot--Savart law
+Jefimenko's equations = Jefimenko's equations; Jefimenko equations; Jefimenko
+Heaviside--Feynman equations
+Aharonov--Bohm effect
+electromagnetic induction = induction
+Heaviside--Lorentz units | units!Heaviside--Lorentz = Heaviside--Lorentz units; HLU
+SI units | units!SI = SI units
+fine-structure constant
+reduced Planck constant
+Planck--Einstein relation [all]
+Compton wavelength = Compton wavelength; reduced Compton wavelength
+
+# ---------- Point charges ----------
+point charge = point charge; point particle
+point charge!classical theory breaks down = Point charges break [in "What Goes Wrong"]
+point charge!radiation from -> see Larmor formula
+Li\'enard--Wiechert potentials
+Li\'enard--Wiechert fields
+acceleration field
+velocity field!of a point charge (near field) = velocity field; velocity-field [in sssec:lwf]
+velocity field!of a continuum = four-velocity field; continuum's velocity field
+radiation field
+near field
+far field
+Larmor formula = Larmor formula; Larmor
+Larmor formula!derivation @ sssec:larmor
+radiation reaction
+radiation reaction!Abraham--Lorentz--Dirac four-force -> see Abraham--Lorentz--Dirac four-force
+radiation reaction!pathologies @ sssec:pathologies
+Abraham--Lorentz--Dirac four-force = Abraham--Lorentz--Dirac
+Schott term = Schott
+self-force | force!self-
+self-energy
+mass renormalization = mass renormalization; renormalization
+runaway acceleration = runaway
+preacceleration
+Landau--Lifshitz equation = Landau--Lifshitz
+external force | force!external
+
+# ---------- Dyadics ----------
+dyad
+dyadics = dyadics; dyadic
+Euclidean dyadics | dyadics!Euclidean = Euclidean dyadics
+Minkowski dyadics | dyadics!Minkowski = Minkowski dyadics; Minkowski dyad
+four-dyadics | dyadics!four- = four-dyadics; four-dyad
+three-dyadics | dyadics!three- = three-dyadics
+unit dyadic | dyadics!unit = unit dyadic; Euclidean metric dyadic; Euclidean metric tensor
+zero four-dyadic | dyadics!zero four- = zero four-dyadic
+dyadic product = dyadic product; tensor product
+double dot product | dot product!double (dyadics)
+double dot product [def] @ eq:ddp1 .. eq:ddpantisym
+double dot product!second kind @ eq:ddp2 .. eq:ddp2trans
+trace @ ssec:dd
+trace!of a matrix = matrix \emph{trace}; matrix trace; trace of a matrix; also on the trace; differentiating a trace; differential of the trace
+trace!of a dyadic = trace of a \emph{dyadic}; trace \emph{of the dyadic}; trace of $\inlinedy{\upeta}$
+trace!traceless dyadics = traceless
+transpose
+antisymmetry = antisymmetry; antisymmetric
+wedge product
+bivector
+metric dyadic = metric dyadic; metric four-dyadic; metric tensor
+Euclidean metric dyadic -> see unit dyadic
+metric dyadic!Euclidean -> see unit dyadic
+Minkowski metric dyadic | metric dyadic!Minkowski = Minkowski metric dyadic; Minkowski metric tensor
+metric tensor -> see metric dyadic
+projection tensor | tensor!projection = projection tensor; projection dyadic
+Faraday tensor | tensor!Faraday = Faraday tensor; Faraday dyadic; electromagnetic field tensor
+Maxwell tensor | tensor!Maxwell = Maxwell tensor; Maxwell dyadic
+electromagnetic field tensor -> see Faraday tensor
+Hodge dual = Hodge dual; Hodge duality
+Maxwell stress tensor | tensor!Maxwell stress
+stress--energy tensor | tensor!stress--energy = stress--energy tensor; stress--energy dyadic
+electromagnetic stress--energy tensor | stress--energy tensor!electromagnetic = electromagnetic stress--energy tensor
+canonical electromagnetic stress--energy tensor | stress--energy tensor!canonical = canonical electromagnetic stress--energy tensor
+total stress--energy tensor | stress--energy tensor!total = Total Stress--Energy Tensor
+angular momentum
+electromagnetic angular momentum | angular momentum!electromagnetic = Electromagnetic Angular Momentum
+center of energy
+Noether's theorem
+hypersurface
+four-volume
+rank-3 tensors = rank-3
+Poincar\'e transformation
+Poincar\'e invariance = Poincar\'e-invariant
+
+# ---------- Revisits (for terms: explicit later treatments) ----------
+invariant!Lorentz -> see Lorentz invariance
+invariant!Minkowski dot product @ "Invariance of the Minkowski Dot Product"
+invariant!magnitudes of four-vectors @ "Invariant Magnitudes, Transformable"
+invariant!spacetime interval -> see spacetime interval
+invariant!speed -> see invariant speed
+invariant!mass -> see mass
+invariant!Poincar\'e -> see Poincar\'e invariance
+Lorentz transformation!derivation @ sssec:lt
+Lorentz transformation!with matrices @ "Lorentz Transformation with Matrices"
+Lorentz transformation!of acceleration @ "Acceleration Transformed"
+Lorentz transformation!of force | three-force!transformation of @ sssec:ft
+Lorentz transformation!of light's energy @ "Transforming Light"
+Lorentz transformation!of electric and magnetic fields @ eq:ebc .. eq:ebvec
+Lorentz transformation!of electric and magnetic fields @ eq:silbersteinboost
+Lorentz transformation!of dyadic components @ "How Dyadic Components Transform"
+Lorentz transformation!and rapidity @ sssec:rapidity
+rest energy!of systems @ sssec:sy
+rest energy!and $m=E_0/c^2$ @ "Thought Experiment \emph{with} Einstein"
+inertial frame!and events @ sssec:events
+event!and inertial frames @ sssec:events
+spacetime interval [def] @ sssec:interval
+standard configuration [def] @ sssec:standardconfig
+world line!and light cones @ sssec:sti2
+four-vector [def] @ "The Basics"
+four-velocity [def] @ "Four-Velocity"
+four-momentum [def] @ "Four-Momentum: One Conservation Law"
+four-force [def] @ sssec:ff
+four-force!classification @ sssec:cff
+four-acceleration [def] @ sssec:fa
+proper acceleration [def] @ sssec:pa
+manifest covariance [def] @ sssec:mc
+rapidity [def] @ sssec:rapidity
+celerity [def] @ sssec:ce
+conservation!of four-momentum @ "Four-Momentum: One Conservation Law"
+conservation!of four-momentum, via stress--energy @ sssec:tset
+conservation!of angular momentum @ "Angular Stress--Energy Tensor"
+conservation!of charge @ sssec:cont
+four-current density [def] @ sssec:fcd
+four-potential [def] @ sssec:fp
+electromagnetic field equation [def] @ sssec:fp
+electromagnetic field equation!general solution @ ssec:retpot
+Maxwell's equations!from the four-potential @ "Lorentz Four-Force; e and b Fields"
+Maxwell's equations!with dyadics @ "Lorentz Force and Maxwell Equations with Dyadics"
+Lorentz four-force [def] @ "Lorentz Four-Force; e and b Fields"
+Lorentz four-force density @ sssec:lffd
+Lorentz four-force!via Euler--Lagrange @ sssec:ele
+electromagnetic waves!as free-space solutions @ sssec:li
+point charge @ ssec:pointchargesources
+point charge!continua vs. @ sssec:prelude
+Euclidean dyadics [def] @ ssec:emm
+Minkowski dyadics [def] @ ssec:mfd
+
+# ---------- Revisits found by audit (dense later treatments of terms) ----------
+event!spacetime interval between -> see spacetime interval
+event!on spacetime diagrams @ sssec:sti2
+timelike!four-vectors @ sssec:classifying
+spacelike!four-vectors @ sssec:classifying
+lightlike!four-vectors @ sssec:classifying
+light cone!and retarded potentials @ sssec:retpotsub
+world line!hyperbolic @ eq:hyperbolicworldline
+world line!of a point charge @ sssec:lwp
+proper time!maximized by inertial motion @ fn:pma
+proper time!and the Euler--Lagrange approach @ sssec:ele
+kinetic energy!relativistic | energy!kinetic!relativistic | relativistic kinetic energy @ eq:12 .. eq:gammaidentity
+rest energy!rate of change (proper power) @ sssec:pf
+rest energy!and the energy--momentum relation = rest energy [in ssec:em]
+rest energy!in the spacetime magnitude-of-momentum-analogue = rest energy [in "Spacetime Magnitude-of-Momentum"]
+rest energy!as magnitude of four-momentum = rest energy [in "Four-Momentum: One Conservation"]
+rest energy!and radiation reaction @ sssec:aldforce
+photon!Doppler shift -> see Doppler effect
+invariant!electromagnetic field @ eq:fddg .. eq:gddg
+four-force!Lorentz -> see Lorentz four-force
+four-force!Abraham--Lorentz--Dirac -> see Abraham--Lorentz--Dirac four-force
+proper acceleration!constant -> see hyperbolic motion
+rapidity!pseudorapidity -> see pseudorapidity
+rapidity!energy derived using @ "Relativistic Energy from Momentum and Rapidity"
+conservation!of momentum @ ssec:rm
+additivity!of momentum @ ssec:rm
+Poynting vector!and radiated power @ sssec:larmor
+dyadics!limits of notation @ ssec:index
+
+# ---------- Coverage pass: topics with no entry yet ----------
+speed of light
+speed of light!as invariant speed and speed limit @ "An Invariant Speed Is the Cosmic Speed Limit"
+speed of light!one-way vs. two-way = one-way
+units!time in units of length @ "Time in Units of Length"
+massless systems [all] = massless
+massless systems -> see also restless
+causality = causal; causally
+calibration hyperbolas = hyperbola [in sssec:sti2]
+Lorentz transformation!of velocity @ sssec:va
+velocity addition -> see Lorentz transformation of velocity
+Lorentz boost = Lorentz boost
+Lorentz boost!as hyperbolic rotation = hyperbolic rotation
+active vs. passive transformations = passive
+pseudovector
+pseudoscalar
+pseudotensor = pseudotensor; pseudodyadic
+Maxwell's equations!homogeneous and inhomogeneous = homogeneous; inhomogeneous [in "Lorentz Four-Force; e and b Fields"]
+Lorenz condition -> see Lorenz gauge
+stationary action, principle of = stationary action
+Newtonian limit = Newtonian limit; nonrelativistic limit
+general relativity
+gravitation = gravitational; gravity; gravitation
+gravitation -> see also general relativity
+quantum effects = quantum
+collisions = collision
+polarization = polarization; polarized
+polarization!circular = circularly polarized
+angular momentum!spin = spin [in "Electromagnetic Angular Momentum"]
+electromagnetic waves!monochromatic = monochromatic
+wave equation
+Pythagorean theorem
+Gaussian units | units!Gaussian = Gaussian units
+index notation
+index notation!vs. dyadic notation @ ssec:index
+symmetric dyadics [main] | dyadics!symmetric = symmetric [in sec:dy]
+symmetric dyadics!total stress--energy tensor = symmetric [in sssec:tset]
+codyadic
+contravariant vs. covariant components = contravariant
+matrix representation [main]
+matrix representation!vs. geometric objects @ "Geometric Objects vs."
+electron
+stress--energy tensor!of matter = perfect fluid; dust
+rest energy!field energy and = field energy [in sssec:sy]
+hyperbolic motion!center event = center event
+proper acceleration!and rapidity = proper acceleration [in sssec:rapidity]
+
+# ---------- Coverage pass 2 ----------
+Einstein's thought experiment!without Einstein @ "Thought Experiment without Einstein"
+Einstein's thought experiment!with Einstein @ ssec:re
+mass--energy equivalence -> see rest energy, equivalence with mass
+mass!equivalence with rest energy -> see rest energy, equivalence with mass
+sign convention ($+{-}{-}{-}$) = sign convention
+sign convention ($+{-}{-}{-}$) @ fn:sc
+four-vector!imaginary magnitudes = imaginary; -(imaginary) universal
+Lorentz covariance @ "Lorentz Covariance"
+Lorentz covariance -> see also manifest covariance
+Doppler effect!derivation @ sssec:rdf
+Doppler effect!from the four-wavevector @ sssec:doppler2
+Doppler effect!in Einstein's thought experiment = Doppler [in ssec:re]
+light!speed of -> see speed of light
+light!energy of, transformation @ "Transforming Light"
+light!with four-dyadics @ "Light with Four-Dyadics"
+light!Doppler effect -> see Doppler effect
+electrostatics!covariant @ ssec:covstatics
+magnetostatics!covariant @ ssec:covstatics
+Lagrangian!point particle @ sssec:ele
+Lagrangian density = Lagrangian density
+Lagrangian density!matter (general relativity) = matter Lagrangian density
+Lagrangian!density -> see Lagrangian density
+Hamiltonian [all] = Hamiltonian
+Hamiltonian!field analogue -> see canonical electromagnetic stress--energy tensor
+stress--energy tensor!angular @ "Angular Stress--Energy Tensor"
+electric field!from the four-potential @ "Lorentz Four-Force; e and b Fields"
+magnetic field!from the four-potential @ "Lorentz Four-Force; e and b Fields"
+retarded fields -> see Jefimenko's equations
+radiation!from a point charge @ sssec:larmor
+radiation!reaction -> see radiation reaction
+energy flux -> see Poynting vector
+point charge!fields of -> see Li\'enard--Wiechert fields
+point charge!potentials of -> see Li\'enard--Wiechert potentials
+Feynman subscript notation = subscript notation; subscript clarifies
+Feynman subscript notation @ fn:fsn
+del!subscript notation (Feynman) -> see Feynman subscript notation
+
+light-cone coordinates
+inertial proper time interval | proper time!inertial interval
+contraction (of tensors) = contraction [in ssec:index]
+spin = spin [in "Lorentz Four-Force; e and b Fields"]
+covariant -> see manifest covariance; covector
+
+# ---------- Products (dot products of every kind) ----------
+dot product!Euclidean (three-vectors) = Euclidean dot product; dot product [in sssec:vectorcalc]
+dot product!of vector and dyadic (Euclidean) @ eq:eddp1 .. eq:eddp2
+dot product!of four-vector and four-dyadic @ eq:mddp1 .. eq:mddpid2
+dot product!of two dyadics (single dot) | single dot product [def] @ eq:sddp .. eq:sdpantisym
+dot product!matrix representation of = matrix representation of the dot product; matrix representation of $\vv Q \cdot \vv W$
+divergence!of a dyadic @ eq:eddiv
+cross product!no Minkowski analogue = Minkowski cross product
+triple product!vector (bac--cab rule) | vector triple product = vector triple product
+triple product!scalar | scalar triple product = scalar triple product
+triple product!differential four-vector -> see differential four-vector triple product
+wedge product!and vector triple products @ eq:vtpi
+
+gradient!of a vector (a dyadic) | four-gradient!of a four-vector = gradient of a vector; gradient of the four-potential; \emph{gradient} of the four-vector
+Laplacian!of a vector @ fn:laplaciannotationresolved
+
+fluid-like distribution [def] @ sssec:fcd
+fluid-like distribution!sub-distributions | sub-distributions = sub-distribution; sub-distributions; overlapping continuous fluid-like distributions
+point charge!as a sub-distribution = sub-distribution [in sssec:lwp]
+
+# ---------- "for a point charge" versions of field-theory quantities ----------
+proper charge density!for a point charge | charge density!proper, for a point charge @ eq:rho0part .. eq:rho0part2
+charge density!for a point charge @ eq:rhopart
+four-current density!for a point charge @ eq:jpart0 .. eq:jpart
+four-potential!for a point charge (Li\'enard--Wiechert) @ eq:covlien0 .. eq:lienarda
+electric field!for a point charge (Li\'enard--Wiechert) @ eq:retepart
+magnetic field!for a point charge (Li\'enard--Wiechert) @ eq:retbpart .. eq:retbpart2
+Lorentz four-force density!for a point charge @ sssec:fffffd
+Dirac delta function!in point-charge densities @ eq:rho0part .. eq:jpart
+
+# ---------- Cross-references ----------
+Minkowski diagram -> see spacetime diagram
+vector product -> see cross product
+nabla -> see del
+ALD -> see Abraham--Lorentz--Dirac four-force
+Lorentz force -> see Lorentz three-force; Lorentz four-force
+tensor [main] = tensor [in sec:dy]
+tensor!as geometric object (vs. matrix) = tensor [in "Geometric Objects vs."]
+tensor!beyond dyadic notation @ ssec:index
+tensor -> see also dyadics

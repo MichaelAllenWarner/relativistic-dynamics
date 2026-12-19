@@ -1,0 +1,43 @@
+#!/bin/bash
+# TeXShop engine: pdflatex, plus an automatic index built from index-terms.txt.
+# Install: copy to ~/Library/TeXShop/Engines/ and chmod +x.
+# Select it with the first line  % !TEX TS-program = pdflatex-index
+# or by picking "pdflatex-index" in the engine menu of the document window.
+#
+# The manuscript is never modified. An indexed copy (same line numbers) is
+# compiled in ./index-build/, and its PDF and SyncTeX file are copied next to
+# the manuscript, so preview and source/preview sync work as usual.
+# Like references, the index reflects the previous run: compile twice.
+
+export PATH="/Library/TeX/texbin:/usr/bin:/bin:$PATH"
+DIR=$(cd "$(dirname "$1")" && pwd)
+NAME=$(basename "$1" .tex)
+cd "$DIR"
+
+# No term list? Behave exactly like plain pdflatex.
+if [ ! -f index-terms.txt ]; then
+  exec pdflatex --file-line-error --synctex=1 "$1"
+fi
+
+TOOLS="$DIR/index-tools"
+mkdir -p index-build
+echo "pdflatex-index: inserting index cues..."
+if ! /usr/bin/python3 -I "$TOOLS/make-index.py" "$NAME.tex" index-terms.txt "index-build/$NAME.tex"; then
+  echo "pdflatex-index: index step failed; building WITHOUT an index"
+  exec pdflatex --file-line-error --synctex=1 "$NAME.tex"
+fi
+
+cd index-build
+TEXINPUTS=".:$DIR:" pdflatex --file-line-error --synctex=1 "./$NAME.tex"
+status=$?
+[ -f "$NAME.idx" ] && makeindex -q "$NAME" && /usr/bin/python3 -I "$TOOLS/fix-ind.py" "$NAME.ind"
+[ -f "$NAME.nlo" ] && makeindex -q "$NAME.nlo" -s nomencl.ist -o "$NAME.nls"
+
+# Point SyncTeX at the real manuscript instead of the copy.
+if [ -f "$NAME.synctex.gz" ]; then
+  gunzip -c "$NAME.synctex.gz" \
+    | sed "s#^\(Input:[0-9]*:\).*index-build/\./$NAME\.tex\$#\1$DIR/$NAME.tex#; s#^\(Input:[0-9]*:\).*index-build/$NAME\.tex\$#\1$DIR/$NAME.tex#" \
+    | gzip > "$DIR/$NAME.synctex.gz"
+fi
+[ -f "$NAME.pdf" ] && cp "$NAME.pdf" "$DIR/$NAME.pdf"
+exit $status
