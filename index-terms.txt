@@ -16,6 +16,7 @@
 #   ENTRY @ "Title fragment"       range over the section whose title contains it
 #   ENTRY @ eq:label               just the page of that equation/footnote/figure
 #   ENTRY @ eq:a .. eq:b           range from one label to another
+#   ENTRY @ ~"exact text"          just the spot where that (unique) text occurs
 #   ENTRY [def] @ TARGET           that range is the main treatment: bold,
 #                                  and it absorbs page numbers inside it
 #
@@ -106,6 +107,11 @@ Doppler effect!in Einstein's thought experiment = Doppler [in sssec:tc]
 Doppler effect!and light's energy = Doppler effect [in "Transforming Light"]
 Bondi k-factor = Bondi
 normalized velocity
+normalized velocity!notation ($\vvbeta$) @ ~"the natural way to express velocity and acceleration"
+normalized acceleration [def] @ ~"we'll call this the \emph{normalized} acceleration"
+normalized acceleration
+normalized acceleration!notation ($\vvzeta$) @ ~"the natural way to express velocity and acceleration"
+acceleration!normalized -> see normalized acceleration
 normalized velocity!and rapidity = speed [in sssec:rapidity]
 normalized speed
 ultrarelativistic limit
@@ -122,22 +128,35 @@ mass!nonadditivity of = mass [in ssec:re]
 mass!nonadditivity of = mass [in sssec:tc]
 mass!as rest energy ($m=E_0/c^2$) -> see rest energy, and $m=E_0/c^2$
 energy = energy
+energy!total = total energy
+total energy -> see energy, total
 momentum = momentum; linear momentum
 momentum!classical (Newtonian) @ eq:1
 momentum!four- -> see four-momentum
 kinetic energy!classical @ eq:2
 velocity = velocity; three-velocity
+velocity [def] @ ~"Define the \textbf{normalized velocity}"
 velocity!normalized -> see normalized velocity
 velocity!transformation of -> see Lorentz transformation, of velocity
 acceleration = acceleration; three-acceleration
+acceleration [def] @ ~"we'll call this the \emph{normalized} acceleration"
 acceleration!proper -> see proper acceleration
 acceleration!runaway -> see runaway acceleration
 acceleration!transformation of -> see Lorentz transformation, of acceleration
 force [def] @ "Four-Force, Three-Force, Power"
+force!classical (Newtonian) @ ~"In Newtonian mechanics, force is"
+force!classical (Newtonian) [all] = classical force; Newtonian three-force
 force!and acceleration = force [in ssec:in]
 force!inapplicable to light = force [in sssec:pf]
 force!transformation of -> see Lorentz transformation, of force
-power = power; -processing power; -first power; -power and elegance; -powers of
+power [def] @ ~"is the normalized \textbf{relativistic power}"
+normalized quantities @ ~"the natural way to express velocity and acceleration"
+normalized quantities @ ~"Define the \textbf{normalized velocity}"
+normalized quantities @ ~"we'll call this the \emph{normalized} acceleration"
+normalized quantities @ ~"is the normalized \textbf{relativistic power}"
+normalized quantities!current densities (units) @ ~"(we've ``normalized" them)"
+normalized quantities!current densities (units) @ ~"are ``normalized" to give them dimensions of charge density"
+power = power; relativistic power; -processing power; -first power; -power and elegance; -powers of
 power!radiated -> see Larmor formula
 rest mass -> see mass
 invariant mass -> see mass
@@ -183,7 +202,8 @@ three-jerk
 proper acceleration
 proper force | force!proper
 proper power | power!proper
-relativistic power | power!relativistic
+relativistic power -> see power
+relativistic force -> see force
 work--kinetic energy principle = work--kinetic energy principle; work--energy principle
 Minkowski dot product | dot product!Minkowski (four-vectors)
 Minkowski spacetime
@@ -552,7 +572,19 @@ magnetic field!from the four-potential @ "Lorentz Four-Force; e and b Fields"
 retarded fields -> see Jefimenko's equations
 radiation!from a point charge @ sssec:larmor
 radiation!reaction -> see radiation reaction
-energy flux -> see Poynting vector
+energy density @ ~"is the energy density $\dd E / \dd V$"
+energy density!electromagnetic -> see electromagnetic energy density
+momentum density @ ~"is the density of the $x$-component of three-momentum"
+momentum density!electromagnetic -> see electromagnetic momentum density
+energy flux density @ ~"is the flux density of energy in the $x$-direction"
+energy flux density!electromagnetic -> see Poynting vector
+momentum flux density @ ~"normal and shear stresses"
+momentum flux density!electromagnetic -> see Maxwell stress tensor
+stress, normal and shear @ ~"normal and shear stresses"
+stress--energy tensor!components, meaning of @ ~"is the energy density $\dd E / \dd V$"
+flux density!of electromagnetic energy -> see Poynting vector
+flux density!of electromagnetic momentum -> see Maxwell stress tensor
+electromagnetic momentum density -> see also Poynting vector
 point charge!fields of -> see Li\'enard--Wiechert fields
 point charge!potentials of -> see Li\'enard--Wiechert potentials
 Feynman subscript notation = subscript notation; subscript clarifies

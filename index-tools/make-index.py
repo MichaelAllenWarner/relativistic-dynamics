@@ -23,6 +23,9 @@ Term-list syntax (one rule per line, '#' starts a comment):
     ENTRY @ "Title fragment"           range over the section whose title has it
     ENTRY @ eq:label                   just that spot (any non-section label)
     ENTRY @ eq:a .. eq:b               range from one label to another
+    ENTRY @ ~"exact text"              just the spot where that text occurs
+                                       (must be unique; indexed even in an
+                                       excluded section)
     ENTRY @ TARGET [def]               the range is the defining treatment:
                                        printed bold, absorbing pages inside it
     exclude TARGET                     never index inside that section
@@ -262,7 +265,14 @@ def locate(spec, body, secs):
       sec-label          whole section (label on the heading line)
       other-label        that spot only (equation, footnote, figure...)
       labelA .. labelB   range from one label to another
+      ~"exact text"      that spot only (the text must occur exactly once)
     """
+    if spec.startswith('~'):
+        text = spec[1:].strip().strip('"')
+        hits = body.count(text)
+        if hits != 1:
+            raise Stale(f'text {spec} found {hits} times (must be exactly once)')
+        return body.index(text) + len(text), None
     if '..' in spec:
         a, b = (x.strip() for x in spec.split('..', 1))
         return label_pos(a, body)[1], label_pos(b, body)[1]
@@ -426,7 +436,7 @@ def main(main_tex, terms, out_tex):
         if r['range']:
             for arg in args:
                 if close_at is None:       # a single spot (equation, footnote...)
-                    singles.append((arg, open_at, False))
+                    singles.append((arg, open_at, bool(r.get('bold'))))
                 else:
                     ranges.append((arg, open_at, close_at, bool(r.get('bold')), False, []))
         best = {}  # unit -> (is_def, pos)
