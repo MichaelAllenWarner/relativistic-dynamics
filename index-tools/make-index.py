@@ -157,6 +157,21 @@ def see_text(entry):
     return out
 
 
+def malformed(text):
+    """Why an entry would break LaTeX when typeset (None if it's fine)."""
+    t = re.sub(r'\\[\\$%&#_{}]', '', text)     # escaped characters are harmless
+    depth = 0
+    for ch in t:
+        depth += (ch == '{') - (ch == '}')
+        if depth < 0:
+            return 'unbalanced braces'
+    if depth:
+        return 'unbalanced braces'
+    if t.count('$') % 2:
+        return 'unpaired $'
+    return None
+
+
 def phrase_regex(p):
     words = p.split()
     pat = r'(?:\s+|~)'.join(re.escape(w) for w in words)
@@ -416,6 +431,10 @@ def main(main_tex, terms, out_tex):
     stale = []
     stats = {}
     for ri, r in enumerate(rules):
+        bad = malformed(r['entry'])
+        if bad:
+            stale.append(f'{r["entry"]}: {bad} in the entry')
+            continue
         # several names for one thing: the first gets the pages, the
         # others become "see FIRST" (unless their parent already is a see)
         names = [e.strip() for e in r['entry'].split('|')]
@@ -517,6 +536,11 @@ def main(main_tex, terms, out_tex):
         if m and f'{m.group(2)}!{m.group(1)}-' not in named:
             xrefs.append((f'{m.group(2)}!{m.group(1)}-', 'see', name))
 
+    for a, kind, b in list(xrefs):
+        bad = malformed(a) or malformed(b)
+        if bad:
+            stale.append(f'{a} -> {b}: {bad}')
+            xrefs.remove((a, kind, b))
     for a, kind, b in xrefs:
         inserts.append((len(body), f'\\index{{{entry_arg(a)}|{kind.replace(" ", "")}{{{b}}}}}'))
 

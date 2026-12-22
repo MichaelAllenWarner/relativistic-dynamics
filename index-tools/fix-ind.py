@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tidy makeindex output: drop page numbers that a bold page or a bold
-range of the same entry already covers."""
+range of the same entry already covers, and turn "see X" into X's own page
+numbers when X is short (double posting)."""
 import re
 import sys
 
@@ -38,7 +39,73 @@ def fix(block):
     return ''.join(out)
 
 
+SHORT = 4   # "see X" becomes X's own pages when X has at most this many
+SEE = re.compile(r'^\\hyperxindexformat\{\\see\{([^{}]*)\}\}\{\d+\}$')
+ITEM = re.compile(r'^(\s*)\\(item|subitem|subsubitem) (.*)$', re.S)
+FUNCTION_WORD = re.compile(r'(?:and|of|in|on|via|with|from|as|for|by)\b')
+
+
+def double_post(s):
+    """Replace "see X" by X's page numbers when X is short (at most SHORT
+    locators) and has no sub-entries: the reader is spared a second lookup.
+    Longer targets, targets with sub-entries, and "see also" stay as they are."""
+    head, _, rest = s.partition('\n\n')
+    lines = rest.split('\n')
+    entries = []                        # [indent, kind, name, locs] or raw line
+    for line in lines:
+        if line.startswith('\t\t') and entries and isinstance(entries[-1], list):
+            entries[-1][3] += ' ' + line.strip()
+            continue
+        m = ITEM.match(line)
+        if not m:
+            entries.append(line)
+            continue
+        indent, kind, text = m.groups()
+        cut = text.find(', \\hyper')
+        name, locs = (text, '') if cut < 0 else (text[:cut], text[cut + 2:])
+        entries.append([indent, kind, name.rstrip(', ').strip(), locs.strip()])
+    for e in entries:                   # drop the trailing comma makeindex leaves
+        if isinstance(e, list):
+            e[3] = e[3].strip().rstrip(',').strip()
+    depth = {'item': 0, 'subitem': 1, 'subsubitem': 2}
+    table, path = {}, []
+    for i, e in enumerate(entries):
+        if not isinstance(e, list):
+            continue
+        d = depth[e[1]]
+        path = path[:d] + [e[2]]
+        e.append(tuple(path))
+        nxt = next((x for x in entries[i + 1:] if isinstance(x, list)), None)
+        has_kids = nxt is not None and depth[nxt[1]] > d
+        keys = {', '.join(path), ''.join((' ' if FUNCTION_WORD.match(x) else ', ') + x
+                                         if j else x for j, x in enumerate(path))}
+        for k in keys:
+            table[k] = (e[3], has_kids)
+    for e in entries:
+        if not isinstance(e, list):
+            continue
+        m = SEE.match(e[3])
+        if not m or ';' in m.group(1):
+            continue
+        target = table.get(m.group(1).strip())
+        if not target:
+            continue
+        locs, has_kids = target
+        n = len(re.findall(r'\\hyperpage\{|\\hyperxindexformat\{\\textbf\}', locs))
+        if has_kids or not locs or '\\see' in locs or n > SHORT:
+            continue
+        e[3] = locs
+    out = []
+    for e in entries:
+        if isinstance(e, list):
+            out.append(f'{e[0]}\\{e[1]} {e[2]}' + (f', {e[3]}' if e[3] else ''))
+        else:
+            out.append(e)
+    return head + '\n\n' + '\n'.join(out)
+
+
 p = sys.argv[1]
 s = open(p, encoding='utf8').read()
 parts = re.split(r'(?=\\(?:sub)*item )', s)
-open(p, 'w', encoding='utf8').write(''.join(fix(b) for b in parts))
+s = ''.join(fix(b) for b in parts)
+open(p, 'w', encoding='utf8').write(double_post(s))

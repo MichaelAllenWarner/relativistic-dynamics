@@ -105,7 +105,10 @@ aberration of light = aberration
 Doppler effect [main] = Doppler effect; Doppler formula; Doppler shift
 Doppler effect!in Einstein's thought experiment = Doppler [in sssec:tc]
 Doppler effect!and light's energy = Doppler effect [in "Transforming Light"]
-Bondi k-factor = Bondi
+Bondi $k$-factor [all] = Bondi
+Bondi $k$-factor!and rapidity ($k=\mathrm{e}^{\phi}$) @ ~"Now we've got $k = \mathrm{e}^{\phi}$"
+Bondi $k$-factor!as Doppler factor @ ~"reduces to Bondi's"
+Doppler factor -> see Bondi $k$-factor
 normalized velocity
 normalized velocity!notation ($\vvbeta$) @ ~"the natural way to express velocity and acceleration"
 normalized acceleration [def] @ ~"we'll call this the \emph{normalized} acceleration"
