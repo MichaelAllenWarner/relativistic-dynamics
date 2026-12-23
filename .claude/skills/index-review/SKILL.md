@@ -103,8 +103,8 @@ you supply the judgment ("is this page listed for a reason?").
   separate (energy, total energy, rest energy are introduced pre-relativity);
   Larmor under "power" is fine; no "gravity" see; no "source event"/"field
   event" entries; "proper velocity (misnomer for celerity)" with see-also, no
-  circular sees; the prologue line "This index was compiled with AI
-  assistance. Thanks Claude!" stays.
+  circular sees; no index prologue (AI assistance is acknowledged once, in
+  `imprint.tex`).
 - **Rule-writing gotchas:** an entry can't contain ` = ` (write `$k=…$`);
   unbalanced braces or an odd `$` get the rule skipped with a warning; anchor
   text containing a double quote can't be used (pick other text); `~"..."`

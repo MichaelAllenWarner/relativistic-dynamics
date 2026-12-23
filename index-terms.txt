@@ -31,7 +31,6 @@
 # usual. A mention inside a longer indexed term counts only for the longer
 # one ("spacetime" in "spacetime interval"). Details: index-tools/make-index.py.
 
-prologue \noindent This index was compiled with AI assistance. Thanks Claude!
 
 exclude sec:p      # Preface (overview, not treatment)
 exclude sec:r      # Influences (bibliographic essay)
