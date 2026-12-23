@@ -316,6 +316,8 @@ DISCUSSED = 3       # mentions within one section
 HEAVY = 5           # mentions within one section
 HEAVY_RATIO = 2.5   # times the median mentions per section
 EXTRA = 6           # most concentrated sections kept per entry
+GAP = 3000          # source chars (about a page): mentions in one section
+                    # closer than this chain into a page range
 
 
 def select(best, count, r):
@@ -365,6 +367,16 @@ def main(main_tex, terms, out_tex):
         return bisect.bisect_right(unit_starts, pos)
 
     # section titles (masked for ordinary matching) and their extents
+    # footnotes: TeX writes a footnote's index entries after the page's main
+    # text, so a range must not open in one and close in the other
+    notes = []
+    for m in re.finditer(r'\\footnote(?:text)?(?:\[[^\]]*\])?\{', body):
+        notes.append((m.end() - 1, balanced(body, m.end() - 1)))
+
+    def note_of(pos):
+        inner = [i for i, (a, b) in enumerate(notes) if a <= pos < b]
+        return inner[-1] if inner else -1
+
     heads = {}   # unit -> (title text, anchor after heading line, end)
     for u, (st, lvl) in enumerate(secs, 1):
         nl = body.find('\n', st)
@@ -460,6 +472,7 @@ def main(main_tex, terms, out_tex):
                     ranges.append((arg, open_at, close_at, bool(r.get('bold')), False, []))
         best = {}  # unit -> (is_def, pos)
         count = {}  # unit -> number of mentions
+        spots = {}  # unit -> [(start, end, is_def)]
         for ms, me in matches.get(ri, ()):
             if inside_longer(ms, me, ends_at):
                 continue
@@ -469,6 +482,7 @@ def main(main_tex, terms, out_tex):
                       and body[me:me + 1] == '}')
             u = unit(ms)
             count[u] = count.get(u, 0) + 1
+            spots.setdefault(u, []).append((ms, me, is_def))
             cur = best.get(u)
             if cur is None or (is_def and not cur[0]) or \
                (is_def == cur[0] and me < cur[1]):
@@ -492,8 +506,38 @@ def main(main_tex, terms, out_tex):
             for arg in args:
                 ranges.append((arg, anchor, end, bold, True,
                                [(arg, pos, d) for d, pos in absorbed]))
-        for is_def, pos in best.values():
-            singles.extend((arg, pos, is_def) for arg in args)
+        # within a kept section, mentions less than GAP apart chain into a
+        # range (first to last mention); of the lone mentions, only the
+        # section's chosen one (definition or first) is kept. Terms found in
+        # PERVASIVE or more sections are vocabulary, not topics: no chaining.
+        # Mentions in one footnote group the same way but give single pages.
+        for u, (is_def, pos) in best.items():
+            groups = []
+            for ms, me, d in sorted(spots.get(u, [])):
+                if groups and ms - groups[-1][-1][1] <= GAP and \
+                        note_of(ms) == note_of(groups[-1][-1][0]):
+                    groups[-1].append((ms, me, d))
+                else:
+                    groups.append([(ms, me, d)])
+            if len(count) >= PERVASIVE or not any(len(g) > 1 for g in groups):
+                singles.extend((arg, pos, is_def) for arg in args)
+                continue
+            if r.get('main'):            # [main]: only the chosen spot's chain
+                groups = [g for g in groups if any(x[1] == pos for x in g)]
+            for g in groups:
+                d = any(x[2] for x in g)
+                for arg in args:
+                    if len(g) == 1:
+                        if g[0][1] == pos:   # other lone mentions: dropped
+                            singles.append((arg, pos, is_def))
+                    elif note_of(g[0][0]) != -1:
+                        # a footnote can break across pages, and a range
+                        # inside one can come out unmatched (a bare, unlinked
+                        # page number): list each mention's page instead
+                        singles.extend((arg, x[1], x[2]) for x in g)
+                    else:
+                        ranges.append((arg, g[0][0], g[-1][1], d, True,
+                                       [(arg, x[1], x[2]) for x in g]))
         stats[r['entry']] = len(best) + len(titled)
 
     # Ranges of one entry must not overlap (makeindex mismatches them):

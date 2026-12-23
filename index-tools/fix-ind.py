@@ -45,6 +45,38 @@ ITEM = re.compile(r'^(\s*)\\(item|subitem|subsubitem) (.*)$', re.S)
 FUNCTION_WORD = re.compile(r'(?:and|of|in|on|via|with|from|as|for|by)\b')
 
 
+TOKEN = re.compile(r'\\(?:hyperpage|hyperxindexformat\{\\textbf\})\{([\d, -]+)\}')
+
+
+def merge_ranges(locs):
+    """Join a page range with an overlapping or adjacent one (or a page
+    inside or next to it) of the same entry: "17--19, 19--20" -> "17--20".
+    Bold wins. Lists holding anything but plain/bold pages are left alone."""
+    toks = TOKEN.findall(locs)
+    if not toks or ', '.join(m.group(0) for m in TOKEN.finditer(locs)) != locs:
+        return locs
+    spans = []                          # [first, last, bold, is_range]
+    for m in TOKEN.finditer(locs):
+        bold = 'textbf' in m.group(0)
+        for part in m.group(1).split(', '):
+            a, _, b = part.partition('--')
+            spans.append([int(a), int(b or a), bold, bool(b)])
+    out = []
+    for sp in spans:
+        prev = out[-1] if out else None
+        if prev and (prev[3] or sp[3]) and sp[0] <= prev[1] + 1:
+            prev[1] = max(prev[1], sp[1])
+            prev[2] = prev[2] or sp[2]
+            prev[3] = True
+        else:
+            out.append(sp)
+
+    def show(sp):
+        n = f'{sp[0]}--{sp[1]}' if sp[1] > sp[0] else f'{sp[0]}'
+        return ('\\hyperxindexformat{\\textbf}{' if sp[2] else '\\hyperpage{') + n + '}'
+    return ', '.join(show(sp) for sp in out)
+
+
 def double_post(s):
     """Replace "see X" by X's page numbers when X is short (at most SHORT
     locators) and has no sub-entries: the reader is spared a second lookup.
@@ -66,7 +98,7 @@ def double_post(s):
         entries.append([indent, kind, name.rstrip(', ').strip(), locs.strip()])
     for e in entries:                   # drop the trailing comma makeindex leaves
         if isinstance(e, list):
-            e[3] = e[3].strip().rstrip(',').strip()
+            e[3] = merge_ranges(e[3].strip().rstrip(',').strip())
     depth = {'item': 0, 'subitem': 1, 'subsubitem': 2}
     table, path = {}, []
     for i, e in enumerate(entries):

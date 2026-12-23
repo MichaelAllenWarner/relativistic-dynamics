@@ -22,7 +22,10 @@ fi
 TOOLS="$DIR/index-tools"
 mkdir -p index-build
 echo "pdflatex-index: inserting index cues..."
-if ! /usr/bin/python3 -I "$TOOLS/make-index.py" "$NAME.tex" index-terms.txt "index-build/$NAME.tex"; then
+/usr/bin/python3 -I "$TOOLS/make-index.py" "$NAME.tex" index-terms.txt "index-build/$NAME.tex" > index-build/make-index.log 2>&1
+index_status=$?
+cat index-build/make-index.log
+if [ $index_status -ne 0 ]; then
   echo "pdflatex-index: index step failed; building WITHOUT an index"
   exec pdflatex --file-line-error --synctex=1 "$NAME.tex"
 fi
@@ -31,7 +34,7 @@ cd index-build
 TEXINPUTS=".:$DIR:" pdflatex --file-line-error --synctex=1 "./$NAME.tex"
 status=$?
 [ -f "$NAME.idx" ] && makeindex -q "$NAME" && /usr/bin/python3 -I "$TOOLS/fix-ind.py" "$NAME.ind"
-[ -f "$NAME.nlo" ] && makeindex -q "$NAME.nlo" -s nomencl.ist -o "$NAME.nls"
+[ -f "$NAME.nlo" ] && makeindex -q "$NAME.nlo" -s nomencl.ist -o "$NAME.nls" -t "$NAME.nlg"
 
 # Point SyncTeX at the real manuscript instead of the copy.
 if [ -f "$NAME.synctex.gz" ]; then
@@ -40,4 +43,22 @@ if [ -f "$NAME.synctex.gz" ]; then
     | gzip > "$DIR/$NAME.synctex.gz"
 fi
 [ -f "$NAME.pdf" ] && cp "$NAME.pdf" "$DIR/$NAME.pdf"
+
+# Repeat index problems at the very end, where they'll be seen: a rule whose
+# anchor text was reworded is skipped, and its page silently drops out; a
+# range makeindex couldn't match prints as a bare, unlinked page number.
+ILG="$DIR/index-build/$NAME.ilg"
+if grep -q -E '^(WARNING|no matches)' "$DIR/index-build/make-index.log" ||
+   { [ -f "$ILG" ] && grep -q 'range .* operator' "$ILG"; }; then
+  echo
+  echo "=================== pdflatex-index: INDEX WARNINGS ==================="
+  grep -E '^(WARNING|no matches)' "$DIR/index-build/make-index.log"
+  if [ -f "$ILG" ] && grep -q 'range .* operator' "$ILG"; then
+    echo "makeindex range errors (see index-build/$NAME.ilg; the input line"
+    echo "numbers point into index-build/$NAME.idx):"
+    grep -B1 'range .* operator' "$ILG" | grep -v '^--$'
+  fi
+  echo "Fix these in index-terms.txt (e.g. update a reworded ~\"...\" anchor)."
+  echo "======================================================================"
+fi
 exit $status

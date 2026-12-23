@@ -37,8 +37,8 @@ exclude sec:p      # Preface (overview, not treatment)
 exclude sec:r      # Influences (bibliographic essay)
 
 # ---------- Foundations, SR review ----------
-additivity = additive; additivity
-conservation = conservation
+additivity [main] = additive; additivity; -additive inverse
+conservation [main] = conservation
 conservation!local = locally conserved; local conservation
 conservation!of energy | energy!conservation of = conservation of energy; energy conservation; energy-conservation; energy is conserved; conserves energy
 conservation!of energy | energy!conservation of @ "Newton and Maxwell; Additivity and Conservation"
@@ -58,11 +58,11 @@ potential energy | energy!potential = potential energy
 potential energy!as field energy | energy!potential!as field energy = field energy [in sssec:sy]
 potential energy!sign and zero of | energy!potential!sign and zero of = \emph{attractive} [in sssec:sy]
 deuteron
-photon
+photon [main]
 invariant
 invariant speed
 center-of-momentum frame
-event
+event [main]
 inertial frame = inertial frame; inertial reference frame
 coordinate time
 standard configuration
@@ -73,9 +73,9 @@ special relativity!invariant speed as starting point -> see invariant speed
 special relativity -> see also relativistic kinematics; general relativity
 spacetime
 spacetime interval = spacetime interval; invariant interval
-timelike
-spacelike
-lightlike
+timelike = timelike; timelike-separated
+spacelike [main] = spacelike; spacelike-separated
+lightlike = lightlike; lightlike-separated
 null -> see lightlike
 Lorentz transformation = Lorentz transformation
 Lorentz factor
@@ -84,13 +84,13 @@ Lorentz factor!and rapidity = Lorentz factor [in sssec:rapidity]
 Lorentz factor!relative, as dot product of four-velocities = Lorentz factor [in "What and Why?"]
 Lorentz invariance = Lorentz invariance; Lorentz-invariant; \emph{Lorentz}-invariant
 Galilean transformation = Galilean transformation; Galilean boost; Galilean
-relativity of simultaneity [all] = relativity of simultaneity; relative simultaneity; relativity-of-simultaneity; \emph{not} simultaneous
+relativity of simultaneity [main] = relativity of simultaneity; relative simultaneity; relativity-of-simultaneity; \emph{not} simultaneous
 simultaneity [all] = simultaneity; simultaneous events
 simultaneity -> see also relativity of simultaneity; lines of simultaneity
 lines of simultaneity
 time dilation
 length contraction
-proper time
+proper time [main]
 proper length
 proper distance
 proper volume
@@ -101,11 +101,11 @@ light cone
 spacetime diagram = spacetime diagram; Minkowski diagram
 world line = world line; worldline
 four-vector!future- and past-pointing = future-pointing; past-pointing
-aberration of light = aberration
-Doppler effect [main] = Doppler effect; Doppler formula; Doppler shift
+aberration of light = aberration of light; aberration
+Doppler effect [main] = Doppler effect; Doppler formula; Doppler shift; relativistic Doppler formula
 Doppler effect!in Einstein's thought experiment = Doppler [in sssec:tc]
 Doppler effect!and light's energy = Doppler effect [in "Transforming Light"]
-Bondi $k$-factor [all] = Bondi
+Bondi $k$-factor [all] = Bondi $\bm{k} \mkern.5mu$-factor; Bondi
 Bondi $k$-factor!and rapidity ($k=\mathrm{e}^{\phi}$) @ ~"Now we've got $k = \mathrm{e}^{\phi}$"
 Bondi $k$-factor!as Doppler factor @ ~"reduces to Bondi's"
 Doppler factor -> see Bondi $k$-factor
@@ -137,11 +137,9 @@ momentum = momentum; linear momentum
 momentum!classical (Newtonian) @ eq:1
 momentum!four- -> see four-momentum
 kinetic energy!classical @ eq:2
-velocity = velocity; three-velocity
 velocity [def] @ ~"Define the \textbf{normalized velocity}"
 velocity!normalized -> see normalized velocity
 velocity!transformation of -> see Lorentz transformation, of velocity
-acceleration = acceleration; three-acceleration
 acceleration [def] @ ~"we'll call this the \emph{normalized} acceleration"
 acceleration!proper -> see proper acceleration
 acceleration!runaway -> see runaway acceleration
@@ -178,7 +176,7 @@ proper velocity (misnomer for celerity) -> see also celerity
 restless
 
 # ---------- Four-vectors ----------
-four-vector
+four-vector [main]
 four-vector!classification = Classifying Four-Vectors [in sssec:classifying]
 four-vector!Lorentz transformation of components = four-vector [in "Lorentz Transformation with Matrices"]
 covector | four-covector = four-\emph{co}vector; covector
@@ -187,7 +185,7 @@ covector!as tensor inputs = covector [in ssec:index]
 one-form -> see covector
 dual vector -> see covector
 covariant vector -> see covector
-four-position
+four-position [main]
 four-displacement
 four-separation
 four-velocity
@@ -202,7 +200,7 @@ four-force!on a point charge = four-force [in ssec:pointchargesources]
 three-vector
 three-force | force!three- = three-force; relativistic three-force
 three-jerk
-proper acceleration
+proper acceleration [main]
 proper force | force!proper
 proper power | power!proper
 relativistic power -> see power
@@ -235,7 +233,7 @@ hyperbolic motion
 hyperbolic motion!constant proper acceleration = Constant Proper Acceleration
 Rindler coordinates
 Rindler wedges
-Rindler horizon = Rindler horizon
+Rindler horizon = Rindler horizon; future Rindler horizon; past Rindler horizon
 event horizon
 black hole
 parabolic motion
@@ -251,11 +249,12 @@ divergence
 curl
 Laplacian
 directional derivative
-divergence theorem
+divergence theorem [main]
 Stokes theorem = Stokes theorem; Stokes' theorem; generalized Stokes theorem
 cross product = cross product; vector product
 differential four-vector triple product = differential four-vector triple product
 four-vector triple product -> see differential four-vector triple product
+differential three-vector triple product = differential three-vector triple product
 four-del
 four-gradient
 four-divergence
@@ -289,7 +288,7 @@ four-potential
 gauge transformation
 gauge freedom
 gauge invariance
-Lorenz gauge
+Lorenz gauge [main] = Lorenz gauge; Lorenz-gauge; Lorenz condition
 Coulomb gauge
 electromagnetic field equation = field equation; -Einstein's field equations
 Lorentz four-force
@@ -297,8 +296,8 @@ Lorentz four-force density | force density!Lorentz four-
 force density!Lorentz three- = Lorentz three-force density; Lorentz force density
 Lorentz three-force | force!Lorentz = Lorentz three-force; Lorentz force
 Lorentz power | power!Lorentz
-electric field
-magnetic field
+electric field [main]
+magnetic field [main]
 electric force | force!electric
 magnetic force | force!magnetic
 Maxwell's equations = Maxwell's equations; Maxwell equations
@@ -306,11 +305,11 @@ Gauss's law
 Faraday's law
 Amp\`ere--Maxwell law
 displacement current
-Riemann--Silberstein vector = Riemann--Silberstein
+Riemann--Silberstein vector = Riemann--Silberstein vector; Riemann--Silberstein
 Euler--Lagrange equations = Euler--Lagrange
 Lagrangian
 Poynting's theorem
-Poynting vector
+Poynting vector [main]
 electromagnetic energy density
 electromagnetic momentum density
 light!as solution of free-space field equation = free space
@@ -360,18 +359,19 @@ radiation reaction
 radiation reaction!Abraham--Lorentz--Dirac four-force -> see Abraham--Lorentz--Dirac four-force
 radiation reaction!pathologies @ sssec:pathologies
 Abraham--Lorentz--Dirac four-force = Abraham--Lorentz--Dirac
-Schott term = Schott
+Schott term = Schott term; Schott
 self-force | force!self-
 self-energy
 mass renormalization = mass renormalization; renormalization
-runaway acceleration = runaway
+runaway acceleration = runaway acceleration; runaway
 preacceleration
-Landau--Lifshitz equation = Landau--Lifshitz
+Landau--Lifshitz equation = Landau--Lifshitz equation; Landau--Lifshitz
 external force | force!external
 
 # ---------- Dyadics ----------
 dyad
-dyadics = dyadics; dyadic
+dyadics [def] @ sec:dy
+dyadics @ ~"is a foray into dyadics"
 Euclidean dyadics | dyadics!Euclidean = Euclidean dyadics
 Minkowski dyadics | dyadics!Minkowski = Minkowski dyadics; Minkowski dyad
 four-dyadics | dyadics!four- = four-dyadics; four-dyad
@@ -450,7 +450,6 @@ manifest covariance [def] @ sssec:mc
 rapidity [def] @ sssec:rapidity
 celerity [def] @ sssec:ce
 conservation!of four-momentum @ "Four-Momentum: One Conservation Law"
-conservation!of four-momentum, via stress--energy @ sssec:tset
 conservation!of angular momentum @ "Angular Stress--Energy Tensor"
 conservation!of charge @ sssec:cont
 four-current density [def] @ sssec:fcd
@@ -473,6 +472,10 @@ event!spacetime interval between -> see spacetime interval
 event!on spacetime diagrams @ sssec:sti2
 timelike!four-vectors @ sssec:classifying
 spacelike!four-vectors @ sssec:classifying
+spacelike!intervals, invariance of @ ~"And that's it---spacelike intervals are invariant"
+spacelike!events, simultaneous in some frame @ ~"show there's always a frame for which spacelike-separated"
+spacelike!events, order of (frame-dependent) @ ~"chronological order of spacelike-separated events"
+spacelike!events, outside the light cone @ ~"All spacelike-separated events are"
 lightlike!four-vectors @ sssec:classifying
 light cone!and retarded potentials @ sssec:retpotsub
 world line!hyperbolic @ eq:hyperbolicworldline
@@ -502,7 +505,6 @@ speed of light
 speed of light!as invariant speed and speed limit @ "An Invariant Speed Is the Cosmic Speed Limit"
 speed of light!one-way vs. two-way = one-way
 units!time in units of length @ "Time in Units of Length"
-massless systems [all] = massless
 massless systems -> see also restless
 causality = causal; causally
 calibration hyperbolas = hyperbola [in sssec:sti2]
@@ -515,7 +517,6 @@ pseudovector
 pseudoscalar
 pseudotensor = pseudotensor; pseudodyadic
 Maxwell's equations!homogeneous and inhomogeneous = homogeneous; inhomogeneous [in "Lorentz Four-Force; e and b Fields"]
-Lorenz condition -> see Lorenz gauge
 stationary action, principle of = stationary action
 Newtonian limit = Newtonian limit; nonrelativistic limit
 general relativity
@@ -572,6 +573,18 @@ Hamiltonian!field analogue -> see canonical electromagnetic stress--energy tenso
 stress--energy tensor!angular @ "Angular Stress--Energy Tensor"
 electric field!from the four-potential @ "Lorentz Four-Force; e and b Fields"
 magnetic field!from the four-potential @ "Lorentz Four-Force; e and b Fields"
+electromagnetic waves!generated by accelerating sources @ ~"Accelerating sources are what generate"
+electromagnetic waves!far field and @ ~"most responsible for the character of electromagnetic waves"
+electromagnetic waves!energy and momentum ($E=pc$) @ ~"we've now derived $E = pc$ for electromagnetic waves"
+electromagnetic waves!with four-dyadics @ "Light with Four-Dyadics"
+four-current density!as source field @ ~"The four-current density is the electromagnetic \emph{source} field"
+electric field!of a plane wave = electric field [in sssec:li]
+magnetic field!of a plane wave = magnetic field [in sssec:li]
+electric field!transformation of -> see Lorentz transformation, of electric and magnetic fields
+magnetic field!transformation of -> see Lorentz transformation, of electric and magnetic fields
+magnetic field!does no work @ ~"the magnetic field does no work"
+magnetic field!in radiation fields @ ~"the electric field joins the magnetic field in being perpendicular"
+magnetic field!Hodge dual of @ ~"and the magnetic field $\vv b = \del \times \vv a$, with"
 retarded fields -> see Jefimenko's equations
 radiation!from a point charge @ sssec:larmor
 radiation!reaction -> see radiation reaction
@@ -595,7 +608,7 @@ Feynman subscript notation @ fn:fsn
 del!subscript notation (Feynman) -> see Feynman subscript notation
 
 light-cone coordinates
-inertial proper time interval | proper time!inertial interval
+inertial proper time interval | proper time!as timelike interval (inertial)
 contraction (of tensors) = contraction [in ssec:index]
 spin = spin [in "Lorentz Four-Force; e and b Fields"]
 covariant -> see manifest covariance; covector
@@ -611,6 +624,7 @@ cross product!no Minkowski analogue = Minkowski cross product
 triple product!vector (bac--cab rule) | vector triple product = vector triple product
 triple product!scalar | scalar triple product = scalar triple product
 triple product!differential four-vector -> see differential four-vector triple product
+triple product!differential three-vector -> see differential three-vector triple product
 wedge product!and vector triple products @ eq:vtpi
 
 gradient!of a vector (a dyadic) | four-gradient!of a four-vector = gradient of a vector; gradient of the four-potential; \emph{gradient} of the four-vector
@@ -640,3 +654,80 @@ tensor [main] = tensor [in sec:dy]
 tensor!as geometric object (vs. matrix) = tensor [in "Geometric Objects vs."]
 tensor!beyond dyadic notation @ ssec:index
 tensor -> see also dyadics
+
+# ---- labeled sub-entries for entries that had long unlabeled page lists ----
+additivity!of total energy @ ~"By conservation and additivity of energy"
+additivity!of total energy @ ~"\emph{Total} energy is."
+additivity!of rest energy (fails) -> see mass, nonadditivity of
+additivity!of four-momentum @ ~"four-momentum \emph{itself} is additive and conserved"
+additivity!of electric charge @ ~"its additivity (implicit in the sum-of-sub-distributions model)"
+conservation!as empirical @ ~"But conservation laws are ultimately \emph{empirical} results"
+conservation!of electromagnetic four-momentum = conservation of electromagnetic four-momentum
+divergence theorem!in the continuity equation @ ~"and use the divergence theorem:"
+divergence theorem!in Poynting's theorem @ ~"and again use the divergence theorem:"
+divergence theorem!in verifying the retarded potential @ ~"we'll leverage the divergence theorem"
+divergence theorem!for vector-valued flux @ ~"The usual divergence theorem equates"
+divergence theorem!and the generalized Stokes theorem @ ~"region/boundary integral rules like the divergence theorem"
+divergence theorem!spacetime (four-dimensional) @ ~"The proof of conservation involves the spacetime divergence theorem"
+divergence theorem!spacetime (four-dimensional) @ ~"the spacetime divergence theorem turns it into"
+divergence theorem!spacetime (four-dimensional) @ ~"the spacetime divergence theorem \emph{really} equates"
+divergence theorem!in electromagnetic angular momentum @ ~"Upon volume integration, the divergence theorem"
+electric field!of a uniformly moving charge @ ~"The electric field $\vv e$ itself then likewise points"
+electric field!in radiation fields @ ~"the electric field joins the magnetic field in being perpendicular"
+electric field!Hodge dual of @ ~"This includes the electric field:"
+four-position!and Poincar\'e invariance @ ~"as long as neither vector is a four-position"
+four-position!in hyperbolic motion @ ~"for some event with four-position"
+four-position!in angular momentum @ ~"is the four-position relative to some spacetime origin"
+four-vector!constant proper acceleration via @ "The Four-Vector Approach"
+four-vector!no cross product for @ ~"have no direct four-vector counterparts"
+four-vector!dotted with four-dyadics @ "Dotting Four-Dyadics with Four-Vectors"
+four-vector!generated from three-vectors @ ~"we first introduce a method of generating four-vectors"
+Lorenz gauge!field equation in ($\Box\vv A=\vv J$) @ ~"Something beautiful happens when we impose the Lorenz gauge"
+Lorenz gauge!Maxwell's equations derived in @ ~"Let's work in the Lorenz gauge, with"
+Lorenz gauge!light in @ ~"(Lorenz-gauge!) four-potential"
+Lorenz gauge!light in @ ~"For the Lorenz gauge specifically, we can just combine"
+Lorenz gauge!retarded four-potential in @ ~"The Lorenz-gauge field equation $\Box \vv A = \vv J$ can be solved"
+Lorenz gauge!retarded four-potential in @ ~"solves the Lorenz-gauge field equation"
+Lorenz gauge!retarded four-potential in @ ~"sub it into our Lorenz-gauge retarded four-potential"
+Lorenz gauge!vs. gauge-invariant formulation @ ~"the latter is specific to the Lorenz gauge"
+Lorenz gauge!vs. gauge-invariant formulation @ ~"But that equation is valid only in the Lorenz gauge"
+massless systems @ ~"system is a massless system"
+massless systems!light as @ ~"The massless light likewise leaves"
+massless systems!light as @ ~"If something massless like light can carry momentum"
+massless systems!light as @ ~"lost mass when it emitted the massless light waves"
+massless systems!travel at the speed of light @ ~"travels at the speed of light"
+massless systems!no proper time for @ ~"time is meaningless"
+massless systems!four-momentum of @ ~"the four-momentum $\vv P$ \emph{is} defined for a"
+massless systems!four-force inapplicable to @ ~"Because the four-force concept is inapplicable to"
+photon!model, as a temporary shortcut @ ~"temporarily invoke the photon model as a shortcut"
+photon!model, as a temporary shortcut @ ~"From now on we'll drop the photon talk"
+photon!model, as a temporary shortcut @ ~"without invoking the photon model"
+photon!as massless particle @ ~"massless particles like photons"
+photon!as massless particle @ ~"as when a pion decays into two photons"
+photon!as massless particle @ ~"reflects the masslessness of the photon"
+photon!and quantum effects in radiation @ ~"In quantum mechanics, a photon's energy is"
+Poynting vector!for light @ ~"and that the Poynting vector"
+Poynting vector!for light @ ~"(Poynting vector is"
+Poynting vector!as electromagnetic momentum density @ ~"the Poynting vector doubles as the electromagnetic momentum density"
+Poynting vector!as electromagnetic momentum density @ ~"The Poynting vector does"
+Poynting vector!in the electromagnetic stress--energy tensor = Poynting vector [in sssec:sdfd]
+proper acceleration!and four-acceleration magnitude @ ~"Now that we've covered the four-acceleration $\vv Z$ and the proper acceleration"
+proper acceleration!and proper force @ ~"constant of proportionality relating proper force"
+proper acceleration!for transforming acceleration @ ~"instantaneous rest frame using the proper acceleration"
+proper time!of noninertial travelers @ ~"proper time $ct_0$ isn't restricted to inertial travelers"
+proper time!only for timelike journeys @ ~"proper time is only defined for timelike journeys"
+proper time!of an inertial frame @ ~"is the wristwatch time of any inertial traveler (real or imagined) who's at rest"
+proper time!retarded and advanced @ ~"proper times the \emph{retarded} and \emph{advanced} proper times"
+relativity of simultaneity @ ~"the reflections are \emph{not} simultaneous!"
+relativity of simultaneity @ ~"to better appreciate the relativity of simultaneity"
+relativity of simultaneity!and open systems @ ~"(because of the relativity of simultaneity)"
+relativity of simultaneity!and open systems @ ~"In light of the relativity of simultaneity, however"
+relativity of simultaneity!and open systems @ ~"then the relativity of simultaneity makes it difficult"
+relativity of simultaneity!and open systems @ ~"Second, the relativity of simultaneity means"
+relativity of simultaneity!and local conservation @ ~"The relativity of simultaneity prevents"
+relativity of simultaneity!and boosted volume integrals @ ~"by the relativity of simultaneity it must acquire"
+velocity!and Newtonian momentum @ ~"momentum is velocity scaled by mass"
+acceleration!and the clock hypothesis @ ~"doesn't depend on acceleration is called the"
+acceleration!constant (Newtonian kinematics) @ ~"the Newtonian kinematic equations for constant acceleration"
+acceleration!constant proper -> see hyperbolic motion
+acceleration!force and -> see force, and acceleration
