@@ -518,6 +518,7 @@ pseudoscalar
 pseudotensor = pseudotensor; pseudodyadic
 Maxwell's equations!homogeneous and inhomogeneous = homogeneous; inhomogeneous [in "Lorentz Four-Force; e and b Fields"]
 stationary action, principle of = stationary action
+maximal aging, principle of = maximal aging; ages the most
 Newtonian limit = Newtonian limit; nonrelativistic limit
 general relativity
 gravitation = gravitational; gravity; gravitation
