@@ -1,0 +1,43 @@
+% !TEX TS-program = pdflatex
+% FRONT COVER ARTWORK (source). Compile this file on its own to produce
+% cover-art.pdf, which cover.tex places on page 1 of the book. The book does
+% not draw the cover itself, because the plotted curves (especially the light
+% wave) add a few seconds to every build. If you change anything here:
+%   1. typeset this file (TeXShop: Typeset, with the plain pdflatex engine
+%      selected by the line above; or in Terminal: pdflatex cover-art.tex),
+%   2. then rebuild the book as usual,
+%   3. and commit cover-art.pdf along with this file (.gitignore excepts it).
+% Design ("Outrun"): a traveler with constant proper acceleration (hyperbola)
+% stays ahead of a light wave that starts behind the future horizon (Section
+% "Hyperbolic Motion"). Page size 7in x 10in = 17.78cm x 25.4cm, matching the
+% book's geometry settings.
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\definecolor{coverpaper}{HTML}{F3EEE3}
+\definecolor{coverink}{HTML}{1E2A44}
+\definecolor{coverrust}{HTML}{C0502F}
+\newcommand\coverfont{\fontencoding{T1}\fontfamily{EBGaramond-LF}\selectfont}
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (17.78,25.4);
+  \fill[coverpaper] (0,0) rectangle (17.78,25.4);
+  \clip (0,0) rectangle (17.78,25.4);
+  % the traveler: x = cosh s, ct = sinh s about the center event (4.2, 9.2)
+  \draw[coverrust,line width=2.4pt,domain=-2.6:2.6,samples=200,variable=\s]
+    plot ({4.2+3.1*cosh(\s)},{9.2+3.1*sinh(\s)});
+  % the light wave, just behind the future horizon ct = x
+  \draw[coverink,line width=1.3pt,domain=0:36,samples=1100,variable=\u]
+    plot ({-2+0.7071*\u-0.26*sin(\u*360/1.25)*0.7071},
+          {3.7+0.7071*\u+0.26*sin(\u*360/1.25)*0.7071});
+  \node[anchor=north west,align=left,text=coverink,inner sep=0,
+        font={\coverfont\fontsize{40}{45}\selectfont}] at (1.6,23.6)
+    {Covariant\\Electrodyadics};
+  \node[anchor=north west,align=left,text=coverink!85,inner sep=0,
+        font={\coverfont\fontsize{16.5}{21.5}\selectfont\itshape}] at (1.65,19.9)
+    {A Gentle, ``Massless'' Introduction to\\Relativistic Dynamics and\\Classical Field Theory};
+  \node[anchor=south west,text=coverink,inner sep=0,
+        font={\coverfont\fontsize{13}{15}\selectfont\scshape}] at (1.6,1.5)
+    {Michael Allen Warner};
+\end{tikzpicture}
+\end{document}

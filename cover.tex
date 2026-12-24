@@ -1,34 +1,14 @@
-% Front cover ("Outrun"), \input at the very start of mass-energy-equivalence.tex.
-% A traveler with constant proper acceleration (hyperbola) stays ahead of a
-% light wave that starts behind the future horizon (Section "Hyperbolic Motion").
-% Kept in its own file so the index script never scans its text.
+% Front cover, \input at the very start of mass-energy-equivalence.tex.
+% Places the pre-rendered artwork cover-art.pdf full-page on page 1. To change
+% the cover, edit cover-art.tex and follow the steps at the top of that file.
+% Kept in its own file so the index script never scans it.
 \begingroup
-\definecolor{coverpaper}{HTML}{F3EEE3}
-\definecolor{coverink}{HTML}{1E2A44}
-\definecolor{coverrust}{HTML}{C0502F}
-\newcommand\coverfont{\fontencoding{T1}\fontfamily{EBGaramond-LF}\selectfont}
 \thispagestyle{empty}
 \hypersetup{pdfview=Fit}% local: the bookmark shows the whole cover, not from the text margin down
 \pdfbookmark[1]{Cover}{cover}
-\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
-  \fill[coverpaper] (0,0) rectangle (17.78,25.4);
-  \clip (0,0) rectangle (17.78,25.4);
-  % the traveler: x = cosh s, ct = sinh s about the center event (4.2, 9.2)
-  \draw[coverrust,line width=2.4pt,domain=-2.6:2.6,samples=200,variable=\s]
-    plot ({4.2+3.1*cosh(\s)},{9.2+3.1*sinh(\s)});
-  % the light wave, just behind the future horizon ct = x
-  \draw[coverink,line width=1.3pt,domain=0:36,samples=1100,variable=\u]
-    plot ({-2+0.7071*\u-0.26*sin(\u*360/1.25)*0.7071},
-          {3.7+0.7071*\u+0.26*sin(\u*360/1.25)*0.7071});
-  \node[anchor=north west,align=left,text=coverink,inner sep=0,
-        font={\coverfont\fontsize{40}{45}\selectfont}] at (1.6,23.6)
-    {Covariant\\Electrodyadics};
-  \node[anchor=north west,align=left,text=coverink!85,inner sep=0,
-        font={\coverfont\fontsize{16.5}{21.5}\selectfont\itshape}] at (1.65,19.9)
-    {A Gentle, ``Massless'' Introduction to\\Relativistic Dynamics and\\Classical Field Theory};
-  \node[anchor=south west,text=coverink,inner sep=0,
-        font={\coverfont\fontsize{13}{15}\selectfont\scshape}] at (1.6,1.5)
-    {Michael Allen Warner};
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics{cover-art.pdf}};
 \end{tikzpicture}
 \null
 \clearpage

@@ -360,6 +360,7 @@ radiation reaction!pathologies @ sssec:pathologies
 Abraham--Lorentz--Dirac four-force = Abraham--Lorentz--Dirac
 Schott term = Schott term; Schott
 self-force | force!self-
+self-force!of a point charge -> see Abraham--Lorentz--Dirac four-force
 self-energy
 mass renormalization = mass renormalization; renormalization
 runaway acceleration = runaway acceleration; runaway
