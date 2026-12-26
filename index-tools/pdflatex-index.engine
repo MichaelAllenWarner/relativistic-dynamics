@@ -21,6 +21,20 @@ fi
 
 TOOLS="$DIR/index-tools"
 mkdir -p index-build
+
+# Stale auxiliary files in index-build/ can break every later run (a run
+# stopped at a TeX error can leave a half-written .aux or .out). Clear them if
+#  - the previous run never finished (its log lacks "Output written"), or
+#  - TeXShop's "Trash Aux Files" was used: it only cleans the manuscript's
+#    folder, so each run leaves a placeholder $NAME.aux there, and its absence
+#    means "start clean". (After a clear, compile two or three times.)
+if [ -f "index-build/$NAME.log" ] &&
+   { [ ! -f "$NAME.aux" ] || ! grep -q '^Output written' "index-build/$NAME.log"; }; then
+  ( cd index-build && rm -f "$NAME".aux "$NAME".out "$NAME".toc "$NAME".stc \
+      "$NAME".idx "$NAME".ind "$NAME".ilg "$NAME".nlo "$NAME".nls "$NAME".nlg \
+      "$NAME".log )
+  echo "pdflatex-index: cleared stale auxiliary files in index-build/"
+fi
 echo "pdflatex-index: inserting index cues..."
 /usr/bin/python3 -I "$TOOLS/make-index.py" "$NAME.tex" index-terms.txt "index-build/$NAME.tex" > index-build/make-index.log 2>&1
 index_status=$?
@@ -43,6 +57,8 @@ if [ -f "$NAME.synctex.gz" ]; then
     | gzip > "$DIR/$NAME.synctex.gz"
 fi
 [ -f "$NAME.pdf" ] && cp "$NAME.pdf" "$DIR/$NAME.pdf"
+# Placeholder for TeXShop's "Trash Aux Files" (see the clean-up step above).
+echo '\relax % placeholder written by pdflatex-index (real .aux is in index-build/)' > "$DIR/$NAME.aux"
 
 # Repeat index problems at the very end, where they'll be seen: a rule whose
 # anchor text was reworded is skipped, and its page silently drops out; a
